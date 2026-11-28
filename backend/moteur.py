@@ -358,7 +358,7 @@ class Audit:
         return [json.loads(l) for l in self.chemin.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 class PorteCLI:
-    """L'humain dans la boucle. Toute UI (CLI, Flutter, robot) implémente cette porte."""
+    """L'humain dans la boucle. Toute UI (CLI, web, robot) implémente cette porte."""
     def confirmer(self, carte: str) -> bool:
         print(carte)
         return input("  Approuver ? (o/n) ").strip().lower().startswith("o")

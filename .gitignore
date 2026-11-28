@@ -5,15 +5,6 @@
 __pycache__/
 *.swp
 
-# Flutter/Dart
-.dart_tool/
-.flutter-plugins
-.flutter-plugins-dependencies
-.packages
-.pub-cache/
-build/
-.dart_tool/
-
 # OS
 .DS_Store
 
