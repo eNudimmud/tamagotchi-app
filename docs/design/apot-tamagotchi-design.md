@@ -1,4 +1,4 @@
-# Apot vivante : design produit et jeu (v0.6.1)
+# Apot vivante : design produit et jeu (v0.6.2)
 
 > **Provenance (28 nov. 2026)** : ce document a été rédigé dans le dépôt de l'agent `eNudimmud/A-POT` (branche `design/apot-tamagotchi`, tête `83023fd`) et déplacé ici sur décision de JD : les éléments du tamagotchi vont dans `tamagotchi-app`. Les chemins `docs/CORE.md`, `docs/BOUNDARIES.md`, `docs/MASCOT.md`, `memory/CANON.md` et `SOUL.md` désignent des fichiers du dépôt **A-POT**, pas de celui-ci. Voir `docs/design/heritage-enki.md` pour l'héritage de l'ancien projet ENKI.
 
@@ -662,7 +662,7 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
  Moteur de dialogue hybride (couches 0–3) Routeur IA (petit / grand modèle) →  API météo (avec consentement)
 ```
 
-- **Client** : web app installable (PWA), pas de store. **À reconsidérer** : la direction « ultra réaliste, haute qualité » du grenier (JD, 23 nov.) peut demander un moteur natif (question ouverte Q39). React Three Fiber + drei. Cible : 30 fps minimum sur un téléphone milieu de gamme de 3 ans **[HYPOTHÈSE]**, premier affichage < 3 s en 4G, GLB < 8 Mo. Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
+- **Client** : web app installable (PWA), pas de store. **Web confirmé par défaut** (JD, 28 nov. : Flutter abandonné) ; la contrainte « ultra réaliste » du grenier (JD, 23 nov.) reste à profiler avec Bender (Q39). React Three Fiber + drei. Cible : 30 fps minimum sur un téléphone milieu de gamme de 3 ans **[HYPOTHÈSE]**, premier affichage < 3 s en 4G, GLB < 8 Mo. Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
 - **iOS** : les notifications push web n'existent que si la PWA est ajoutée à l'écran d'accueil ; il faut un écran qui guide cet ajout.
 - **Serveur** : une API TypeScript. Le LLM renvoie `{dire, expression, animation, plan_outil?}` en JSON validé par schéma. Le moteur de règles calcule le plafond (§6.1), demande confirmation si N2/N3, refuse N4 sans exception.
 - **Persona** : prompt système construit depuis `SOUL.md`/`CORE.md` adapté à la version enfant (elle), plus les sondes anti-dérive de `evals/probes.yaml` lancées en CI sur chaque changement de prompt.
@@ -977,7 +977,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 36. **Loyer des comptes de jetons** : PayBox le prend-il en charge à la création du wallet, ou est-ce à nous (≈ 0,00157 SOL par compte) ?
 37. **Missions à repenser** (v0.5.6) : Caméra cachée (fond en image générée + Apot en 3D, à tester), Minuit à vélo (clip récompense ou rythme devant une fenêtre ?), Pièces de la capsule (contredit le lore) : on garde, on transforme ou on coupe ?
 38. **Déménagement** (JD, 22 nov., 18:11 : question ouverte) : à quel moment Apot quitte-t-elle le grenier de Lou pour un lieu à elle (cabane ou chalet) ? Par un stade, un événement de l'histoire (les enquêteurs trop proches ?), ou au choix du joueur ?
-39. **Moteur** (posée par l'ultra réalisme du grenier, 23 nov.) : on reste en **web (three.js, PWA)**, avec un niveau de détail adapté aux téléphones, ou on passe à un **moteur natif** (Unity, Unreal, Godot, ou des applis iOS et Android), au prix des stores qu'on voulait éviter ? Les budgets de géométrie, de textures et de physique de Bender en dépendent.
+39. **Moteur** : **web (three.js, PWA) confirmé par défaut** (JD, 28 nov. 2026 : Flutter abandonné). Reste à **profiler avec Bender** si l'ultra réalisme du grenier tient sur un téléphone milieu de gamme (budgets de géométrie, de textures et de physique, niveau de détail adapté). Un moteur natif (Unity, Unreal, Godot, applis iOS et Android) ne serait envisagé que si ce profilage échoue, au prix des stores qu'on voulait éviter.
 
 ## 14. Journal des versions
 
@@ -1000,7 +1000,8 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 | v0.5.9 | 22 nov. 2026 | Corrections JD (18:43–18:44) : la porte de l'image n'impose pas d'arriver par l'escalier ; trappe rétablie (accès secret de nuit et voie de fuite, kit K1b, zone Z11) à côté de la porte des ados ; ce sont les quatre ados qui montent Apot par la trappe et lui font son coin douillet (C8), point de départ de l'aménagement ; l'image fixe le look et l'ameublement sans rien exclure ; oscilloscope sur la télé gardé comme proposition non canon. Doc des 10 minutes en v0.7 |
 | v0.6.0 | 23 nov. 2026 | Grenier de Lou en trois pièces (salon, cuisine, salle de bain), d'après la liasse de Bender (`cee4572`, `grenier/`, source de vérité pour la géométrie et la physique) et les refs avant installation (`/home/box/shared/apot-grenier/refs/`) ; direction JD : une unité, 3D libre ultra réaliste, Apot ne quitte jamais le grenier mais on sent un monde vivant dehors ; nourrir et cuisiner à la cuisine, laver et toilettes à la salle de bain ; liste d'assets renvoyée à Bender ; question du moteur ajoutée (Q39). Doc des 10 minutes en v0.8 |
 | v0.6.1 | 23 nov. 2026 | Décision JD (21:22) : la trappe débouche dans le petit hall entre la cuisine et la salle de bain (zone, arrivée du clip C8, voie de fuite des routines). Doc des 10 minutes en v0.9 |
+| v0.6.2 | 28 nov. 2026 | Décision JD : Flutter abandonné ; le web (PWA, three.js) est la cible par défaut. Q39 reformulée : contrainte d'ultra réalisme à profiler avec Bender. Document déplacé dans `tamagotchi-app` (`docs/design/`). |
 
 ---
 
-*Brouillon v0.6.1, 23 nov. 2026. Rien n'est construit, publié ou dépensé. Toute mise en ligne, tout déploiement et tout paiement réel attendent le go explicite de JD.*
+*Brouillon v0.6.2, 28 nov. 2026. Rien n'est construit, publié ou dépensé. Toute mise en ligne, tout déploiement et tout paiement réel attendent le go explicite de JD.*

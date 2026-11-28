@@ -1,15 +1,15 @@
 # Héritage du projet ENKI
 
-Ce dépôt était le tamagotchi **E\*NKI** (app Flutter + backend Python sans dépendance). JD l'a repris pour le tamagotchi **Apot** (28 nov. 2026), en gardant les meilleures idées. **La charte ECOS/ENKI ne s'applique pas à APOT** (décision JD, 28 nov., 19:18) : en cas de conflit, le design Apot prévaut. Les docs ENKI sont archivées dans `docs/archive/enki/`.
+Ce dépôt était le tamagotchi **E\*NKI** (app Flutter + backend Python sans dépendance ; la partie Flutter est **abandonnée et supprimée**, JD, 28 nov. 2026 : « c'était un truc raté »). JD l'a repris pour le tamagotchi **Apot** (28 nov. 2026), en gardant les meilleures idées. **La charte ECOS/ENKI ne s'applique pas à APOT** (décision JD, 28 nov., 19:18) : en cas de conflit, le design Apot prévaut. Les docs ENKI sont archivées dans `docs/archive/enki/`.
 
 Méthode : 34 fichiers parcourus (docs lus en entier, code lu par structure et par les parties citées), tests du backend rejoués (20 + 11, OK). « Spec » = `apot-tamagotchi-design.md`, « 10 min » = `apot-first-10-minutes.md`.
 
 ## 1. État réel de l'ancien code
 
-- **Pas de notifications** : aucun code push ou local (le mot n'apparaît que dans un commentaire de `app/lib/settings_screen.dart`).
+- **Pas de notifications** : l'ancienne app Flutter n'avait aucun code push ou local.
 - **Pas de LLM branché** : `backend/moteur.py` contient `Bouche`, un « mock déterministe » avec la même interface qu'un futur LLM.
 - **Pas de paiement actif** : `POST /iap/verify` répond 403 (`backend/server.py`) ; le modèle « achats → $ENKI → burn » du product doc n'est pas implémenté.
-- **Un seul utilisateur** : l'app fixe `_userId = 'demo-user'` (`app/lib/companion_provider.dart`).
+- **Un seul utilisateur** : l'ancienne app fixait `_userId = 'demo-user'`.
 - `Brief_Tamagotchi.md`, cité par la spec, n'est pas dans ce dépôt.
 
 ## 2. Idées à reprendre
@@ -38,7 +38,7 @@ Le code Python n'est pas porté tel quel (la spec vise une API TypeScript, spec 
 3. **N3** : chez ENKI, c'est un burn exécuté par l'opérateur ; chez Apot, une action signée par le joueur dans son wallet, sans paiement en $APOT (spec §6.2). Ne pas copier la ligne ENKI.
 4. **Économie** : burn par action abandonné ; Apot = monnaie nationale ou stablecoins, revenus redistribués par JD (spec §7.3).
 5. **Temps** : ENKI compresse le jour à 240 s (`DAY_SECONDS`) ; Apot suit l'heure et la météo réelles (10 min, zones du grenier).
-6. **Plateforme** : ENKI = Flutter + backend local ; spec Apot = PWA React + R3F + API TypeScript, avec la question ouverte **Q39** (web ou natif). Flutter n'est ni retenu ni écarté.
+6. **Plateforme** : Flutter abandonné (28 nov. 2026). Cible par défaut : **web** (PWA React + three.js + API TypeScript, spec §9). La contrainte d'ultra réalisme du grenier reste à profiler avec Bender (Q39).
 7. **Persistance** : fichiers JSON ENKI ; Apot = Postgres + pgvector (spec §9).
 8. **`POST /grant`** (jusqu'à 20 carottes par appel, sans limite journalière) : acceptable en prototype local, pas pour l'économie d'Apot (spec §7.9).
 
@@ -46,9 +46,10 @@ Le code Python n'est pas porté tel quel (la spec vise une API TypeScript, spec 
 
 - **Archivé** (`git mv`, historique intact) dans `docs/archive/enki/` : product doc et schéma technique, contrat d'API, pacte ECOS↔SÈVE, `foundation/` (Constitution, contraintes, anti-features), `ecos-master-architecture.md` (recueil qui contient aussi ces trois documents) et le guide Termux.
 - **Retiré** : `scripts/` (4 scripts d'envoi d'APK lisant un jeton à un chemin fixe d'une autre machine ; aucun secret dans le dépôt).
-- **Conservé** : `backend/` (référence de comportement), `.github/workflows/` (dont `build-apk.yml`, moteur non décidé), et l'app Flutter `app/`. `rabbit_painter.dart` et `codex_screen.dart` (lore ENKI) y sont encore importés par `companion_screen.dart` et `main.dart` : les retirer demande de modifier l'app, ce qui n'a pas pu être vérifié (pas de Flutter sur la machine). À faire avec le choix du moteur.
+- **Flutter supprimé** (28 nov. 2026, décision JD) : tout `app/` (dont `rabbit_painter.dart` et `codex_screen.dart`, lore ENKI) et `build-apk.yml`. Le code reste dans l'historique git (dernier état : commit `62f7070`).
+- **Conservé** : `backend/` (référence de comportement) et `.github/workflows/backend-tests.yml`.
 
 ## 5. Questions ouvertes
 
-1. Flutter ou PWA (avec Q39).
+1. Profiler l'ultra réalisme du grenier en web avec Bender (Q39).
 2. Où est `Brief_Tamagotchi.md` ?

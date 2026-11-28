@@ -1,6 +1,6 @@
 # Apot vivante (tamagotchi-app)
 
-Tamagotchi 3D agentique d'**Apot**, une petite alien qui apprend la Terre depuis le grenier de Lou,. Le dépôt est **en phase de design** : la spec, le plan et la physique du grenier sont écrits, le client Apot n'est pas commencé.
+Tamagotchi 3D agentique d'**Apot**, une petite alien qui apprend la Terre depuis le grenier de Lou. Le dépôt est **en phase de design** : la spec, le plan et la physique du grenier sont écrits, le client Apot n'est pas commencé. **Cible par défaut : web** (PWA, three.js) ; Flutter est abandonné depuis le 28 nov. 2026.
 
 Ce dépôt est l'ancien tamagotchi **E\*NKI**, repris pour Apot (décision JD, 28 nov. 2026). Son code et ses docs sont conservés comme archive et référence ; la charte ECOS/ENKI ne s'applique pas à Apot. Détail : [`docs/design/heritage-enki.md`](docs/design/heritage-enki.md).
 
@@ -12,9 +12,8 @@ Ce dépôt est l'ancien tamagotchi **E\*NKI**, repris pour Apot (décision JD, 2
 | `docs/design/grenier/` | Le grenier de Lou par Bender : plan à 3 pièces, échelle humaine, physique, canapé, ouvrants, rendus ([index](docs/design/grenier/README.md)) |
 | `grenier/blender/` | Scripts Blender du grenier ([README](grenier/blender/README.md)). Pas de `.blend` dans git |
 | `backend/` | Backend ENKI (Python sans dépendance), gardé comme référence de comportement |
-| `app/` | Prototype Flutter ENKI, encore buildable par la CI, à remplacer par le client Apot |
 | `docs/archive/enki/` | Docs ENKI archivées (product doc, schéma, API, ECOS) |
-| `.github/workflows/` | `backend-tests.yml` (tests), `build-apk.yml` (APK Flutter de debug) |
+| `.github/workflows/` | `backend-tests.yml` (tests du backend) |
 
 ## Lancer les tests du backend
 
@@ -28,5 +27,5 @@ Aucune dépendance à installer (Python 3.8+).
 
 ## Questions ouvertes
 
-- **Moteur** : Flutter ou web (PWA React + three.js) ? Le grenier vise l'ultra réaliste, ce qui peut demander un moteur natif (Q39 de la spec). Rien n'est tranché.
+- **Ultra réalisme** (Q39 de la spec) : le web est confirmé par défaut ; il reste à profiler avec Bender si le grenier tient sur un téléphone milieu de gamme.
 - Autres questions ouvertes : spec §13 et [`heritage-enki.md`](docs/design/heritage-enki.md) §5.

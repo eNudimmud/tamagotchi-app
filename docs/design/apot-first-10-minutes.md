@@ -112,9 +112,9 @@ Exemples : faire le tour des trois pièces ; ouvrir le frigo pour regarder la lu
 - **Contrôle sur mobile** : toucher le sol → elle y va ; toucher un objet → elle y va et fait l'action ; glisser un objet → on le déplace ; glisser dans le vide → on tourne la caméra ; pincer → zoom ; appui long sur Apot → caresse. Pas de joystick virtuel. Une petite icône indique quand elle explore seule.
 - **Le monde dehors** : derrière chaque fenêtre, une vue générée d'après les refs, déclinée selon l'heure (aube, jour, crépuscule, nuit) et la météo réelles (ville approximative avec consentement, spec Q30 ; sinon, heure et saison), avec de petites vidéos en boucle (phares sur la route, sapins dans le vent, neige) et un paysage sonore. La lumière des pièces suit l'heure.
 
-### 1.8 Budgets et moteur : question ouverte
+### 1.8 Budgets et moteur : web par défaut, à profiler
 
-L'ancien budget « une seule pièce, moins de 100 000 triangles » est **retiré**. Les budgets de géométrie, de textures et de physique **suivent le travail de Bender** (liasse `grenier/`). La direction « ultra réaliste, haute qualité » pose une **question ouverte pour JD** (§7, Q3 ; spec Q39) : rester en **web (three.js, PWA)** avec un niveau de détail adapté aux téléphones, ou passer à un **moteur natif** (applis iOS et Android, ou un moteur comme Unity, Unreal ou Godot) pour tenir ce réalisme, au prix des stores qu'on voulait éviter.
+L'ancien budget « une seule pièce, moins de 100 000 triangles » est **retiré**. Les budgets de géométrie, de textures et de physique **suivent le travail de Bender** (liasse `grenier/`). La direction « ultra réaliste, haute qualité » reste à profiler (§7, Q3 ; spec Q39) : **web (three.js, PWA) confirmé par défaut** (JD, 28 nov. : Flutter abandonné). Reste à **profiler avec Bender** si l'ultra réalisme tient sur un téléphone milieu de gamme ; un moteur natif ne serait envisagé que si le profilage échoue.
 
 ---
 
@@ -366,13 +366,13 @@ Le jour où Apot déménage dans un lieu à elle (question ouverte, §2), ces am
 - **Vidéo** : C1 à C3 montés depuis le film et X-VID ; C4 à C8 générés (C8 : la bande, la trappe, le coin douillet) ; I1 et les 8 vues I2 générées ; I3 à I6 réutilisées ou rendues.
 - **Écrans** : lecteur de cinématique plein écran (toucher pour passer, image figée « garder le doigt ») ; zone d'aparté ; champ du prénom ; choix multiples ; compteur d'éclats et jauge mV ; feuille « Les chances » ; page de carnet 2D ; sauvegarde à deux boutons égaux ; notification facultative. Aucune boutique.
 - **Audio** : sa langue (« hm ? », « noru », « Apot », hoquet) ; « Apot ! » de la mère (film) ; voix hors champ de Lou et d'Iris (chuchotées, 5 répliques) ; pas d'un adulte dans l'escalier (aucune réplique d'adulte) ; ambiances (grenier : bois qui craque, vent sur le toit, pas dans l'escalier ; braises).
-- **Tech** (moteur : question ouverte, §1.8) : PWA React Three Fiber ou moteur natif ; lecteur vidéo (H.264 ou VP9, 720p, préchargé pendant le clip précédent) ; raccord C8 → 3D ; navmesh (Recast) et liens d'escalade ; sélecteur de routines côté client ; caméra qui suit Apot de pièce en pièce, avec zoom ; lumière spot orientable (téléphone, lampe d'architecte), lampes allumées ou éteintes ; heure et météo réelles aux fenêtres ; physique simple (pelote, bol) ; shader de buée ; moteur d'apartés avec historique ; tirage serveur avec table publiée ; un point d'appel grand modèle avec repli en 2 s ; mesures d'abandon par scène.
+- **Tech** (moteur : web par défaut, à profiler avec Bender, §1.8) : PWA React Three Fiber ; lecteur vidéo (H.264 ou VP9, 720p, préchargé pendant le clip précédent) ; raccord C8 → 3D ; navmesh (Recast) et liens d'escalade ; sélecteur de routines côté client ; caméra qui suit Apot de pièce en pièce, avec zoom ; lumière spot orientable (téléphone, lampe d'architecte), lampes allumées ou éteintes ; heure et météo réelles aux fenêtres ; physique simple (pelote, bol) ; shader de buée ; moteur d'apartés avec historique ; tirage serveur avec table publiée ; un point d'appel grand modèle avec repli en 2 s ; mesures d'abandon par scène.
 
 ## 7. Questions pour JD
 
 1. ~~Lieu de vie~~ **Résolu (JD, 22 nov. et 23 nov.)** : le grenier de Lou, une seule unité en trois pièces (salon, cuisine, salle de bain), en monde ouvert (§1). Le déménagement vers un lieu à elle (cabane ou chalet) reste une **question ouverte**, sans stade fixé.
 2. **Apot dans les clips générés** : on génère C4 à C8 avec Grok Imagine à partir des références (comme le film), ou Bender fait des rendus précalculés de son rig, plus fidèles à 4 doigts ?
-3. **Moteur** (posée par l'ultra réalisme) : on reste en **web (three.js, PWA)** avec un niveau de détail adapté aux téléphones, ou on passe à un **moteur natif** (Unity, Unreal, Godot, ou des applis iOS et Android), au prix des stores ? Les budgets de Bender en dépendent.
+3. **Moteur** : **web (three.js, PWA) confirmé par défaut** (JD, 28 nov. : Flutter abandonné). À profiler avec Bender : l'ultra réalisme tient-il sur un téléphone milieu de gamme ? Un moteur natif ne serait envisagé que si le profilage échoue.
 4. **Intro** : 2:10 de cinématique avant de jouer, ça te va, ou on coupe C4 et C7 pour entrer dans le grenier vers 1:30 ?
 
 ---
