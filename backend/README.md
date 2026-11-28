@@ -13,5 +13,5 @@
 Fichiers générés (ignorés par git) : `enki_token.txt`, `enki_state.json`,
 `enki_events.jsonl`, `enki_home/<user_id>/`.
 
-La hiérarchie d'autorité : `docs/foundation/` > `docs/ecos-alignment.md` >
+La hiérarchie d'autorité : `docs/archive/enki/foundation/` > `docs/archive/enki/ecos-alignment.md` >
 ce code. En cas de doute sur un comportement, le selftest du moteur fait foi.

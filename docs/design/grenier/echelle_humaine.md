@@ -7,4 +7,4 @@ Tous les éléments du grenier sont à **taille humaine**, comme dans la vraie m
 - Les portes, allèges, plans de travail, sanitaires et poignées suivent des cotes d'adulte.
 - Le salon fait 7,00 m de large, plus large que la ref (~5 m). JD a gardé cette largeur pour pouvoir ajouter plus de choses. Ça fait paraître les meubles un peu plus petits dans le cadre, ce n'est pas un meuble « pour Apot ».
 
-Canapé v3 validé sur cette règle : 2,50 × 1,15 m, assise 0,45 m, accoudoirs 0,78 m, dossier 1,05 m. Un adulte de 1,75 m s'y assied normalement ; Apot y apparaît comme un petit.
+Canapé v3 validé sur cette règle : 2,50 × 1,15 m, assise 0,45 m, accoudoirs 0,78 m, dossier 1,05 m. Un adulte de 1,75 m s'y assied normalement ; Apot y apparaît comme une petite.

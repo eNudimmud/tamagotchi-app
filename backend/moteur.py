@@ -8,7 +8,7 @@ Cette implémentation fait foi du COMPORTEMENT de la boucle des 10 étapes :
   sandboxée → vérification → audit → XP → souvenir → évolution visible.
 
 Le workspace Rust (crates/) est le portage production de ce fichier.
-v0.4 : mise en conformité avec la loi ECOS (docs/foundation/) — statuts
+v0.4 : mise en conformité avec la loi ECOS (docs/archive/enki/foundation/) — statuts
 épistémiques, provenance mémoire, confirmations à usage unique par hash,
 modes système dégradés honnêtes, absence jamais punie (Article 17),
 nomenclature d'événements, invariants constitutionnels dans le selftest.
@@ -51,8 +51,8 @@ def uid(rng: Rng) -> str: return f"{rng.u64():016x}"
 def clamp(x, a, b): return max(a, min(b, x))
 
 # ────────────── loi ECOS : épistémique, provenance, confirmations ─────────
-# Réf. : docs/foundation/ECOS_CONSTITUTION.md (Art. 5, 6, 7, 14, 23)
-#        docs/foundation/SYSTEM_CONSTRAINTS.md (SC-003, SC-004, SC-006, SC-007)
+# Réf. : docs/archive/enki/foundation/ecos-constitution.md (Art. 5, 6, 7, 14, 23)
+#        docs/archive/enki/foundation/system-constraints.md (SC-003, SC-004, SC-006, SC-007)
 
 EPISTEMIQUES = {"observe", "rapporte_gardien", "rapporte_tiers", "infere",
                 "interprete", "imagine", "reve", "incertain", "conteste", "corrige"}
@@ -952,7 +952,7 @@ def selftest() -> int:
               paquet["format"] == "seve-export-1" and paquet["etat"]["identite"]["nom"] == "Testou"
               and len(paquet["souvenirs"]) == len(mem.episodes))
 
-        # ───────── invariants constitutionnels (loi ECOS, docs/foundation) ─────────
+        # ───────── invariants constitutionnels (loi ECOS, docs/archive/enki/foundation) ─────────
 
         # C1 — SC-003 : aucune mémoire sans provenance ni statut épistémique
         check("loi C1 : toute mémoire porte provenance + statut épistémique",

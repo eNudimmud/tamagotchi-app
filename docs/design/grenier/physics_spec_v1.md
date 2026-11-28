@@ -115,7 +115,7 @@ by an impact event, never by default at frame 1; shards sleep after 2 s.
 
 ## 8. Apot ragdoll test bench (planned, separate file `work/physics_bench_v1.blend`)
 
-Apot ragdoll: ~15 capsules/boxes on his rig bones (head sphere, torso 2 capsules, arms 2+2, legs 2+2, ears/antennae
+Apot ragdoll: ~15 capsules/boxes on her rig bones (head sphere, torso 2 capsules, arms 2+2, legs 2+2, ears/antennae
 if any as small capsules), cone-twist joints with human-baby-like limits, total mass ≈ 10 kg, head ≈ 25 % (big head),
 soft-body layer on belly/cheeks for jiggle (optional, second pass).
 

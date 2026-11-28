@@ -22,7 +22,7 @@ Statut au 23 nov. 2026 (Europe/Zurich) : enveloppe v5 et canapé v3 validés par
 
 - Hauteur au faîtage 3,00 m : OK.
 - Largeur 7,00 m conservée volontairement (la ref photo est plus étroite, ~5 m) pour pouvoir ajouter plus de meubles.
-- Tout le mobilier à taille d'adulte, pas à l'échelle d'Apot (0,894 m). Apot gravit les meubles comme un petit.
+- Tout le mobilier à taille d'adulte, pas à l'échelle d'Apot (0,894 m). Apot gravit les meubles comme une petite.
 - Physique réaliste : collision fidèle à la forme, masse = volume × densité, dureté (dur / mou / tissu), ragdoll d'Apot.
 - Canapé v3 validé (2,50 × 1,15 m ; assise 0,45 m ; accoudoirs 0,78 m ; dossier 1,05 m).
 - Masse d'Apot : **pas encore tranchée** (47,7 kg à densité de chair, ou plus léger si JD le décide).

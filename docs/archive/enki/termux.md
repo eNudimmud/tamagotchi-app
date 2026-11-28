@@ -2,8 +2,8 @@
 
 Corps v3 (jauges, stades, carottes gratuites) + esprit v0.4 sous loi ECOS
 (mémoire à provenance, promesses, permissions, audit, modes honnêtes).
-Voir `docs/foundation/` (la loi), `docs/ecos-alignment.md` (le pacte),
-`docs/BACKEND_API.md` (le contrat HTTP).
+Voir `foundation/` (la loi), `ecos-alignment.md` (le pacte),
+`backend-api.md` (le contrat HTTP).
 
 ## 1. Lancer le backend (Python système uniquement — aucun pip)
 

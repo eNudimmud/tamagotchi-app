@@ -1,6 +1,6 @@
 # ENKI Tamagotchi IA — Schéma Technique (MVP)
 
-> Cadrage technique. Aucun code. Complète le Product Doc (`TAMAGOTCHI_IA_PRODUCTDOC.md`).
+> Cadrage technique. Aucun code. Complète le Product Doc (`tamagotchi-ia-productdoc.md`).
 > Décision financement = **(b) IAP freemium** (validé 2026-07-17). Surface = app Flutter native. Crypto invisible (backend opérateur).
 
 ## 1. Architecture générale

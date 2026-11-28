@@ -2,7 +2,7 @@
 
 ## Le pacte
 
-Fusion asymétrique, décidée le 19 juillet 2026 : **ECOS est la loi, SÈVE est le corps.** Les documents de `docs/foundation/` (Constitution, contraintes système, anti-features) ont autorité sur l'architecture, qui a autorité sur le code. En cas de contradiction, le document de rang supérieur prévaut ; le code se corrige, jamais l'inverse. La stack d'implémentation ECOS (TypeScript, event sourcing serveur) n'est *pas* adoptée : le runtime reste le monorepo Rust local-first, avec la référence Python `reference/slice.py` qui fait foi du comportement — désormais 20 tests, dont 9 invariants constitutionnels.
+Fusion asymétrique, décidée le 19 juillet 2026 : **ECOS est la loi, SÈVE est le corps.** Les documents de `foundation/` (Constitution, contraintes système, anti-features) ont autorité sur l'architecture, qui a autorité sur le code. En cas de contradiction, le document de rang supérieur prévaut ; le code se corrige, jamais l'inverse. La stack d'implémentation ECOS (TypeScript, event sourcing serveur) n'est *pas* adoptée : le runtime reste le monorepo Rust local-first, avec la référence Python `reference/slice.py` qui fait foi du comportement — désormais 20 tests, dont 9 invariants constitutionnels.
 
 Légende des verdicts : **✓** conforme avant v0.4 · **✚** mis en conformité par v0.4 · **◐** partiel (reste documenté) · **◇** hors périmètre actuel, prévu à la roadmap.
 
@@ -28,14 +28,14 @@ Légende des verdicts : **✓** conforme avant v0.4 · **✚** mis en conformit�
 | 16 | Transparence des mutations | ✓✚ | Audit append-only ; v0.4 ajoute la nomenclature d'événements (`TOOL.RESULT_VERIFIED`…) |
 | 17 | L'absence n'est jamais punie | ✚ | Solitude saturée douce (≤ 0.6), attachement et confiance intacts, récit de retour positif (« maturation ») — invariant C6 |
 | 18 | Pas d'optimisation de la dépendance | ✓ | Aucun streak, aucun scroll ; re-vérifié à chaque feature par le test de constitutionnalité |
-| 19 | Économie : interdits | ✓ | Anti-features adoptées telles quelles (`docs/foundation/ANTI_FEATURES.md`) |
+| 19 | Économie : interdits | ✓ | Anti-features adoptées telles quelles (`foundation/anti-features.md`) |
 | 20 | Bloc Network | ◇ | Aucun réseau social au périmètre actuel |
 | 21 | Héritage ≠ clonage | ◇ | Prévu avec le multi-créatures |
 | 22 | Évolution avec rollback | ✓ | L'export est un snapshot rejouable ; migration non destructive prouvée |
 | 23 | Dégradation honnête | ✚ | 7 modes système (`/mode`), `WORLD_PAUSED` ne simule rien et le dit, `READ_ONLY` testé (C9), mode affiché dans `/statut` |
 | 24 | Le texte généré n'est jamais canonique | ✓ | Les mots de la bouche n'entrent jamais en mémoire comme faits ; seuls messages du gardien et actions vérifiées le deviennent |
 | 25 | Hiérarchie des priorités | ✓ | Adoptée comme référence normative pour tout arbitrage |
-| 26 | Amendements versionnés | ✓ | `docs/foundation/` vit dans le dépôt, versionné par git |
+| 26 | Amendements versionnés | ✓ | `foundation/` vit dans le dépôt, versionné par git |
 
 ## Contraintes système SC-001 → SC-008
 

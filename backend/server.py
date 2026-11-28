@@ -1,6 +1,6 @@
 """ENKI Tamagotchi Backend v4 — corps v3 + esprit v0.4 (loi ECOS), stdlib pur.
 
-Fusion asymétrique (docs/ecos-alignment.md) : ECOS est la loi, le moteur est le corps.
+Fusion asymétrique (docs/archive/enki/ecos-alignment.md) : ECOS est la loi, le moteur est le corps.
   - Corps (v3 conservé)   : jauges FLOOR=25 (Art. 17), stades, cycle jour/lune,
                             carottes gratuites (/grant), IAP refusé (anti pay-to-love).
   - Esprit (moteur v0.4)  : émotions, mémoire à provenance épistémique, promesses,
