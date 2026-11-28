@@ -1,6 +1,6 @@
 # Héritage du projet ENKI pour le tamagotchi Apot
 
-> Statut : **BROUILLON à valider par JD** (28 nov. 2026). Rien n'est poussé.
+> Statut : **décisions de JD du 28 nov. 2026 (19:18) intégrées** : la charte ECOS/ENKI **ne s'applique pas à APOT** (voir §3) ; on en garde les bonnes idées.
 > Contexte : ce dépôt (`eNudimmud/tamagotchi-app`) est l'ancien tamagotchi **E\*NKI** (app Flutter + backend Python « stdlib »). JD a décidé (28 nov.) de s'en servir pour le tamagotchi **Apot**, « en gardant les meilleures idées ». Les specs Apot sont dans `docs/design/` ; le code ENKI reste intact dans l'historique git.
 > Méthode : j'ai parcouru les 34 fichiers suivis (aucune image) : docs et README lus en entier, code lu par structure et par les parties citées (moteur, serveur, modèles, écrans), et rejoué les tests du backend (`python3 moteur.py --selftest` : tout passe ; `python3 tests/test_server.py` : 11 tests OK). Chaque constat cite un fichier. Ce qui n'est **pas** dans le code est dit tel quel.
 > Notation des specs Apot : « design § » = `docs/design/apot-tamagotchi-design.md` ; « 10 min § » = `docs/design/apot-first-10-minutes.md`.
@@ -49,10 +49,10 @@ Classées par valeur pour Apot. « Reprendre » = reprendre le principe et les t
 
 ## 3. Écarts et conflits avec la spec Apot (à trancher par JD)
 
-Ces points sont des **constats de contradiction**, pas des décisions. Aucun n'a été modifié dans les specs.
+Les points 1 et 2 sont **tranchés par JD (28 nov., 19:18)** : la charte ECOS/ENKI ne s'applique pas à APOT ; en cas de conflit, c'est le design Apot qui prévaut. Les autres points restent des constats. Aucun n'a modifié les specs.
 
-1. **La Constitution ECOS interdit les « loot boxes » et le gacha.** `docs/foundation/ECOS_CONSTITUTION.md` art. 19 liste : « pay-to-love ; pay-to-consciousness ; gacha affectif ; loot boxes ; rançon émotionnelle… ». `ANTI_FEATURES.md` interdit aussi « gacha de compagnons ou de traits affectifs » et les « streaks punitives ». La spec Apot a des **boîtes à signal** gratuites à raretés (design §4.7 B), un **bonus de série** (§4.7 C) et la moitié du bonus perdue après un jour manqué. Ce sont des boîtes **gratuites**, jamais payantes (design §4.3 « Aucun tirage payant »), donc la lettre « pay-to » n'est pas violée, mais « loot boxes » est cité tel quel dans l'article. Question pour JD : la Constitution ECOS s'applique-t-elle au tamagotchi Apot (alors les boîtes doivent être redessinées ou l'article amendé via l'art. 26), ou seulement à E\*NKI ?
-2. **Absence : art. 17 contre « elle boude » / « timide au retour ».** Art. 17 : « Aucun déclin affectif, dette émotionnelle, culpabilité ou menace de perte n'est produit pour forcer un retour. » Design §4.2 : la Curiosité baisse de ~1/h et Apot « boude » ; le Lien baisse « très lentement après plusieurs jours d'absence » et elle est « timide au retour ». Les deux sont compatibles seulement si ces états ne sont jamais présentés comme une faute ni un chantage. À arbitrer.
+1. **[TRANCHÉ : le design Apot prévaut]** **La Constitution ECOS interdit les « loot boxes » et le gacha.** `docs/foundation/ECOS_CONSTITUTION.md` art. 19 liste : « pay-to-love ; pay-to-consciousness ; gacha affectif ; loot boxes ; rançon émotionnelle… ». `ANTI_FEATURES.md` interdit aussi « gacha de compagnons ou de traits affectifs » et les « streaks punitives ». La spec Apot a des **boîtes à signal** gratuites à raretés (design §4.7 B), un **bonus de série** (§4.7 C) et la moitié du bonus perdue après un jour manqué. Ce sont des boîtes **gratuites**, jamais payantes (design §4.3 « Aucun tirage payant »), donc la lettre « pay-to » n'est pas violée, mais « loot boxes » est cité tel quel dans l'article. **Décision JD : la Constitution ECOS ne s'applique pas à APOT.** Les boîtes à signal gratuites, le bonus de série et ses gels restent tels que dans le design. Les garde-fous propres à Apot (design §4.3, §4.7 : tirages toujours gratuits, chances affichées, plafond de 5 boîtes par jour, pas de pression FOMO) continuent de s'appliquer.
+2. **[TRANCHÉ : le design Apot prévaut]** **Absence : art. 17 contre « elle boude » / « timide au retour ».** Art. 17 : « Aucun déclin affectif, dette émotionnelle, culpabilité ou menace de perte n'est produit pour forcer un retour. » Design §4.2 : la Curiosité baisse de ~1/h et Apot « boude » ; le Lien baisse « très lentement après plusieurs jours d'absence » et elle est « timide au retour ». **Décision JD : l'art. 17 ne s'applique pas à APOT** ; le design Apot (bouderie, timidité au retour) est conservé. On garde l'idée utile du plancher et de l'absence sans punition lourde (pas de mort, pas de régression de stade, design §3).
 3. **Stades.** ENKI : 5 stades `Egg, Rabbit, Apprentice, Gardener, Guardian` (`server.py` `STAGE_NAMES`) et besoins `hunger, energy, hygiene, social, fun` (`DECAY`). Apot : 7 stades (Signal à Seuil) et jauge membranaire −70 → −55 mV (design §3). Les deux modèles ne se recouvrent pas ; **on garde ceux d'Apot**. Les soins ENKI (nourrir, dormir, nettoyer, jouer) sont à rapprocher des activités « chill » d'Apot (design §4.5 : laver, nourrir, coucher, toilettes, boire, divertir).
 4. **Le niveau N3 n'a pas le même sens.** ENKI (product doc §10) : N3 = burn de $ENKI, « exécuté par l'opérateur, jamais user-facing ». Apot (design §6.2) : N3 = action financière **signée par le joueur** dans son propre wallet ; aucun paiement en $APOT. Ne pas copier la ligne N3 d'ENKI.
 5. **Économie ENKI incompatible.** Product doc §4.2-4.3 et techschema §3 : achats in-app → achat de $ENKI par l'opérateur → burn à chaque progression, crypto invisible. Décisions JD pour Apot : paiements en monnaie nationale ou stablecoins, jamais en $APOT, revenus redistribués par JD vers les serveurs ou un burn (design §7.3). Le « burn par action » est abandonné ; `BurnLedger` n'a pas d'équivalent.
@@ -75,11 +75,12 @@ Ces points sont des **constats de contradiction**, pas des décisions. Aucun n'a
 
 ## 5. Ce qu'on garde tel quel dans le dépôt
 
-`docs/foundation/` (Constitution ECOS, contraintes système, anti-features) reste en place : c'est la loi d'ENKI, et le point 1 du §3 demande justement à JD si elle s'applique à Apot. `backend/` reste intact et testable (`python3 moteur.py --selftest`, `python3 tests/test_server.py`) : il sert de **référence de comportement** pour le futur serveur.
+`docs/foundation/` (Constitution ECOS, contraintes système, anti-features) reste en place **comme archive du projet ENKI** : ce n'est pas la loi d'APOT (décision JD, 28 nov.). On y puise des idées, sans obligation de s'y conformer. `backend/` reste intact et testable (`python3 moteur.py --selftest`, `python3 tests/test_server.py`) : il sert de **référence de comportement** pour le futur serveur.
 
-## 6. Questions pour JD
+## 6. Questions encore ouvertes
 
-1. La Constitution ECOS (art. 17 et 19 en particulier) s'applique-t-elle au tamagotchi Apot ? Sinon, faut-il l'indiquer dans le dépôt ?
-2. Flutter ou PWA : on tranche avec Q39 (web ou natif).
-3. Les fichiers marqués « à abandonner » (§4) : supprimer du `main`, ou garder dans un dossier `legacy-enki/` ?
-4. `Brief_Tamagotchi.md` (cité par la spec) : où est-il, faut-il l'ajouter ?
+1. Flutter ou PWA : on tranche avec Q39 (web ou natif).
+2. Les fichiers marqués « à abandonner » (§4) : supprimer du `main`, ou garder dans un dossier `legacy-enki/` ?
+3. `Brief_Tamagotchi.md` (cité par la spec) : où est-il, faut-il l'ajouter ?
+
+*Résolue le 28 nov. 2026 (JD) : la Constitution ECOS ne s'applique pas à APOT ; conflits loot boxes, séries et absence tranchés en faveur du design Apot.*
