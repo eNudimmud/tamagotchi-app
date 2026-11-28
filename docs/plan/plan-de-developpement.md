@@ -119,6 +119,7 @@ Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 
 - Le **backend et la logique du jeu sont communs** ; chaque plateforme a sa couche d'entrée et ses budgets.
 - Chaque jalon est **testé sur un Steam Deck et sur un téléphone** (consigne 7), y compris les séances de test de J1.
 - Si une règle de store oblige à livrer une fonction différemment (par exemple le wallet ou les paiements), on **adapte la livraison sur cette plateforme** ou on **reporte à une mise à jour** (règle de coupe) ; le design reste entier et JD tranche.
+- **Repli PC (JD, 28 nov., 19:49)** : si Steam n'autorise pas le wallet, la version PC peut sortir sur l'**Epic Games Store**, qui selon JD le permet (règles exactes à vérifier [HORS VIDÉO]).
 - **[HORS VIDÉO]** Seuils de performance (30 images/s) : **[HYPOTHÈSE]**, à fixer avec Bender après l'essai du §5.
 
 ## 7. Décisions demandées à JD
