@@ -1,6 +1,6 @@
-# Plan de développement d'Apot vivante (v0.4, brouillon)
+# Plan de développement d'Apot vivante (v0.5, brouillon)
 
-*28 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender).*
+*28 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender). **v0.5** : étape en cours, le salon d'abord, avant la vitrine (JD, 28 nov., 20:14).*
 
 **Cadre (JD, 28 nov., 19:45)** : le but n'est **pas** de modifier le projet du tamagotchi mais d'**utiliser les conseils d'une vidéo pour son développement**. Le design (spec, 10 premières minutes, grenier en trois pièces de Bender, missions, IA hybride, économie, wallet, ultra réalisme) **reste entier**. Ce plan ne décide que **la méthode et l'ordre de construction**. « Couper » veut dire **reporter à une mise à jour ultérieure**, jamais retirer du design.
 
@@ -9,6 +9,16 @@
 Conventions : **[HYPOTHÈSE]** = estimation à valider. **[HORS VIDÉO]** = ajout de ma part, pas dit dans la vidéo. Les durées de chantier sont celles de la spec (§11) ; JD a peu de temps, d'argent et de santé, donc rien n'est une échéance dure.
 
 ---
+
+## Étape en cours : le salon d'abord (JD, 28 nov. 2026)
+
+Le salon est encore loin d'être fini, alors **on le termine avant la vitrine (J0)**. La vitrine se tournera dans un salon fini. Rien n'est retiré du design.
+
+- **Ordre de travail de Bender** (go de JD, 20:17) : 1) lumière de nuit (flaques chaudes sous les lampes, coins sombres, rayon de lune, brume, vapeur du mug) ; 2) charpente taillée à la main, pièce resserrée ; 3) cadres et posters avec de vraies images, polaroïds ; 4) petits objets manquants ; 5) sac à dos affaissé, snowboard contre le mur ; 6) fenêtre ouverte, vue de montagne enneigée la nuit ; 7) usure du parquet et des murs ; 8) contacts corrigés, objets contrôlés un par un ; 9) export FBX et glTF pour les deux moteurs ; 10) v37 montrée à JD à côté de vue1 et vue2.
+- **Canapé** : velours côtelé brun comme sur les refs (JD, 20:17).
+- **Textures** : validées dans l'ensemble (JD, 20:43). Banques gratuites (Poly Haven, ambientCG CC0, Megascans gratuits sur Fab à licence vérifiée par fiche).
+- **Objets** : c'est le vrai manque. Le salon doit être **chargé, vivant et détaillé comme sur les refs**. Bender fait l'inventaire complet de vue1 et vue2, plus les objets **qui collent à l'univers** (grenier d'ados dans un chalet de montagne, monde d'Apot et du film), sur une planche visuelle à faire choisir par JD. Les objets d'identité restent faits maison ; les objets neutres viennent des banques gratuites et sont retravaillés (usure, échelle, masse).
+- Ensuite : trappe et hall, cuisine, salle de bain, puis la vitrine.
 
 ## 1. Les consignes de la vidéo
 
