@@ -123,7 +123,7 @@ Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 
 
 ## 7. Décisions demandées à JD
 
-1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. À trancher plus tard : sortie simultanée ou l'une après l'autre ?
+1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. Sortie simultanée sur Steam et mobile (JD, 28 nov., 19:48).
 2. **Moteur** : Unreal ou Unity, après l'essai de §5 (Steam Deck et téléphone) avec Bender.
 3. **Démo vitrine (J0)** : critère de réussite et accord pour publier.
 4. **Dépenses futures**, annoncées au cas par cas : comptes Steam, Apple et Google, assets, serveur, IA, génération de clips.
