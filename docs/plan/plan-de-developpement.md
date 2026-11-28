@@ -162,6 +162,10 @@ Fiche complète, avec licences, prix et réserves : [`banques-d-assets.md`](banq
 
 **Répartition proposée, à choisir avec Bender** (avis de Bender du 28 nov., 19:54) : **fait maison** = rig et personnage d'Apot, meubles et objets à histoire des trois pièces, architecture du grenier, physique, éclairage du salon, coin douillet. **En banque** = matières, HDRI, petits objets neutres (vaisselle, plantes, bocaux, livres), animations de base, sons. Par pièce : salon presque tout maison ; cuisine : meubles maison, vaisselle, épices et bocaux en pack ; salle de bain : meubles maison, carrelage, savon et flacons en pack. **Rien n'est acheté sans l'accord de JD.**
 
+**Décisions de JD (28 nov., 20:08)** :
+- On démarre avec les **banques gratuites uniquement** : CC0 (Poly Haven, ambientCG, sons CC0) et **Megascans gratuits sur Fab**. Rien de payant sans un nouveau go.
+- Tout **objet lié à une valeur** (wallet, $APOT, cNFT) est **fait maison ou CC0 uniquement**.
+
 ## 9. Pipeline 3D et moteur : texte de Bender
 
 Texte complet de Bender dans [`pipeline-3d.md`](pipeline-3d.md), intégré tel que livré (**pas de coupe du design** : les trois pièces, le hall et la trappe, l'ultra-réalisme et la physique restent). En bref :
