@@ -9,6 +9,7 @@ Ce dépôt est l'ancien tamagotchi **E\*NKI**, repris pour Apot (décision JD, 2
 | Chemin | Contenu |
 |---|---|
 | `docs/design/` | Design Apot : [spec produit et jeu](docs/design/apot-tamagotchi-design.md), [10 premières minutes](docs/design/apot-first-10-minutes.md), [héritage ENKI](docs/design/heritage-enki.md), image de référence (`refs/`) |
+| `docs/plan/` | [Plan de développement](docs/plan/plan-de-developpement.md) (jalons J0 à J5, inspiré d'une vidéo de conseils), transcription de la vidéo |
 | `docs/design/grenier/` | Le grenier de Lou par Bender : plan à 3 pièces, échelle humaine, physique, canapé, ouvrants, rendus ([index](docs/design/grenier/README.md)) |
 | `grenier/blender/` | Scripts Blender du grenier ([README](grenier/blender/README.md)). Pas de `.blend` dans git |
 | `backend/` | Backend ENKI (Python sans dépendance), gardé comme référence de comportement et possible runtime/API du jeu |
