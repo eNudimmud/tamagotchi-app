@@ -38,7 +38,7 @@ Le code Python n'est pas porté tel quel (la spec vise une API TypeScript, spec 
 3. **N3** : chez ENKI, c'est un burn exécuté par l'opérateur ; chez Apot, une action signée par le joueur dans son wallet, sans paiement en $APOT (spec §6.2). Ne pas copier la ligne ENKI.
 4. **Économie** : burn par action abandonné ; Apot = monnaie nationale ou stablecoins, revenus redistribués par JD (spec §7.3).
 5. **Temps** : ENKI compresse le jour à 240 s (`DAY_SECONDS`) ; Apot suit l'heure et la météo réelles (10 min, zones du grenier).
-6. **Plateforme** : Flutter abandonné (28 nov. 2026). Cible par défaut : **web** (PWA React + three.js + API TypeScript, spec §9). La contrainte d'ultra réalisme du grenier reste à profiler avec Bender (Q39).
+6. **Plateforme** : Flutter abandonné (28 nov. 2026). Moteur cible : **Unreal Engine ou Unity**, natif, ultra réaliste (choix ouvert, Q39). La partie « PWA React + three.js » de la spec §9 est obsolète. Le serveur (API, moteur de règles) reste utile comme runtime du jeu.
 7. **Persistance** : fichiers JSON ENKI ; Apot = Postgres + pgvector (spec §9).
 8. **`POST /grant`** (jusqu'à 20 carottes par appel, sans limite journalière) : acceptable en prototype local, pas pour l'économie d'Apot (spec §7.9).
 
@@ -51,5 +51,5 @@ Le code Python n'est pas porté tel quel (la spec vise une API TypeScript, spec 
 
 ## 5. Questions ouvertes
 
-1. Profiler l'ultra réalisme du grenier en web avec Bender (Q39).
+1. Unreal ou Unity (Q39), à trancher avec Bender.
 2. Où est `Brief_Tamagotchi.md` ?

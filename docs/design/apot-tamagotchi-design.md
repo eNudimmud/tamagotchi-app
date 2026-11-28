@@ -3,6 +3,7 @@
 > **Provenance (28 nov. 2026)** : ce document a été rédigé dans le dépôt de l'agent `eNudimmud/A-POT` (branche `design/apot-tamagotchi`, tête `83023fd`) et déplacé ici sur décision de JD : les éléments du tamagotchi vont dans `tamagotchi-app`. Les chemins `docs/CORE.md`, `docs/BOUNDARIES.md`, `docs/MASCOT.md`, `memory/CANON.md` et `SOUL.md` désignent des fichiers du dépôt **A-POT**, pas de celui-ci. Voir `docs/design/heritage-enki.md` pour l'héritage de l'ancien projet ENKI.
 
 > Statut : **BROUILLON à valider par JD**. Aucun code écrit, aucune dépense engagée, rien de public.
+> **Moteur (JD, 28 nov. 2026, 19:37)** : Flutter est abandonné et le moteur n'est **pas** le web. Le tamagotchi sera natif, ultra réaliste, sous **Unreal Engine ou Unity** (choix ouvert, Q39). Tout ce qui concerne PWA, three.js, React Three Fiber et budgets de performance web est **remplacé** ; le choix du moteur redéfinira les budgets, avec Bender.
 > Date : 17 nov. 2026 (Europe/Zurich). Branche d'origine : `design/apot-tamagotchi` du dépôt A-POT (voir provenance ci-dessus).
 > Sources internes : `docs/CORE.md`, `docs/BOUNDARIES.md`, `memory/CANON.md`, `SOUL.md`, `docs/MASCOT.md`, et les anciens docs E*NKI (`TAMAGOTCHI_IA_PRODUCTDOC.md`, `TAMAGOTCHI_IA_TECHSCHEMA.md`, `Brief_Tamagotchi.md`, août 2026).
 > Décisions JD des 16 et 17 nov. 2026 intégrées. v0.2 (17 nov.) : coupe-circuit budgétaire à paliers, éléments payants en plus d'Apot+, tenues remplaçables, activités gratuites sans IA qui font évoluer Apot. v0.3 (17 nov.) : système de récompenses (gain garanti à chaque activité, objets rares, mois d'Apot+ à gagner, séries avec gel gratuit), tirages toujours gratuits. v0.4 (17 nov.) : activités réorganisées en missions raccord avec le lore et activités chill (journal des versions en §14). v0.5 (17 nov., 07:40) : intro par le crash, paiements en devises ou stablecoins (plus de $APOT dans le jeu), wallet via PayBox + MoonPay, économie sécurisée, IA hybride. v0.5.1 : jeu ouvert à tous les âges, un wallet PayBox par joueur débloqué par paliers d'âge, IA au service de la variété et de la surprise. v0.5.2 : wallet créé automatiquement par PayBox pour chaque Apot (confirmé par JD). v0.5.3 : wallet secret, fermé jusqu'à la majorité prouvée et plusieurs semaines de jeu, 1 $APOT caché par compte éligible.
@@ -629,7 +630,7 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
 
 ### 8.1 Ce que voit le visiteur
 1. **Un grand écran** : la grande Apot commune, en 3D, dans une capsule. Une jauge géante en mV. Au mur, la liste défilante de ce qu'elle a appris aujourd'hui (« pizza », « gm », « validator », « Lisbonne »).
-2. **Un QR code** sur le stand. Le visiteur scanne, sans store ni compte.
+2. **Un QR code** sur le stand. Le visiteur scanne, sans store ni compte. *(Prévu pour une PWA ; à revoir avec un client natif.)*
 3. Sur son téléphone, il **enseigne un mot ou une photo** à la grande Apot. Sur l'écran, elle se tourne, essaie de le prononcer, se trompe. La salle rit, la jauge monte.
 4. **Spikes programmés** quand la jauge du stand atteint le seuil (objectif : 2 à 3 par jour **[HYPOTHÈSE]**) : animation de 8 s, lumière, son, moment photo.
 5. **Il repart avec la sienne** : son Apot perso éclot sur son téléphone, avec un souvenir de la grande Apot (« I met you at Breakpoint »).
@@ -652,18 +653,18 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
 ## 9. Architecture technique
 
 ```
-[Téléphone : PWA]                         [Serveur]                              [Externes]
- React + React Three Fiber (three.js)  →  API (TypeScript, Fastify)          →  LLM (xAI grok-4.3 / flash-lite)
- GLB Apot (Draco/meshopt, KTX2)            Moteur de règles (N0–N4)          →  TTS / STT
+[Client natif, Unreal ou Unity]           [Serveur]                              [Externes]
+ (remplace React + three.js : OBSOLÈTE) →  API (TypeScript, Fastify)          →  LLM (xAI grok-4.3 / flash-lite)
+ Apot riggée (format selon le moteur)          Moteur de règles (N0–N4)          →  TTS / STT
  Animations, blendshapes, lipsync          Exécuteur d'outils (bac à sable)  →  Web search
  Comportements procéduraux (gratuits)      Mémoire : Postgres + pgvector     →  OAuth : Google, X, Gmail/Outlook
- Service worker (hors ligne, cache)        File de tâches (extraction, rappel)→  Solana RPC (Helius), Bubblegum (cNFT)
+ (service worker web : OBSOLÈTE)             File de tâches (extraction, rappel)→  Solana RPC (Helius), Bubblegum (cNFT)
  Wallet : PayBox (+ MoonPay), facultatif   Journal d'audit, compteurs de coût→  Stripe (cartes, USDC), MoonPay
  Moteur de dialogue hybride (couches 0–3) Routeur IA (petit / grand modèle) →  API météo (avec consentement)
 ```
 
-- **Client** : web app installable (PWA), pas de store. **Web confirmé par défaut** (JD, 28 nov. : Flutter abandonné) ; la contrainte « ultra réaliste » du grenier (JD, 23 nov.) reste à profiler avec Bender (Q39). React Three Fiber + drei. Cible : 30 fps minimum sur un téléphone milieu de gamme de 3 ans **[HYPOTHÈSE]**, premier affichage < 3 s en 4G, GLB < 8 Mo. Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
-- **iOS** : les notifications push web n'existent que si la PWA est ajoutée à l'écran d'accueil ; il faut un écran qui guide cet ajout.
+- **Client** : natif, sous **Unreal Engine ou Unity** (JD, 28 nov. 2026 ; choix ouvert, Q39). **Remplacé** : PWA, React Three Fiber / drei, et les cibles web (30 fps sur téléphone milieu de gamme, premier affichage < 3 s en 4G, GLB < 8 Mo), à refaire avec le moteur choisi. Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
+- **Notifications** : ~~push web via PWA sur iOS~~ **obsolète** (client natif) ; à redéfinir avec le moteur.
 - **Serveur** : une API TypeScript. Le LLM renvoie `{dire, expression, animation, plan_outil?}` en JSON validé par schéma. Le moteur de règles calcule le plafond (§6.1), demande confirmation si N2/N3, refuse N4 sans exception.
 - **Persona** : prompt système construit depuis `SOUL.md`/`CORE.md` adapté à la version enfant (elle), plus les sondes anti-dérive de `evals/probes.yaml` lancées en CI sur chaque changement de prompt.
 - **Mémoire** : Postgres (profil, souvenirs, force, dates de rappel) + pgvector pour retrouver les souvenirs pertinents. Extraction asynchrone toutes les ~5 répliques.
@@ -684,9 +685,10 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
 
 ## 10. Liste d'animations pour Bender
 
-Objectif : un rig unique, exporté en **glTF 2.0 binaire (.glb)**, lu par three.js. Référence visuelle : **J1 à J6 uniquement**.
+Objectif : un rig unique, exporté vers le moteur (format d'export à confirmer selon Unreal ou Unity ; le glTF 2.0 binaire prévu pour three.js est **obsolète**). Référence visuelle : **J1 à J6 uniquement**.
 
 ### 10.1 Contraintes d'export
+> Les budgets ci-dessous (≤ 25 000 triangles, 2 textures 2K, 30 fps) visaient le web et sont **à revoir** avec le moteur choisi et Bender.
 - Y vers le haut, unités en mètres, échelle réelle cohérente (taille d'Apot à fixer par JD, environ 0,6 m **[HYPOTHÈSE]**). Origine aux pieds, face vers +Z.
 - ≤ 25 000 triangles, ≤ 2 textures 2K (corps, vêtements), matériaux PBR métal/rugosité. Broderies (ECG avant capuche, λ dos) **en texture**, pas en géométrie.
 - ≤ 4 influences d'os par sommet. Pas de contraintes Blender non bakées : tout est baké en clés à **30 fps**.
@@ -887,7 +889,7 @@ Estimations **[HYPOTHÈSE]** pour un développeur principal assisté d'agents, h
 
 | Phase | Contenu | Durée estimée |
 |---|---|---|
-| **0. Prototype** | Page web, Apot en 2D (nos 20 PNG d'expressions) le temps que le GLB arrive, conversation, mémoire simple, jauge mV, stades 0–1 | 1 à 2 semaines |
+| **0. Prototype** | Page web *(à revoir : client natif)*, Apot en 2D (nos 20 PNG d'expressions) le temps que le GLB arrive, conversation, mémoire simple, jauge mV, stades 0–1 | 1 à 2 semaines |
 | **1. MVP jouable** | **onboarding du crash (§2.1)**, moteur de dialogue hybride (scripté, choix multiples, pré-générés, routeur petit/grand modèle), humeurs, heure et météo, GLB riggé + clips MVP §10.5, stades 0–3 (mémoire, vision, web), carnet, besoins, voix, PWA, comptes, plafonds gratuits, coupe-circuit à paliers, modération, sondes de persona, lieu de vie **grenier de Lou en trois pièces, en monde ouvert** (liasse de Bender ; zones du salon, de la cuisine et de la salle de bain, trappe secrète, routines sans IA, secrets) ; missions **Cache-toi des enquêteurs** (depuis le grenier, enquêteurs en clips par les fenêtres) et **Cuisine terrienne** (dans la cuisine) ; intro en clips (§2.1), activités chill (soins complets, journal intime, défi du jour, distraction), rêves en gabarits, éclats, boîtes à signal gagnées par réussite (5 par jour) avec chances affichées (commun à épique) | 6 à 9 semaines après le GLB |
 | **2. Agente** | Synapses stades 4–5 (agenda, X, email, wallet en lecture), moteur de confirmation N2, journal « Ce qu'Apot a fait », Apot+ et articles payants (Stripe : cartes et USDC), sécurité de l'économie §7.9 (plafonds, contrôle parental, audit, mode dégradé), tenues et cadeaux, packs de voix, missions **Cuisine terrienne** et **Minuit à vélo** (props vélo et cuisine), décoration du lieu de vie, visites d'amis, séries avec gels et paliers, anti-malchance, légendaire (mois d'Apot+) avec réserve mensuelle après avis juridique, plafond dynamique | 5 à 7 semaines |
 | **2b. Wallet** | création automatique du wallet à la naissance d'Apot (API PayBox), liaison à l'agent en lecture seule, déblocage par paliers d'âge et contrôle parental, puis achat/vente MoonPay validés par le joueur ; après vérification des détails PayBox/MoonPay et avis juridique | 2 à 3 semaines, en parallèle ou après (inchangé : la faisabilité confirmée retire un doute, pas du travail) |
@@ -932,7 +934,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 10. **Wi-Fi du salon** et modération en direct à Breakpoint.
 11. **Association à Neuralink** : le canon parle de BCI et de −70 mV. Aucun logo, aucune mention d'affiliation, ni dans le jeu ni sur le stand.
 12. **Sur-promesse « magique »** : un agent qui se trompe sur un email réel casse la magie et la confiance. Mitigation : brouillons d'abord, actions toujours confirmées.
-13. **Pas de store = pas de découverte store** : l'acquisition repose sur X, Breakpoint et le bouche-à-oreille.
+13. **Pas de store = pas de découverte store** *(hypothèse web, à revoir : un client natif passe par les stores)* : l'acquisition repose sur X, Breakpoint et le bouche-à-oreille.
 14. **Coût de l'API X** pour la synapse X : non vérifié, peut-être prohibitif. On peut la reporter.
 
 ---
@@ -977,7 +979,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 36. **Loyer des comptes de jetons** : PayBox le prend-il en charge à la création du wallet, ou est-ce à nous (≈ 0,00157 SOL par compte) ?
 37. **Missions à repenser** (v0.5.6) : Caméra cachée (fond en image générée + Apot en 3D, à tester), Minuit à vélo (clip récompense ou rythme devant une fenêtre ?), Pièces de la capsule (contredit le lore) : on garde, on transforme ou on coupe ?
 38. **Déménagement** (JD, 22 nov., 18:11 : question ouverte) : à quel moment Apot quitte-t-elle le grenier de Lou pour un lieu à elle (cabane ou chalet) ? Par un stade, un événement de l'histoire (les enquêteurs trop proches ?), ou au choix du joueur ?
-39. **Moteur** : **web (three.js, PWA) confirmé par défaut** (JD, 28 nov. 2026 : Flutter abandonné). Reste à **profiler avec Bender** si l'ultra réalisme du grenier tient sur un téléphone milieu de gamme (budgets de géométrie, de textures et de physique, niveau de détail adapté). Un moteur natif (Unity, Unreal, Godot, applis iOS et Android) ne serait envisagé que si ce profilage échoue, au prix des stores qu'on voulait éviter.
+39. **Moteur : Unreal vs Unity** (JD, 28 nov. 2026 : natif, ultra réaliste ; Flutter et le web sont écartés). Lequel des deux ? À trancher avec Bender selon l'import du rig et des tenues, le rendu du grenier (budgets de géométrie, de textures, de physique) et le coût des stores et des licences.
 
 ## 14. Journal des versions
 
@@ -1000,7 +1002,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 | v0.5.9 | 22 nov. 2026 | Corrections JD (18:43–18:44) : la porte de l'image n'impose pas d'arriver par l'escalier ; trappe rétablie (accès secret de nuit et voie de fuite, kit K1b, zone Z11) à côté de la porte des ados ; ce sont les quatre ados qui montent Apot par la trappe et lui font son coin douillet (C8), point de départ de l'aménagement ; l'image fixe le look et l'ameublement sans rien exclure ; oscilloscope sur la télé gardé comme proposition non canon. Doc des 10 minutes en v0.7 |
 | v0.6.0 | 23 nov. 2026 | Grenier de Lou en trois pièces (salon, cuisine, salle de bain), d'après la liasse de Bender (`cee4572`, `grenier/`, source de vérité pour la géométrie et la physique) et les refs avant installation (`/home/box/shared/apot-grenier/refs/`) ; direction JD : une unité, 3D libre ultra réaliste, Apot ne quitte jamais le grenier mais on sent un monde vivant dehors ; nourrir et cuisiner à la cuisine, laver et toilettes à la salle de bain ; liste d'assets renvoyée à Bender ; question du moteur ajoutée (Q39). Doc des 10 minutes en v0.8 |
 | v0.6.1 | 23 nov. 2026 | Décision JD (21:22) : la trappe débouche dans le petit hall entre la cuisine et la salle de bain (zone, arrivée du clip C8, voie de fuite des routines). Doc des 10 minutes en v0.9 |
-| v0.6.2 | 28 nov. 2026 | Décision JD : Flutter abandonné ; le web (PWA, three.js) est la cible par défaut. Q39 reformulée : contrainte d'ultra réalisme à profiler avec Bender. Document déplacé dans `tamagotchi-app` (`docs/design/`). |
+| v0.6.2 | 28 nov. 2026 | Décisions JD : Flutter abandonné ; moteur natif sous Unreal Engine ou Unity (Q39 = Unreal vs Unity) ; les plans PWA / three.js et leurs budgets web sont marqués obsolètes. Document déplacé dans `tamagotchi-app` (`docs/design/`). |
 
 ---
 
