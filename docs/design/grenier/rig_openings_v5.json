@@ -1,0 +1,323 @@
+{
+ "windows": {
+  "Salon": {
+   "L": {
+    "empty": "EMPTY_Win_Salon_HingeL",
+    "sign": -1,
+    "crem": null
+   },
+   "R": {
+    "empty": "EMPTY_Win_Salon_HingeR",
+    "sign": 1,
+    "crem": "EMPTY_Win_Salon_CremoneLever"
+   }
+  },
+  "Kitchen": {
+   "L": {
+    "empty": "EMPTY_Win_Kitchen_HingeL",
+    "sign": -1,
+    "crem": null
+   },
+   "R": {
+    "empty": "EMPTY_Win_Kitchen_HingeR",
+    "sign": 1,
+    "crem": "EMPTY_Win_Kitchen_CremoneLever"
+   }
+  },
+  "Bath": {
+   "L": {
+    "empty": "EMPTY_Win_Bath_HingeL",
+    "sign": -1,
+    "crem": "EMPTY_Win_Bath_CremoneLever"
+   }
+  }
+ },
+ "doors": {
+  "Entry": {
+   "hinge_empty": "EMPTY_Door_Entry_Hinge",
+   "hinge": [
+    3.7200000286102295,
+    0.41499999165534973,
+    0.006000000052154064
+   ],
+   "axis": "world Z",
+   "rest_open_deg": 92,
+   "open_sign": 1,
+   "closed_deg_offset": -92,
+   "note": "rotation_euler.z += radians(target_deg - rest_open_deg) * open_sign",
+   "leaf_children": [
+    "EMPTY_Door_Entry_LeverA",
+    "EMPTY_Door_Entry_LeverB",
+    "SM_Door_Entry_Leaf",
+    "SM_Door_Entry_LockFace",
+    "SM_Door_Entry_Nails",
+    "SM_Door_Entry_Plates",
+    "SM_Door_Entry_StrapHinges"
+   ],
+   "levers": [
+    {
+     "empty": "EMPTY_Door_Entry_LeverA",
+     "mesh": "SM_Door_Entry_LeverA",
+     "axis": "local Y",
+     "press_deg": 40.0
+    },
+    {
+     "empty": "EMPTY_Door_Entry_LeverB",
+     "mesh": "SM_Door_Entry_LeverB",
+     "axis": "local Y",
+     "press_deg": -40.0
+    }
+   ],
+   "static": [
+    "SM_Door_Entry",
+    "SM_Door_Entry_Strike",
+    "SM_Door_Entry_Pintles"
+   ],
+   "leaf": {
+    "width": 0.8240000000000001,
+    "height": 2.0029999999999997,
+    "board_t": 0.042,
+    "ledge_t": 0.024,
+    "brace_t": 0.021,
+    "boards": 6,
+    "ledges_z": [
+     [
+      0.12,
+      0.27
+     ],
+     [
+      0.62,
+      0.77
+     ],
+     [
+      1.7029999999999996,
+      1.8529999999999998
+     ]
+    ],
+    "braces_from_hinge_bottom_to_latch_top": true,
+    "strap_len": 0.52,
+    "straps_z": [
+     0.195,
+     1.7779999999999996
+    ],
+    "nails": 30
+   }
+  },
+  "Kitchen": {
+   "hinge_empty": "EMPTY_Door_Kitchen_Hinge",
+   "hinge": [
+    3.315000057220459,
+    0.6499999761581421,
+    0.006000000052154064
+   ],
+   "axis": "world Z",
+   "rest_open_deg": 95,
+   "open_sign": -1,
+   "closed_deg_offset": 95,
+   "note": "rotation_euler.z += radians(target_deg - rest_open_deg) * open_sign",
+   "leaf_children": [
+    "EMPTY_Door_Kitchen_LeverA",
+    "EMPTY_Door_Kitchen_LeverB",
+    "SM_Door_Kitchen_Leaf",
+    "SM_Door_Kitchen_LockFace",
+    "SM_Door_Kitchen_Nails",
+    "SM_Door_Kitchen_Plates",
+    "SM_Door_Kitchen_StrapHinges"
+   ],
+   "levers": [
+    {
+     "empty": "EMPTY_Door_Kitchen_LeverA",
+     "mesh": "SM_Door_Kitchen_LeverA",
+     "axis": "local Y",
+     "press_deg": 40.0
+    },
+    {
+     "empty": "EMPTY_Door_Kitchen_LeverB",
+     "mesh": "SM_Door_Kitchen_LeverB",
+     "axis": "local Y",
+     "press_deg": -40.0
+    }
+   ],
+   "static": [
+    "SM_Door_Kitchen",
+    "SM_Door_Kitchen_Strike",
+    "SM_Door_Kitchen_Pintles"
+   ],
+   "leaf": {
+    "width": 0.724,
+    "height": 1.953,
+    "board_t": 0.042,
+    "ledge_t": 0.024,
+    "brace_t": 0.021,
+    "boards": 5,
+    "ledges_z": [
+     [
+      0.12,
+      0.27
+     ],
+     [
+      0.62,
+      0.77
+     ],
+     [
+      1.653,
+      1.8030000000000002
+     ]
+    ],
+    "braces_from_hinge_bottom_to_latch_top": true,
+    "strap_len": 0.52,
+    "straps_z": [
+     0.195,
+     1.7280000000000002
+    ],
+    "nails": 22
+   }
+  },
+  "Bath": {
+   "hinge_empty": "EMPTY_Door_Bath_Hinge",
+   "hinge": [
+    3.315000057220459,
+    -0.6499999761581421,
+    0.006000000052154064
+   ],
+   "axis": "world Z",
+   "rest_open_deg": 95,
+   "open_sign": 1,
+   "closed_deg_offset": -95,
+   "note": "rotation_euler.z += radians(target_deg - rest_open_deg) * open_sign",
+   "leaf_children": [
+    "EMPTY_Door_Bath_LeverA",
+    "EMPTY_Door_Bath_LeverB",
+    "SM_Door_Bath_Leaf",
+    "SM_Door_Bath_LockFace",
+    "SM_Door_Bath_Nails",
+    "SM_Door_Bath_Plates",
+    "SM_Door_Bath_StrapHinges"
+   ],
+   "levers": [
+    {
+     "empty": "EMPTY_Door_Bath_LeverA",
+     "mesh": "SM_Door_Bath_LeverA",
+     "axis": "local Y",
+     "press_deg": 40.0
+    },
+    {
+     "empty": "EMPTY_Door_Bath_LeverB",
+     "mesh": "SM_Door_Bath_LeverB",
+     "axis": "local Y",
+     "press_deg": -40.0
+    }
+   ],
+   "static": [
+    "SM_Door_Bath",
+    "SM_Door_Bath_Strike",
+    "SM_Door_Bath_Pintles"
+   ],
+   "leaf": {
+    "width": 0.724,
+    "height": 1.953,
+    "board_t": 0.042,
+    "ledge_t": 0.024,
+    "brace_t": 0.021,
+    "boards": 5,
+    "ledges_z": [
+     [
+      0.12,
+      0.27
+     ],
+     [
+      0.62,
+      0.77
+     ],
+     [
+      1.653,
+      1.8030000000000002
+     ]
+    ],
+    "braces_from_hinge_bottom_to_latch_top": true,
+    "strap_len": 0.52,
+    "straps_z": [
+     0.195,
+     1.7280000000000002
+    ],
+    "nails": 22
+   }
+  },
+  "Stairs": {
+   "hinge_empty": "EMPTY_Door_Stairs_Hinge",
+   "hinge": [
+    0.0,
+    0.36500000953674316,
+    0.006000000052154064
+   ],
+   "axis": "world Z",
+   "rest_open_deg": 0,
+   "open_sign": 1,
+   "closed_deg_offset": 0,
+   "note": "rotation_euler.z += radians(target_deg - rest_open_deg) * open_sign",
+   "leaf_children": [
+    "EMPTY_Door_Stairs_LeverA",
+    "EMPTY_Door_Stairs_LeverB",
+    "SM_Door_Stairs_Leaf",
+    "SM_Door_Stairs_LockFace",
+    "SM_Door_Stairs_Nails",
+    "SM_Door_Stairs_Plates",
+    "SM_Door_Stairs_StrapHinges"
+   ],
+   "levers": [
+    {
+     "empty": "EMPTY_Door_Stairs_LeverA",
+     "mesh": "SM_Door_Stairs_LeverA",
+     "axis": "local Y",
+     "press_deg": 40.0
+    },
+    {
+     "empty": "EMPTY_Door_Stairs_LeverB",
+     "mesh": "SM_Door_Stairs_LeverB",
+     "axis": "local Y",
+     "press_deg": -40.0
+    }
+   ],
+   "static": [
+    "SM_Door_Stairs",
+    "SM_Door_Stairs_Strike",
+    "SM_Door_Stairs_Pintles"
+   ],
+   "leaf": {
+    "width": 0.724,
+    "height": 1.953,
+    "board_t": 0.042,
+    "ledge_t": 0.024,
+    "brace_t": 0.021,
+    "boards": 5,
+    "ledges_z": [
+     [
+      0.12,
+      0.27
+     ],
+     [
+      0.62,
+      0.77
+     ],
+     [
+      1.653,
+      1.8030000000000002
+     ]
+    ],
+    "braces_from_hinge_bottom_to_latch_top": true,
+    "strap_len": 0.52,
+    "straps_z": [
+     0.195,
+     1.7280000000000002
+    ],
+    "nails": 23
+   }
+  }
+ },
+ "materials": {
+  "brass_plates_hinges": "MAT5_Metal_BrassPatina",
+  "brass_touch": "MAT5_Metal_BrassTouch",
+  "forged_iron": "MAT5_Metal_ForgedIron",
+  "door_wood": "MAT5_Wood_DoorBoards"
+ }
+}
