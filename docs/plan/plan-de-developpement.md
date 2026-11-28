@@ -1,4 +1,4 @@
-# Plan de développement d'Apot vivante (v0.2, brouillon)
+# Plan de développement d'Apot vivante (v0.3, brouillon)
 
 *28 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé.*
 
@@ -51,9 +51,9 @@ Conventions : **[HYPOTHÈSE]** = estimation à valider. **[HORS VIDÉO]** = ajou
 | 8 | **Notre énergie va sur ce qui distingue Apot** : sa personnalité, son apprentissage, le grenier. Pour le reste, on **utilise des assets existants** (Fab ou autres, sons, ambiances, meubles secondaires) **quand cela fait gagner du temps sans changer le design**, sur accord de JD pour toute dépense. Les assets de Bender qui font la signature du lieu restent faits maison. |
 | 9 | **Les derniers 10 % sont réservés** dans le calendrier (jalon J4) : menus, réglages, sauvegarde, manette, Steam Deck, bugs, accessibilité, version stable. Ils sont prévus d'avance, pas improvisés à la fin. |
 | 10 | **Routine** : tâches d'une demi-journée au plus, chacune avec un critère « fait ». **Règle de coupe** : si un jalon prend du retard, on **reporte une fonction à une mise à jour ultérieure** (elle reste au design, dans le backlog) plutôt que de repousser la sortie. |
-| 11 | **Page Steam tôt** (si Steam est une cible, §6) pour accumuler des wishlists pendant la construction. |
+| 11 | **Page Steam tôt** (Steam est une cible, §6) pour accumuler des wishlists pendant la construction ; pour le mobile, pages de stores et liste d'attente à préparer en parallèle. |
 | 12 | Communication **avec de la valeur** : lore, « Apot découvre la Terre », extraits drôles ou inquiétants sur @APOTsignal ; viser les communautés *cozy* et animaux virtuels. **Rien n'est publié sans l'accord de JD.** |
-| 13 | Démarches et frais Steam **annoncés et validés par JD avant tout paiement** ; page visible ≥ 2 semaines avant ; marge pour les revues. |
+| 13 | Démarches et frais Steam **et stores mobiles** **annoncés et validés par JD avant tout paiement** ; page Steam visible ≥ 2 semaines avant ; marge pour les revues de chaque plateforme. |
 | 14 | **Temps réservé après la sortie** : correctifs, retours, contenu régulier (le design prévoit déjà les jours 2+ et les événements). |
 | 15 | On commence par le plus petit incrément livrable (J0 puis J1), on le termine, puis on étend. |
 
@@ -66,11 +66,11 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 | Jalon | Contenu (tiré du design) | Fini quand |
 |---|---|---|
 | **J0 · Vitrine** | Un clip de 30 à 60 s de l'univers (Apot sort de la trappe dans le hall, la lampe clignote, une ombre passe à la lucarne, elle se cache dans le coin douillet), version verticale pour Shorts, TikTok, Insta et X. Rendu du rig par Bender ou clip généré (Q2, JD). | Le clip est validé par JD, publié sur son go, vu 7 jours ; on a noté demandes de précisions, partages, moqueries. |
-| **J1 · Tranche verticale** (spec phase 0 + début de phase 1) | Les **10 premières minutes** jouables : intro en clips, arrivée par la trappe, grenier de Bender en 3D, coin douillet, routines sans IA, premiers soins, premier mot appris, mission « Cache-toi des enquêteurs », récompense et première boîte à signal avec chances affichées, sauvegarde. Toujours scripté, sans compte ni paiement à ce stade. | Une personne extérieure joue les 10 minutes sans aide ; 3 testeurs en silence, abandons notés ; 30 min sans plantage ; budget de performance atteint sur la machine cible la plus faible (Steam Deck si retenu). |
+| **J1 · Tranche verticale** (spec phase 0 + début de phase 1) | Les **10 premières minutes** jouables : intro en clips, arrivée par la trappe, grenier de Bender en 3D, coin douillet, routines sans IA, premiers soins, premier mot appris, mission « Cache-toi des enquêteurs », récompense et première boîte à signal avec chances affichées, sauvegarde. Toujours scripté, sans compte ni paiement à ce stade. | Une personne extérieure joue les 10 minutes sans aide ; 3 testeurs en silence, abandons notés ; 30 min sans plantage ; budget de performance atteint sur **les deux machines cibles les plus faibles : Steam Deck et un téléphone milieu de gamme** [HYPOTHÈSE : 30 images/s]. |
 | **J2 · MVP jouable** (spec phase 1) | Reste du grenier (cuisine, salle de bain, hall, secrets, routines), soins complets, journal, défi du jour, rêves, éclats, boîtes (5 par jour), stades 0 à 3, **IA hybride** (scripté, choix multiples, pré-généré, petit et grand modèle, repli en 2 s), mode rattrapage hors ligne (idée ENKI), comptes, plafonds, coupe-circuit, modération, sondes de persona, missions « Cache-toi des enquêteurs » et « Cuisine terrienne ». | 5 testeurs jouent 7 jours, au moins 3 reviennent sans rappel ; coût IA par joueur mesuré ; tout fonctionne quand l'IA est en pause. |
 | **J3 · Agente et économie** (spec phases 2, 2b) | Synapses, confirmation N2, journal « Ce qu'Apot a fait », Apot+, Stripe, sécurité de l'économie §7.9, tenues, décoration, missions « Minuit à vélo » et suivantes, légendaire ; **wallet PayBox/MoonPay** selon ses paliers d'âge et son avis juridique. | Chaque sous-ensemble livré est testé ; les contrôles de sécurité de la spec §7.9 passent ; aucun paiement sans go explicite de JD. |
-| **J4 · Les derniers 10 %** (réservé avant la sortie) | Menus, réglages (son, langue, accessibilité), sauvegarde et reprise, **manette et Steam Deck**, chargements, bugs, crédits, confidentialité, export et suppression des données, version stable. | Une personne extérieure installe et joue 1 h sans nous. |
-| **J5 · Sortie et maintenance** | Page publique ≥ 2 semaines avant, paquet envoyé en revue avec marge, **JD clique sur publier**, puis période réservée aux correctifs et petites mises à jour. | Sortie faite ; premiers retours traités. |
+| **J4 · Les derniers 10 %** (réservé avant la sortie) | Commun : menus, réglages (son, langue, accessibilité), sauvegarde et reprise, chargements, bugs, crédits, confidentialité, export et suppression des données, version stable. **Par plateforme : voir §6.** | Sur chaque plateforme, une personne extérieure installe et joue 1 h sans nous. |
+| **J5 · Sortie et maintenance** | Steam : page publique ≥ 2 semaines avant, paquet envoyé en revue avec marge. Mobile : envoi aux deux stores avec marge de revue. **JD clique sur publier** sur chaque plateforme, puis période réservée aux correctifs et petites mises à jour. | Sortie faite ; premiers retours traités. |
 | **Après** (spec phase 3 et P2) | Breakpoint (grande Apot commune, cNFT), déménagement au chalet (Q38), contenu des jours 2+. | Selon dates et décisions de JD. |
 
 **Règle d'ordre** : un jalon ne démarre pas tant que le précédent n'est pas fini et testé. Si l'un déborde, on applique la règle de coupe (consigne 10) : une fonction **passe à la mise à jour suivante** ; le calendrier de sortie ne bouge pas.
@@ -87,7 +87,7 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 | **J1** | Gameplay et dialogues scriptés, sauvegarde, séances de test, critères | Grenier prêt pour le moteur, trappe et hall, clips MVP du rig, navmesh, lumières, budget de performance | **Choix du moteur** ; choix des testeurs ; arbitrages |
 | **J2** | Backend, rattrapage hors ligne, couches d'IA hybride, coûts, tests | Cuisine, salle de bain, nouveaux clips et props | Valide les dépenses (serveur, IA, page Steam) |
 | **J3** | Missions, économie, sécurité, intégration PayBox | Tenues, décoration, props de missions | Go de chaque paiement et de chaque ouverture du wallet |
-| **J4** | Documentation, textes légaux, tests de sortie | Optimisation, exports, build manette | Démarches (société, compte), décision de sortie |
+| **J4** | Documentation, textes légaux, tests de sortie | Optimisation, exports, builds Steam Deck et mobile | Démarches (société, comptes Steam, Apple, Google), décision de sortie |
 | **J5** | Communication (brouillons), suivi des avis, correctifs de logique | Correctifs 3D | **Clique sur publier** |
 | **Docs** | Tient ce plan, le backlog reporté et les questions ouvertes à jour | Tient la liasse `grenier/` à jour | Répond aux questions marquées « JD » |
 
@@ -98,24 +98,35 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 - **Rien de comparatif.** Elle cite Unreal, Unity et Godot comme gratuits et recommande les marchés d'assets (Fab) pour ne pas tout faire soi-même (consigne 8). Aucune raison dans la vidéo de choisir l'un ou l'autre.
 - **Mise en garde** : l'auteur fait des tutoriels Unreal et vend un pack Unreal, donc ce n'est pas un avis neutre.
 - **Godot** est cité mais n'est pas dans nos options ; je le signale seulement.
-- **[HORS VIDÉO] Essai de performance dans les deux moteurs** : importer le rig d'Apot et le grenier de Bender dans Unreal **et** Unity, **sans dépense**, et comparer (import du rig et des tenues, rendu du grenier, poids, temps de build, build Linux/Steam Deck, licences et frais à vérifier). Le résultat sert à choisir (Q39) ; il ne change pas le design.
+- **[HORS VIDÉO] Essai de performance dans les deux moteurs, sur les deux plateformes** : importer le rig d'Apot et le grenier de Bender dans Unreal **et** Unity, **sans dépense**, et mesurer sur **un Steam Deck** (build Linux/Proton) **et sur au moins un téléphone réel** (iOS ou Android, de préférence milieu de gamme) : import du rig et des tenues, rendu du grenier, images/s, mémoire, **chauffe** après 15 min, taille du paquet, temps de build, licences et frais à vérifier. Le résultat sert à choisir (Q39) et à fixer les budgets de Bender ; il ne change pas le design. Si un moteur ne tient pas une des deux plateformes, on le note tel quel et JD tranche.
 
 ---
 
-## 6. Ajouts hors vidéo à vérifier
+## 6. Plateformes : Steam et mobile (JD, 28 nov., 19:46)
 
-- **[HORS VIDÉO] Règles de Steam sur les jetons et NFT** : à vérifier avant de relier le wallet, le $APOT ou les cNFT à une version Steam. Cela peut décider **où** et **comment** livrer J3, pas **si** le design contient ces éléments.
-- **[HORS VIDÉO] Plateforme** : les consignes 11 à 13 supposent Steam (PC). La spec parle aussi d'un téléphone. JD indique quelles plateformes il vise ; le plan s'adapte (page Steam seulement si Steam est une cible).
-- **[HORS VIDÉO] Steam Deck** : machine de test de J1 et J4 ; seuil de performance (30 images/s) **[HYPOTHÈSE]**.
+Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 14 de la vidéo parlent de Steam ; **tout ce qui concerne le mobile est [HORS VIDÉO]**.
 
----
+| | **Steam (PC, Steam Deck)** | **Mobile (iOS, Android)** |
+|---|---|---|
+| **Entrée** | Manette, clavier et souris | Écran tactile, orientation téléphone (la spec prévoit l'inclinaison et le glisser de lampe) |
+| **Finition (J4)** | Prise en charge manette complète ; **Steam Deck** (lisibilité, 30 images/s, suspendre/reprendre) ; réglages graphiques ; sauvegarde (cloud Steam si retenu) | Contrôles tactiles confortables (zones de toucher, une main) ; **budget de performance et de chauffe** (images/s soutenues, batterie, mémoire, taille du paquet) ; reprise après appel ou mise en veille ; notifications facultatives redéfinies avec le moteur |
+| **Visibilité** | **Page Steam tôt**, wishlists, ≥ 2 semaines avant la sortie, festivals et communautés *cozy* (consignes 11, 12, 13) | Fiches App Store et Google Play, liste d'attente ou pré-enregistrement *(à voir)*, mêmes contenus que pour Steam |
+| **Revue** | Revue Steam à chaque paquet, marge prévue ; compte à 100 $ (vidéo, 09:14) | **Revue Apple et revue Google** : délais et refus possibles, marge à prévoir *(à vérifier)* |
+| **Règles à vérifier [HORS VIDÉO]** | Règles de Steam sur les **jetons et NFT** (wallet, $APOT, cNFT) ; transparence des **boîtes à signal** (chances affichées) | Règles **Apple et Google** sur les **crypto-wallets, jetons et NFT**, sur les **achats intégrés** (commission des stores sur Apot+ et les articles payants, qui touche l'économie §7), sur les **boîtes à récompense** et les **enfants** (données, âge) |
+| **Coûts à annoncer** | Compte Steam (100 $ par jeu) | Comptes développeur Apple et Google *(montants à vérifier)* ; à valider par JD avant tout paiement |
+
+**Comment on construit pour les deux** (méthode, pas de changement de design) :
+- Le **backend et la logique du jeu sont communs** ; chaque plateforme a sa couche d'entrée et ses budgets.
+- Chaque jalon est **testé sur un Steam Deck et sur un téléphone** (consigne 7), y compris les séances de test de J1.
+- Si une règle de store oblige à livrer une fonction différemment (par exemple le wallet ou les paiements), on **adapte la livraison sur cette plateforme** ou on **reporte à une mise à jour** (règle de coupe) ; le design reste entier et JD tranche.
+- **[HORS VIDÉO]** Seuils de performance (30 images/s) : **[HYPOTHÈSE]**, à fixer avec Bender après l'essai du §5.
 
 ## 7. Décisions demandées à JD
 
-1. **Plateformes visées** : Steam/PC (Steam Deck), téléphone, ou les deux ?
-2. **Moteur** : Unreal ou Unity, après l'essai de §5 avec Bender.
+1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. À trancher plus tard : sortie simultanée ou l'une après l'autre ?
+2. **Moteur** : Unreal ou Unity, après l'essai de §5 (Steam Deck et téléphone) avec Bender.
 3. **Démo vitrine (J0)** : critère de réussite et accord pour publier.
-4. **Dépenses futures**, annoncées au cas par cas : compte Steam 100 $, assets, serveur, IA, génération de clips.
+4. **Dépenses futures**, annoncées au cas par cas : comptes Steam, Apple et Google, assets, serveur, IA, génération de clips.
 5. **Apot dans le clip de vitrine** : rendu du rig par Bender, ou génération (Q2).
 
 ---

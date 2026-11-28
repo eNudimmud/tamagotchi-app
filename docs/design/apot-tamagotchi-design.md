@@ -4,6 +4,7 @@
 
 > Statut : **BROUILLON à valider par JD**. Aucun code écrit, aucune dépense engagée, rien de public.
 > **Moteur (JD, 28 nov. 2026, 19:37)** : Flutter est abandonné et le moteur n'est **pas** le web. Le tamagotchi sera natif, ultra réaliste, sous **Unreal Engine ou Unity** (choix ouvert, Q39). Tout ce qui concerne PWA, three.js, React Three Fiber et budgets de performance web est **remplacé** ; le choix du moteur redéfinira les budgets, avec Bender.
+> **Plateformes (JD, 28 nov. 2026, 19:46)** : **Steam et mobile** (les deux). Les mentions « téléphone » et « PWA » ci-dessous se lisent avec cette cible ; voir [`docs/plan/plan-de-developpement.md`](../plan/plan-de-developpement.md) §6.
 > Date : 17 nov. 2026 (Europe/Zurich). Branche d'origine : `design/apot-tamagotchi` du dépôt A-POT (voir provenance ci-dessus).
 > Sources internes : `docs/CORE.md`, `docs/BOUNDARIES.md`, `memory/CANON.md`, `SOUL.md`, `docs/MASCOT.md`, et les anciens docs E*NKI (`TAMAGOTCHI_IA_PRODUCTDOC.md`, `TAMAGOTCHI_IA_TECHSCHEMA.md`, `Brief_Tamagotchi.md`, août 2026).
 > Décisions JD des 16 et 17 nov. 2026 intégrées. v0.2 (17 nov.) : coupe-circuit budgétaire à paliers, éléments payants en plus d'Apot+, tenues remplaçables, activités gratuites sans IA qui font évoluer Apot. v0.3 (17 nov.) : système de récompenses (gain garanti à chaque activité, objets rares, mois d'Apot+ à gagner, séries avec gel gratuit), tirages toujours gratuits. v0.4 (17 nov.) : activités réorganisées en missions raccord avec le lore et activités chill (journal des versions en §14). v0.5 (17 nov., 07:40) : intro par le crash, paiements en devises ou stablecoins (plus de $APOT dans le jeu), wallet via PayBox + MoonPay, économie sécurisée, IA hybride. v0.5.1 : jeu ouvert à tous les âges, un wallet PayBox par joueur débloqué par paliers d'âge, IA au service de la variété et de la surprise. v0.5.2 : wallet créé automatiquement par PayBox pour chaque Apot (confirmé par JD). v0.5.3 : wallet secret, fermé jusqu'à la majorité prouvée et plusieurs semaines de jeu, 1 $APOT caché par compte éligible.
@@ -630,7 +631,7 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
 
 ### 8.1 Ce que voit le visiteur
 1. **Un grand écran** : la grande Apot commune, en 3D, dans une capsule. Une jauge géante en mV. Au mur, la liste défilante de ce qu'elle a appris aujourd'hui (« pizza », « gm », « validator », « Lisbonne »).
-2. **Un QR code** sur le stand. Le visiteur scanne, sans store ni compte. *(Prévu pour une PWA ; à revoir avec un client natif.)*
+2. **Un QR code** sur le stand. Le visiteur scanne, sans store ni compte. *(Prévu pour une PWA ; à revoir avec un client natif. Plateformes : Steam + mobile, JD 28 nov.)*
 3. Sur son téléphone, il **enseigne un mot ou une photo** à la grande Apot. Sur l'écran, elle se tourne, essaie de le prononcer, se trompe. La salle rit, la jauge monte.
 4. **Spikes programmés** quand la jauge du stand atteint le seuil (objectif : 2 à 3 par jour **[HYPOTHÈSE]**) : animation de 8 s, lumière, son, moment photo.
 5. **Il repart avec la sienne** : son Apot perso éclot sur son téléphone, avec un souvenir de la grande Apot (« I met you at Breakpoint »).
