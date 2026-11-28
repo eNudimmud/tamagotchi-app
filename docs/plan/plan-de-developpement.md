@@ -19,6 +19,7 @@ Le salon est encore loin d'être fini, alors **on le termine avant la vitrine (J
 - **Textures** : validées dans l'ensemble (JD, 20:43). Banques gratuites (Poly Haven, ambientCG CC0, Megascans gratuits sur Fab à licence vérifiée par fiche).
 - **Objets** : c'est le vrai manque. Le salon doit être **chargé, vivant et détaillé comme sur les refs**. Bender fait l'inventaire complet de vue1 et vue2, plus les objets **qui collent à l'univers** (grenier d'ados dans un chalet de montagne, monde d'Apot et du film), sur une planche visuelle à faire choisir par JD. Les objets d'identité restent faits maison ; les objets neutres viennent des banques gratuites et sont retravaillés (usure, échelle, masse).
 - Ensuite : trappe et hall, cuisine, salle de bain, puis la vitrine.
+- **Machine avec carte graphique** (JD, 28 nov., 21:19) : l'ordi de Bender est sous Linux sans GPU. Si un projet Unreal, l'Epic Launcher ou le test moteur l'exigent vraiment, on loue une machine cloud avec GPU (connecteur RunPod de JD), payante à l'heure, **sur devis et go de JD**.
 
 ## 1. Les consignes de la vidéo
 
