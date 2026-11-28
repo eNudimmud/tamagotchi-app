@@ -1,6 +1,6 @@
-# Plan de développement d'Apot vivante (v0.3, brouillon)
+# Plan de développement d'Apot vivante (v0.4, brouillon)
 
-*28 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé.*
+*28 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender).*
 
 **Cadre (JD, 28 nov., 19:45)** : le but n'est **pas** de modifier le projet du tamagotchi mais d'**utiliser les conseils d'une vidéo pour son développement**. Le design (spec, 10 premières minutes, grenier en trois pièces de Bender, missions, IA hybride, économie, wallet, ultra réalisme) **reste entier**. Ce plan ne décide que **la méthode et l'ordre de construction**. « Couper » veut dire **reporter à une mise à jour ultérieure**, jamais retirer du design.
 
@@ -34,10 +34,6 @@ Conventions : **[HYPOTHÈSE]** = estimation à valider. **[HORS VIDÉO]** = ajou
 
 ---
 
-**Flou ou non dit** : la vidéo ne donne ni budget, ni calendrier, ni méthode d'équipe, et **ne compare pas les moteurs**. L'auteur vend un pack Unreal sur Fab (intérêt commercial).
-
----
-
 ## 2. Les consignes appliquées comme méthode de développement
 
 | # | Comment on l'applique au projet tel qu'il est |
@@ -48,7 +44,7 @@ Conventions : **[HYPOTHÈSE]** = estimation à valider. **[HORS VIDÉO]** = ajou
 | 5 | Le design est déjà un genre connu (animal virtuel) avec un angle neuf (une petite alien qui apprend la Terre). Pour la page de présentation, on nomme les **sous-genres** (cozy, virtual pet, narratif, IA). |
 | 6 | **Démo vitrine tôt** (J0) : un clip de l'univers existant, publié avant les gros systèmes, pour mesurer l'intérêt. |
 | 7 | **Séance de test à chaque jalon** : quelques personnes, sans parler, on regarde. La mesure d'abandon par scène est déjà dans la spec. |
-| 8 | **Notre énergie va sur ce qui distingue Apot** : sa personnalité, son apprentissage, le grenier. Pour le reste, on **utilise des assets existants** (Fab ou autres, sons, ambiances, meubles secondaires) **quand cela fait gagner du temps sans changer le design**, sur accord de JD pour toute dépense. Les assets de Bender qui font la signature du lieu restent faits maison. |
+| 8 | **Notre énergie va sur ce qui distingue Apot** : sa personnalité, son apprentissage, le grenier. Pour le reste, on **utilise des assets existants** (Fab ou autres, sons, ambiances, meubles secondaires) **quand cela fait gagner du temps sans changer le design**, sur accord de JD pour toute dépense. Les assets de Bender qui font la signature du lieu (rig d'Apot, meubles et objets à histoire, architecture, physique, éclairage du salon, coin douillet) restent **faits maison**. **Les banques étudiées et leurs licences sont au §8** ; JD a demandé à les choisir avec Bender (28 nov.). |
 | 9 | **Les derniers 10 % sont réservés** dans le calendrier (jalon J4) : menus, réglages, sauvegarde, manette, Steam Deck, bugs, accessibilité, version stable. Ils sont prévus d'avance, pas improvisés à la fin. |
 | 10 | **Routine** : tâches d'une demi-journée au plus, chacune avec un critère « fait ». **Règle de coupe** : si un jalon prend du retard, on **reporte une fonction à une mise à jour ultérieure** (elle reste au design, dans le backlog) plutôt que de repousser la sortie. |
 | 11 | **Page Steam tôt** (Steam est une cible, §6) pour accumuler des wishlists pendant la construction ; pour le mobile, pages de stores et liste d'attente à préparer en parallèle. |
@@ -99,6 +95,7 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 - **Mise en garde** : l'auteur fait des tutoriels Unreal et vend un pack Unreal, donc ce n'est pas un avis neutre.
 - **Godot** est cité mais n'est pas dans nos options ; je le signale seulement.
 - **[HORS VIDÉO] Essai de performance dans les deux moteurs, sur les deux plateformes** : importer le rig d'Apot et le grenier de Bender dans Unreal **et** Unity, **sans dépense**, et mesurer sur **un Steam Deck** (build Linux/Proton) **et sur au moins un téléphone réel** (iOS ou Android, de préférence milieu de gamme) : import du rig et des tenues, rendu du grenier, images/s, mémoire, **chauffe** après 15 min, taille du paquet, temps de build, licences et frais à vérifier. Le résultat sert à choisir (Q39) et à fixer les budgets de Bender ; il ne change pas le design. Si un moteur ne tient pas une des deux plateformes, on le note tel quel et JD tranche.
+- **Avis de Bender (pas une décision)** : [`pipeline-3d.md`](pipeline-3d.md) §8 et §9 détaillent le protocole de test sur Steam Deck et Fold, et son avis préalable **Unity 6 + URP**, à confirmer ou infirmer par le test. Le choix reste à JD (Q39).
 
 ---
 
@@ -122,14 +119,71 @@ Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 
 - **Repli PC (JD, 28 nov., 19:49)** : si Steam n'autorise pas le wallet, la version PC peut sortir sur l'**Epic Games Store**, qui selon JD le permet (règles exactes à vérifier [HORS VIDÉO]).
 - **[HORS VIDÉO]** Seuils de performance (30 images/s) : **[HYPOTHÈSE]**, à fixer avec Bender après l'essai du §5.
 
-## 7. Décisions demandées à JD
+## 7. Infos de développement de la vidéo : outils, moteurs, assets, méthode
+
+Tout ce que la vidéo dit (transcription anglaise automatique, traduite par moi) ou montre (images lues par Bender, [`pipeline-3d.md`](pipeline-3d.md) §1) qui touche au **développement**. **[VIDÉO]** = dit ou montré ; **[HORS VIDÉO]** = ajout de ma part, signalé comme tel. Heures d'après la piste `en-orig`.
+
+| Heure | Info de développement | Ce qu'on en fait | Source |
+|---|---|---|---|
+| 00:01 à 00:22 | Dossier de projets jamais sortis ; plus de 19 000 jeux sortis sur Steam en 2025 (environ 50 par jour) ; près de la moitié finissent l'année avec 10 avis ou moins | Contexte : finir et se faire connaître comptent autant que construire | [VIDÉO] |
+| 00:53 à 01:00 | **Moteurs gratuits : Unreal, Unity, Godot.** La vidéo ne les compare pas. À l'image : fenêtres Unity et Unreal côte à côte (Bender, `tile_011`) | Godot hors de nos options ; choix Unreal/Unity par essai (§5) | [VIDÉO] |
+| 00:59 à 01:06 | **Marché d'assets Fab : modèles 3D, sons et animations « prêts à l'emploi »**. À l'image : catalogue Fab, *Environments*, *Game Templates* payants, *Free Content* (`tile_012`, `tile_013`) | Base de la consigne 8 ; banques au §8 | [VIDÉO] |
+| 01:09 à 01:15 | L'auteur vend un **pack horreur** pour Unreal sur Fab (`tile_015`) | Intérêt commercial : à garder en tête pour tout avis sur Unreal | [VIDÉO] |
+| 01:17 | **L'intelligence artificielle** simplifie encore la création (aucun outil nommé) | Notre usage de l'IA reste régi par la spec et les règles de JD | [VIDÉO] |
+| 01:26 à 02:19 | Mettre sa passion dans la construction, apprendre en enchaînant les projets (Angry Birds : 52e projet) | Consignes 1 et 2 | [VIDÉO] |
+| 02:36 à 03:12 | Partir du joueur ; premier jeu : 3 à 5 heures ou boucle rejouable | Consignes 3 et 4, appliquées comme méthode (J1 = tranche de test, pas une coupe du design) | [VIDÉO] |
+| 04:03 à 04:20 | **Vampire Survivors : un développeur au chômage commence en 2020 avec un pack d'assets** ; sortie en accès anticipé fin 2021 à bas prix ; plus de 70 000 joueurs simultanés en février 2022 | **Exemple de pack d'assets** : un pack peut suffire pour le visuel quand l'angle est neuf. Rien dans la vidéo ne nomme le pack | [VIDÉO] |
+| 04:37 à 05:11 | **Démo vitrine** avant les systèmes : couloir, néon qui clignote, ombre, un sursaut ; **bien la filmer**, la publier sur Shorts, TikTok, Insta ; lire les réactions. À l'image : rig de caméras dans un éditeur 3D (`tile_059`) | J0 (clip du hall et de la lampe qui clignote) | [VIDÉO] |
+| 05:11 à 05:29 | Undertale : démo gratuite en mai 2013, financement participatif (objectif 5 000 $, plus de 50 000 $ de près de 2 400 contributeurs), sortie 2015 | Mesure d'intérêt avant le gros du travail | [VIDÉO] |
+| 05:29 | **Tests en silence** : regarder quelqu'un jouer sans rien dire. À l'image : deux personnes devant des PC (`tile_061` à `tile_067`) | Séance à chaque jalon | [VIDÉO] |
+| 05:46 à 06:19 | **Six métiers** en solo ; mettre l'énergie là où le jeu se distingue ; **« utiliser des assets ou faire appel à quelqu'un »** ; personne n'achète parce que chaque caillou est modélisé à la main | Consigne 8 : banques au §8, **sur accord de JD pour toute dépense** | [VIDÉO] |
+| 06:19 à 06:53 | **Règle des 90/90** : menus, bugs, **fichiers de sauvegarde, manettes, réglages**. À l'image : barre 90 % / 10 % (`tile_080`) | J4 réservé | [VIDÉO] |
+| 06:53 à 07:27 | **Organiser le projet** dès le début, **routine**, tâches courtes, couper une fonction plutôt que repousser la sortie | §2 ligne 10 | [VIDÉO] |
+| 07:45 à 08:12 | **Page Steam tôt** : les **wishlists** nourrissent l'algorithme | Page Steam dès que J0 est publié | [VIDÉO] |
+| 08:12 à 09:14 | Communiquer avec de la valeur ; viser festivals, communautés, streamers **de son genre** (Among Us, sorti en 2018, décolle deux ans après) | @APOTsignal, brouillons seulement | [VIDÉO] |
+| 09:14 à 09:56 | **Steam : 100 $ par jeu** (la vidéo affiche « 100 € » à l'écran, `tile_113` ; le tarif officiel est de 100 USD d'après Steamworks) ; page visible **2 semaines minimum** ; **revue par le personnel de Steam à chaque modification de paquet** (il était encore en revue la veille de sa sortie) ; créer une société ; **quelqu'un clique sur « publier »** (écrans de revue et de publication, `tile_114` à `tile_119`) | J5, avec marge de revue | [VIDÉO] |
+| 09:56 à 10:23 | Après la sortie : bugs, avis, correctifs, contenu ; maintenir le jeu des semaines | Temps réservé | [VIDÉO] |
+| 10:23 à 10:39 | Finir son premier jeu ; « ouvre le dossier et prends le plus petit projet, et finis-le » | Consigne 15 | [VIDÉO] |
+| image seule | Outils vus à l'écran **sans être nommés dans le texte** : *Material Maker* (graphe de matériaux, `tile_066`) ; comparaison d'éclairage global d'intérieur (`tile_085`) ; un outil de plan de ville (`tile_016`, `tile_087`, nom illisible) | À titre d'indice seulement, rien n'est décidé | [VIDÉO, image] |
+| non dit | **Pas de budget, pas de calendrier, pas de comparaison de moteurs, pas de nom de banque autre que Fab, pas de Blender, pas de Mixamo, pas de banque de sons** | Tout ce qui suit sur ces sujets est **[HORS VIDÉO]** (§8, §9) | [HORS VIDÉO] |
+
+## 8. Banques d'assets (recherche du 28 nov. 2026, **[HORS VIDÉO]**)
+
+Fiche complète, avec licences, prix et réserves : [`banques-d-assets.md`](banques-d-assets.md). Une page visuelle pour choisir avec Bender accompagne ce document. Aucune dépense, aucun compte créé.
+
+- **Gratuites et CC0** (aucun accord de dépense) : **Poly Haven** (HDRI, textures, modèles), **ambientCG** (matières). Déjà utilisées par Bender.
+- **Gratuite, licence plus stricte que CC0** : **Quixel Megascans sur Fab**, gratuit depuis le 5 nov. 2026 d'après Quixel ; licence Fab Standard (tout moteur, commercial, pas de redistribution seule).
+- **Sons** : **Sonniss GDC** (gratuit, commercial, sans mention, entraînement d'IA interdit) et **Freesound** (licence **par son** : préférer CC0 ; CC BY exige la mention ; NC exclu).
+- **Animations** : **Mixamo** (gratuit avec compte Adobe, libre de redevances) pour les ados et la locomotion de base ; **jamais d'envoi d'Apot** à un service tiers.
+- **À manier avec soin** : **Fab** (clause supplémentaire possible par fiche, par exemple **interdiction des NFT et de la blockchain** vue sur une fiche), **Unity Asset Store** (verrou Unity en pratique ; clause interdisant les « représentations de valeur » sans autorisation), **Sketchfab** (licence par modèle ; éviter NC, ND, SA), **Blendkit** (abonnement ; clause d'extraction floue).
+- **Vérification des dires de Bender** : confirmée, avec les réserves ci-dessus ; détail dans `banques-d-assets.md` §1.
+- **Règle pour le wallet, $APOT et les cNFT** **[HYPOTHÈSE à valider par JD]** : pour tout objet lié à une valeur, **uniquement du fait maison ou du CC0**.
+- **Registre d'attribution** tenu dès le premier asset de banque.
+
+**Répartition proposée, à choisir avec Bender** (avis de Bender du 28 nov., 19:54) : **fait maison** = rig et personnage d'Apot, meubles et objets à histoire des trois pièces, architecture du grenier, physique, éclairage du salon, coin douillet. **En banque** = matières, HDRI, petits objets neutres (vaisselle, plantes, bocaux, livres), animations de base, sons. Par pièce : salon presque tout maison ; cuisine : meubles maison, vaisselle, épices et bocaux en pack ; salle de bain : meubles maison, carrelage, savon et flacons en pack. **Rien n'est acheté sans l'accord de JD.**
+
+## 9. Pipeline 3D et moteur : texte de Bender
+
+Texte complet de Bender dans [`pipeline-3d.md`](pipeline-3d.md), intégré tel que livré (**pas de coupe du design** : les trois pièces, le hall et la trappe, l'ultra-réalisme et la physique restent). En bref :
+
+- **Méthode « hero »** (validée par JD sur le snowboard v2) : géométrie dense, textures de scans CC0, couches d'usure, **bake vers un maillage de jeu avec cartes 2K** (couleur, normale, ORM), masses réelles, validateur à 0 erreur.
+- **Export** : **FBX + glTF**, cartes PBR en PNG/TGA (couleur en sRGB, normale et ORM en linéaire), collisions `UCX_`, JSON de physique, **LOD0 à LOD2** ; **BC7/BC5 sur Steam Deck, ASTC sur le Fold** (6×6, 4×4 sur les props proches) ; compression faite par les moteurs, pas dans Blender. Échelle : 1 unité = 1 cm sous Unreal, 1 m sous Unity.
+- **Ordre de construction 3D** : démo précoce, tranche de test moteur, salon, cuisine, salle de bain, hall et trappe, rig et physique, tâches courtes par asset, passes de polish, export et maintenance.
+- **Essai Unreal contre Unity** : même tranche (salon, rig d'Apot, corps rigides à masses réelles) sur **Steam Deck et Fold** (écran de couverture et écran intérieur), cible 30 images/s [HYPOTHÈSE à mesurer]. Une **tranche de test n'est pas une coupe**. Blocage honnête : produire les builds demande un poste avec GPU ; l'ordinateur de Bender n'en a pas ; l'option Runpod demande un devis et le go de JD.
+- **Avis de Bender (préalable, pas une décision)** : **Unity 6 + URP** comme favori à battre, parce que Steam et Android se tiennent mieux dans un **pipeline unique** avec un niveau de qualité par plateforme ; Lumen et Nanite ne sont pas un chemin mobile livrable. Il changera d'avis si URP rate le plancher visuel sur le Deck ou si Unreal tient 30 images/s sur le Fold. **Le choix reste à JD (Q39).**
+- **Note** : Bender écrit « on n'achète pas d'assets de marché pour remplacer nos props, sauf demande explicite de JD ». La demande de JD du 28 nov. (choisir les banques avec Bender) vaut pour la **matière première et les objets neutres** du §8, pas pour remplacer les objets d'identité.
+
+---
+
+## 10. Décisions demandées à JD
 
 1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. Sortie simultanée sur Steam et mobile (JD, 28 nov., 19:48).
 2. **Moteur** : Unreal ou Unity, après l'essai de §5 (Steam Deck et téléphone) avec Bender.
 3. **Démo vitrine (J0)** : critère de réussite et accord pour publier.
 4. **Dépenses futures**, annoncées au cas par cas : comptes Steam, Apple et Google, assets, serveur, IA, génération de clips.
+4bis. **Banques d'assets** (§8) : lesquelles pour J0 et J1 (proposition : Poly Haven, ambientCG, Megascans gratuits, Sonniss et Freesound CC0), et règle « fait maison ou CC0 uniquement » pour les objets liés à une valeur (wallet, $APOT, cNFT).
 5. **Apot dans le clip de vitrine** : rendu du rig par Bender, ou génération (Q2).
 
 ---
 
-*Prochaine mise à jour : après la réponse de Bender (rig, grenier, budgets) et celles de JD.*
+*Prochaine mise à jour : après les choix de banques par JD et Bender et l'essai de moteur.*
