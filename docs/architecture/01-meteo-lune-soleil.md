@@ -351,4 +351,4 @@ Aucune de ces réactions n'appelle un modèle de langage.
 - **[À JD]** hébergement du proxy ; contact public pour le `User-Agent` ; texte d'opt-in ; lecture et acceptation des conditions de MET par une personne responsable.
 - **[À JD]** le ciel d'Apot suit-il la ville choisie ou l'horloge de l'appareil (§5) ?
 - **[À Bender]** orientation du grenier par rapport au nord (`GrenierOrientationDeg`), position des fenêtres et du velux pour le rayon de lune.
-- **Incohérence relevée** : `decisions_brainstorm.md` dit au résumé « brouillard : deux niveaux, dépôt MIT C17 au palier haut », alors que sa recommandation détaillée dit « **d partout** (fausses brumes) au lancement, plus **a en option au palier Steam/Deck** seulement si la mesure montre de la marge ». Cette spec suit la **recommandation détaillée** (C17 optionnel) ; à confirmer.
+- **Brouillard** : le résumé du brainstorm est désormais aligné sur la recommandation détaillée du §2 (fausses brumes au lancement, C17 optionnel si la mesure le permet). Cette spec suit cette lecture.
