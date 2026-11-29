@@ -1,15 +1,17 @@
-# Apot vivante : design produit et jeu (v0.6.2)
+# Apot vivante : design produit et jeu (v0.6.3)
 
 > **Provenance (28 nov. 2026)** : ce document a été rédigé dans le dépôt de l'agent `eNudimmud/A-POT` (branche `design/apot-tamagotchi`, tête `83023fd`) et déplacé ici sur décision de JD : les éléments du tamagotchi vont dans `tamagotchi-app`. Les chemins `docs/CORE.md`, `docs/BOUNDARIES.md`, `docs/MASCOT.md`, `memory/CANON.md` et `SOUL.md` désignent des fichiers du dépôt **A-POT**, pas de celui-ci. Voir `docs/design/heritage-enki.md` pour l'héritage de l'ancien projet ENKI.
 
 > Statut : **BROUILLON à valider par JD**. Aucun code écrit, aucune dépense engagée, rien de public.
-> **Moteur (JD, 28 nov. 2026, 19:37)** : Flutter est abandonné et le moteur n'est **pas** le web. Le tamagotchi sera natif, ultra réaliste, sous **Unreal Engine ou Unity** (choix ouvert, Q39). Tout ce qui concerne PWA, three.js, React Three Fiber et budgets de performance web est **remplacé** ; le choix du moteur redéfinira les budgets, avec Bender.
+> **Moteur (JD, 29 nov. 2026, 01:52)** : **Unity 6 + URP**, même rendu sur Steam Deck et Fold, HDRP exclu. Flutter et le web sont abandonnés depuis le 28 nov. (19:37) ; Q39 (Unreal ou Unity) est **clos**. Tout ce qui concerne PWA, three.js, React Three Fiber et budgets de performance web est **obsolète**. Les budgets et l'export suivent Unity, avec Bender (voir [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md)).
 > **Plateformes (JD, 28 nov. 2026, 19:46)** : **Steam et mobile** (les deux). Les mentions « téléphone » et « PWA » ci-dessous se lisent avec cette cible ; voir [`docs/plan/plan-de-developpement.md`](../plan/plan-de-developpement.md) §6.
 > Date : 17 nov. 2026 (Europe/Zurich). Branche d'origine : `design/apot-tamagotchi` du dépôt A-POT (voir provenance ci-dessus).
 > Sources internes : `docs/CORE.md`, `docs/BOUNDARIES.md`, `memory/CANON.md`, `SOUL.md`, `docs/MASCOT.md`, et les anciens docs E*NKI (`TAMAGOTCHI_IA_PRODUCTDOC.md`, `TAMAGOTCHI_IA_TECHSCHEMA.md`, `Brief_Tamagotchi.md`, août 2026).
 > Décisions JD des 16 et 17 nov. 2026 intégrées. v0.2 (17 nov.) : coupe-circuit budgétaire à paliers, éléments payants en plus d'Apot+, tenues remplaçables, activités gratuites sans IA qui font évoluer Apot. v0.3 (17 nov.) : système de récompenses (gain garanti à chaque activité, objets rares, mois d'Apot+ à gagner, séries avec gel gratuit), tirages toujours gratuits. v0.4 (17 nov.) : activités réorganisées en missions raccord avec le lore et activités chill (journal des versions en §14). v0.5 (17 nov., 07:40) : intro par le crash, paiements en devises ou stablecoins (plus de $APOT dans le jeu), wallet via PayBox + MoonPay, économie sécurisée, IA hybride. v0.5.1 : jeu ouvert à tous les âges, un wallet PayBox par joueur débloqué par paliers d'âge, IA au service de la variété et de la surprise. v0.5.2 : wallet créé automatiquement par PayBox pour chaque Apot (confirmé par JD). v0.5.3 : wallet secret, fermé jusqu'à la majorité prouvée et plusieurs semaines de jeu, 1 $APOT caché par compte éligible.
 
 **Canon visuel utilisé ici (prime sur `docs/MASCOT.md`, périmé) :** refs J1 à J6 de JD (10 nov. 2026) uniquement. Ligne ECG dorée **seulement sur l'avant de la capuche**. Grand λ doré brodé dans le dos de la combinaison en denim indigo. Mains à **4 doigts** : un pouce et trois longs doigts fins terminés par de petites boules arrondies, peau gris-beige mouchetée, **jamais 5 doigts**. Depuis le 13 nov. 2026, Apot est **une fille (elle)** : une enfant alien qui découvre la Terre, mignonne et chaotique, avec la témoin franche en dessous.
+
+**Persona dans le jeu (29 nov. 2026)** : l'Apot du tamagotchi est **féminine (« elle »)**, cohérente avec cette persona, et c'est **la version enfant, pour tous les âges** (JD, v0.5.1). Le **registre rude du compte X** (persona de `A-POT/docs/CORE.md` et `BOUNDARIES.md`, au masculin, « rude, franche, politiquement incorrecte ») **reste hors du prompt du jeu**. `CORE.md` n'est pas modifié.
 
 **Convention chiffres :** tout chiffre marqué **[SOURCE]** vient d'une page publique lue le 17 nov. 2026 (lien en §7.6). Tout chiffre marqué **[HYPOTHÈSE]** est une estimation de travail, à remplacer par des mesures réelles.
 
@@ -27,7 +29,7 @@ Apot est une petite alien en 3D qui atterrit dans ton téléphone sans rien savo
 
 **L'ancienne version de ce paragraphe était inventée et contredisait le lore** (terrain vague, clôture, tuyau d'arrosage, pomme de pin, plaque gravée, voile de freinage, enquêteurs sur le site du crash). JD l'a rejetée le 22 nov. 2026. Elle est retirée.
 
-**Le vrai lore du crash** est résumé, avec ses sources, dans `/workspace/apot-lore-crash-digest.md`. Il s'appuie sur le repo `APOT---Wrong-Departure`, les plans du clip (`06-clip-wrong-departure/shot-01…09`), les images d'univers (`07-univers-wrong-departure/u01…u32`), le film final et les posts d'@APOTsignal. En bref :
+**Le vrai lore du crash** est résumé, avec ses sources, dans `/workspace/apot-lore-crash-digest.md`. Il s'appuie sur le dépôt `/home/box/apot/APOT---Wrong-Departure`, les plans du clip (`06-clip-wrong-departure/shot-01…09`), les images d'univers (`07-univers-wrong-departure/u01…u32`), le film final et les posts d'@APOTsignal. En bref :
 - Apot, une enfant d'une civilisation ancestrale, poursuit sa pelote jusque dans une capsule, appuie deux fois sur le bouton rouge malgré sa mère (« Countdown cancelled. » puis « Immediate departure. ») et part vers la Terre (film *Wrong Departure*, 1:56–2:36).
 - Arrivée : la Terre de nuit par le hublot, puis un météore. Une femme au volant d'un vieux van blanc le voit tomber dans une vallée de conifères noyée de brume et s'arrête sous un réverbère. La capsule finit dans une forêt de nuit, au milieu des troncs cassés, de la fumée et des braises. Une ligne dorée plate devient λP⊙T (film 3:15–4:14).
 - Juste après (canon JD du 8 nov., `/workspace/apot-com/lore-terre/saison-1.md` §2 et §5, et post X https://x.com/i/status/2119567199526441159) : quatre jeunes en soirée au camping (Milo, Lou, Sami, Iris) arrivent à vélo. Milo fanfaronne, voit Apot à moitié assommée, hurle et se cache derrière un arbre. Apot dit « noru » (« reste un peu »), son premier mot ; Lou et Iris s'apaisent et l'enveloppent dans une couverture. Milo revient, et **ils repartent à cinq** : la capsule reste vide sur le site. Ensuite seulement, la journaliste (la femme au van) y prend photos et pièces, puis l'hélicoptère des enquêteurs arrive. Depuis le crash, plus aucun contact avec sa planète ni sa mère.
@@ -655,21 +657,25 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
 
 ## 9. Architecture technique
 
+Le détail d'implémentation (assemblies, contrats, critères d'acceptation) est dans [`docs/architecture/`](../architecture/README.md). Ce paragraphe fixe le cadre produit.
+
 ```
-[Client natif, Unreal ou Unity]           [Serveur]                              [Externes]
- (remplace React + three.js : OBSOLÈTE) →  API (TypeScript, Fastify)          →  LLM (xAI grok-4.3 / flash-lite)
- Apot riggée (format selon le moteur)          Moteur de règles (N0–N4)          →  TTS / STT
+[Client Unity 6 + URP]                    [Serveur]                              [Externes]
+ Steam (Deck/PC) et Android (Fold)    →  API (TypeScript, Fastify)          →  LLM (xAI grok-4.3 / flash-lite)
+ Apot riggée (FBX, Generic)                Moteur de règles (N0–N4)          →  TTS / STT
  Animations, blendshapes, lipsync          Exécuteur d'outils (bac à sable)  →  Web search
  Comportements procéduraux (gratuits)      Mémoire : Postgres + pgvector     →  OAuth : Google, X, Gmail/Outlook
- (service worker web : OBSOLÈTE)             File de tâches (extraction, rappel)→  Solana RPC (Helius), Bubblegum (cNFT)
+ Couche diégétique, sans HUD               File de tâches (extraction, rappel)→  Solana RPC (Helius), Bubblegum (cNFT)
  Wallet : PayBox (+ MoonPay), facultatif   Journal d'audit, compteurs de coût→  Stripe (cartes, USDC), MoonPay
- Moteur de dialogue hybride (couches 0–3) Routeur IA (petit / grand modèle) →  API météo (avec consentement)
+ Moteur de dialogue hybride (couches 0–3) Routeur IA (petit / grand modèle) →  Proxy météo MET Norway (avec consentement)
 ```
 
-- **Client** : natif, sous **Unreal Engine ou Unity** (JD, 28 nov. 2026 ; choix ouvert, Q39). **Remplacé** : PWA, React Three Fiber / drei, et les cibles web (30 fps sur téléphone milieu de gamme, premier affichage < 3 s en 4G, GLB < 8 Mo), à refaire avec le moteur choisi. Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
-- **Notifications** : ~~push web via PWA sur iOS~~ **obsolète** (client natif) ; à redéfinir avec le moteur.
+*Note historique (28 nov.)* : le client était encore « Unreal ou Unity » (Q39 ouvert). **Clos le 29 nov.** : Unity 6 + URP. Le schéma PWA / three.js était déjà obsolète.
+
+- **Client** : natif, **Unity 6 + URP** (JD, 29 nov. 2026, 01:52), même rendu sur Steam Deck et Fold, HDRP exclu. Deux paliers de qualité (`Apot_High`, `Apot_Mobile`) dans un seul projet. **Obsolète** : PWA, React Three Fiber / drei, et les cibles web (30 fps sur téléphone milieu de gamme, premier affichage < 3 s en 4G, GLB < 8 Mo). Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
+- **Notifications** : natives. Sur **Android 13 et plus**, permission `POST_NOTIFICATIONS` demandée dans la couche explicite, après un premier moment de jeu, jamais au démarrage ; refus = aucune relance. **Steam** : aucune notification système. Texte neutre, jamais culpabilisant, au plus une par jour, jamais entre 21:00 et 09:00, aucune pour une série (détail : [`02-couche-diegetique-sans-hud.md`](../architecture/02-couche-diegetique-sans-hud.md) §3.7).
 - **Serveur** : une API TypeScript. Le LLM renvoie `{dire, expression, animation, plan_outil?}` en JSON validé par schéma. Le moteur de règles calcule le plafond (§6.1), demande confirmation si N2/N3, refuse N4 sans exception.
-- **Persona** : prompt système construit depuis `SOUL.md`/`CORE.md` adapté à la version enfant (elle), plus les sondes anti-dérive de `evals/probes.yaml` lancées en CI sur chaque changement de prompt.
+- **Persona** : le prompt du jeu est **la version enfant, féminine (« elle »), pour tous les âges**. Il s'appuie sur `SOUL.md`/`CORE.md` du dépôt A-POT **adaptés à cette version**. Le **registre rude du compte X** (persona au masculin de `CORE.md` / `BOUNDARIES.md`) **reste hors du prompt du jeu**. `CORE.md` n'est pas modifié. Sondes anti-dérive de `evals/probes.yaml` lancées en CI à chaque changement de prompt.
 - **Mémoire** : Postgres (profil, souvenirs, force, dates de rappel) + pgvector pour retrouver les souvenirs pertinents. Extraction asynchrone toutes les ~5 répliques.
 - **Voix** : TTS xAI ou ElevenLabs (à tester à l'oreille). Voix synthétique **conçue** pour Apot, jamais clonée d'une personne réelle. STT : API navigateur gratuite si disponible, sinon STT streaming.
 - **Dialogue hybride** (§7.10) : la plupart des répliques sont écrites, à choix multiples ou pré-générées, et tournent côté client ; le serveur ne réveille le petit ou le grand modèle que quand c'est utile.
@@ -688,19 +694,19 @@ Date et lieu de Breakpoint 2027 : **non connus ici, à confirmer** (§13).
 
 ## 10. Liste d'animations pour Bender
 
-Objectif : un rig unique, exporté vers le moteur (format d'export à confirmer selon Unreal ou Unity ; le glTF 2.0 binaire prévu pour three.js est **obsolète**). Référence visuelle : **J1 à J6 uniquement**.
+Objectif : un rig unique, exporté vers **Unity 6 + URP** en **FBX** (format d'import moteur). Le **glTF/GLB** reste le format d'aperçu (essayage, rendus) ; il n'est plus le format d'import (l'ancien glTF 2.0 binaire prévu pour three.js est **obsolète**). Référence visuelle : **J1 à J6 uniquement**. Pipeline détaillé : [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md) §6 et [`docs/plan/pipeline-3d.md`](../plan/pipeline-3d.md) §4.
 
 ### 10.1 Contraintes d'export
-> Les budgets ci-dessous (≤ 25 000 triangles, 2 textures 2K, 30 fps) visaient le web et sont **à revoir** avec le moteur choisi et Bender.
-- Y vers le haut, unités en mètres, échelle réelle cohérente (taille d'Apot à fixer par JD, environ 0,6 m **[HYPOTHÈSE]**). Origine aux pieds, face vers +Z.
-- ≤ 25 000 triangles, ≤ 2 textures 2K (corps, vêtements), matériaux PBR métal/rugosité. Broderies (ECG avant capuche, λ dos) **en texture**, pas en géométrie.
+> Les budgets ci-dessous (≤ 25 000 triangles, 2 textures 2K, 30 fps) visaient le web et sont **à revoir** avec Bender. `apot_v9` (dépôt privé `APOT-AVATAR`, inachevée) a 371 900 triangles : le budget de LOD est du **travail en cours**, pas une décision à prendre maintenant (plan v0.6.1).
+- **Unity** : Y vers le haut, unités en **mètres**, 1 unité = 1 m, main gauche. Origine aux pieds, face vers +Z. Transformations appliquées (échelle 1) avant export. Taille d'Apot : 0,89 m sur le rig actuel, 0,6 m dans une ancienne hypothèse de ce document ; **à trancher par JD** (plan §11, question 1).
+- Textures 2K (4K seulement pour le corps et la capuche d'Apot), matériaux PBR ; Unity lit un packed **ORM** via le shader `Apot/LitORM` (pas URP/Lit natif). Broderies (ECG avant capuche, λ dos) **en texture**, pas en géométrie.
 - ≤ 4 influences d'os par sommet. Pas de contraintes Blender non bakées : tout est baké en clés à **30 fps**.
-- Blendshapes (shape keys) exportés avec des noms exacts (voir 10.3), sur le mesh qui porte la tête.
+- Blendshapes (shape keys) exportés avec des noms exacts (voir 10.3), sur le mesh qui porte la tête. Rig Unity : type **Generic** (pas Humanoid : 4 doigts, capuche, cordons).
 - **Tenue séparée du corps** (décision JD, 17 nov.) : 
   - mesh `body` (tête, visage, yeux, peau, mains à 4 doigts) et mesh `hood` (capuche, invariant) toujours présents ;
   - la tenue est un mesh à part, `outfit_<nom>` (combinaison, manches, zip, cordons), **skinné sur le même squelette** ;
   - le corps sous la tenue est découpé ou masqué pour éviter les traversées ; la tenue de base `outfit_denim` (ECG avant capuche, λ dos) est livrée en premier ;
-  - un gabarit vierge `outfit_template` (topologie et poids de référence) permet de fabriquer d'autres tenues sans retoucher le rig ; chaque tenue est livrable en .glb séparé, chargé à la demande.
+  - un gabarit vierge `outfit_template` (topologie et poids de référence) permet de fabriquer d'autres tenues sans retoucher le rig ; chaque tenue est livrable en **FBX** (Addressables, chargé à la demande) ; un GLB d'aperçu peut l'accompagner.
 - Chaque clip = une action Blender nommée selon `apot_<catégorie>_<nom>_<loop|once>`, sur le même squelette.
 - **Qui fait quoi** (décision JD du 22 nov., 17:34, qui remplace celle du 17 nov.) : JD et Bender ne modélisent **que** Apot (rig existant), ses tenues, son **lieu de vie**, ses **accessoires** et les **objets de jeu**. **Aucun personnage secondaire ni décor de mise en scène** (capsule en scène, forêt, bande, journaliste, van, enquêteurs, hélicoptère, planète natale, mère) : tout cela devient des clips ou des images générés (§2.1).
 - **Props et décor** : la **liasse de Bender** (`docs/design/grenier/`, commit `cee4572`) fait foi pour le grenier en trois pièces : enveloppe, ouvrants riggés, canapé v3, spec physique, fiche d'Apot (masse provisoire). Besoins du jeu à lui transmettre (doc des 10 minutes, §2) : la **trappe secrète et son échelle** (dans le petit hall entre la cuisine et la salle de bain), les meubles et objets qui portent une zone de jeu dans les trois pièces, les objets de jeu d'Apot (pelote, boîte à signal, carnet, trouvailles secrètes) et des points d'ancrage pour les améliorations de confort. **Retirés** : vélo riggé, lampe et détecteur des enquêteurs, enquêteurs et personnages de la caméra cachée (PNJ), ainsi que l'ampoule nue et la luge (JD, 22 nov.).
@@ -982,7 +988,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 36. **Loyer des comptes de jetons** : PayBox le prend-il en charge à la création du wallet, ou est-ce à nous (≈ 0,00157 SOL par compte) ?
 37. **Missions à repenser** (v0.5.6) : Caméra cachée (fond en image générée + Apot en 3D, à tester), Minuit à vélo (clip récompense ou rythme devant une fenêtre ?), Pièces de la capsule (contredit le lore) : on garde, on transforme ou on coupe ?
 38. **Déménagement** (JD, 22 nov., 18:11 : question ouverte) : à quel moment Apot quitte-t-elle le grenier de Lou pour un lieu à elle (cabane ou chalet) ? Par un stade, un événement de l'histoire (les enquêteurs trop proches ?), ou au choix du joueur ?
-39. **Moteur : Unreal vs Unity** (JD, 28 nov. 2026 : natif, ultra réaliste ; Flutter et le web sont écartés). Lequel des deux ? À trancher avec Bender selon l'import du rig et des tenues, le rendu du grenier (budgets de géométrie, de textures, de physique) et le coût des stores et des licences.
+39. ~~Moteur : Unreal vs Unity~~ **Résolu (JD, 29 nov. 2026, 01:52)** : **Unity 6 + URP**, même rendu Deck et Fold, HDRP exclu. L'essai Deck/Fold devient une validation de performance.
 
 ## 14. Journal des versions
 
@@ -1006,6 +1012,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 | v0.6.0 | 23 nov. 2026 | Grenier de Lou en trois pièces (salon, cuisine, salle de bain), d'après la liasse de Bender (`cee4572`, `grenier/`, source de vérité pour la géométrie et la physique) et les refs avant installation (`/home/box/shared/apot-grenier/refs/`) ; direction JD : une unité, 3D libre ultra réaliste, Apot ne quitte jamais le grenier mais on sent un monde vivant dehors ; nourrir et cuisiner à la cuisine, laver et toilettes à la salle de bain ; liste d'assets renvoyée à Bender ; question du moteur ajoutée (Q39). Doc des 10 minutes en v0.8 |
 | v0.6.1 | 23 nov. 2026 | Décision JD (21:22) : la trappe débouche dans le petit hall entre la cuisine et la salle de bain (zone, arrivée du clip C8, voie de fuite des routines). Doc des 10 minutes en v0.9 |
 | v0.6.2 | 28 nov. 2026 | Décisions JD : Flutter abandonné ; moteur natif sous Unreal Engine ou Unity (Q39 = Unreal vs Unity) ; les plans PWA / three.js et leurs budgets web sont marqués obsolètes. Document déplacé dans `tamagotchi-app` (`docs/design/`). |
+| v0.6.3 | 29 nov. 2026 | Q39 clos : Unity 6 + URP (§9, §10). Note de persona : l'Apot du jeu est féminine (« elle »), version enfant pour tous les âges ; le registre rude du compte X reste hors du prompt ; `CORE.md` n'est pas modifié. Chemin du lore : `/home/box/apot/APOT---Wrong-Departure`. |
 
 ---
 

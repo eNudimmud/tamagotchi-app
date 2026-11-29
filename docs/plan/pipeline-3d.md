@@ -1,8 +1,8 @@
-# Pipeline 3D et moteur : texte de Bender (v finale du 28 nov. 2026)
+# Pipeline 3D et moteur : texte de Bender (v finale du 28 nov. 2026, mise à jour 29 nov.)
 
-*28 nov. 2026 (Europe/Zurich). **Auteur : Bender** (3D). Texte intégré tel que livré, avec seulement cet en-tête réécrit. Complément au [plan de développement](plan-de-developpement.md) (v0.4). Rien n'est poussé, rien n'est dépensé. **L'avis Unreal / Unity du §9 est celui de Bender, un avis préalable à confirmer par le test du §8 : ce n'est pas une décision** (le choix du moteur reste à JD, Q39). Le sourcing des banques d'assets est dans [banques-d-assets.md](banques-d-assets.md).*
+*28 nov. 2026 (Europe/Zurich). **Auteur : Bender** (3D). Texte intégré tel que livré, avec seulement cet en-tête réécrit. Complément au [plan de développement](plan-de-developpement.md). Rien n'est poussé, rien n'est dépensé. **Moteur décidé (JD, 29 nov. 2026, 01:52) : Unity 6 + URP**, même rendu sur Steam Deck et Fold, HDRP exclu. Le §8 est désormais un **protocole de validation de performance**, plus un comparatif de moteurs. Le §9 conserve l'avis préalable de Bender comme **historique**. Le sourcing des banques d'assets est dans [banques-d-assets.md](banques-d-assets.md).*
 
-Ce texte ne reprend pas le plan par jalons d'Apot. Il ajoute : ce que montrent les images de la vidéo, la spécification d'export, l'état du grenier, un protocole de test Unreal / Unity sur **Steam Deck et téléphone Android**, et un avis motivé. Les ajouts qui ne viennent pas de la vidéo sont marqués **[HORS VIDÉO]**.
+Ce texte ne reprend pas le plan par jalons d'Apot. Il ajoute : ce que montrent les images de la vidéo, la spécification d'export, l'état du grenier, un protocole d'essai sur **Steam Deck et téléphone Android**, et (au §9) l'avis motivé d'avant la décision. Les ajouts qui ne viennent pas de la vidéo sont marqués **[HORS VIDÉO]**.
 
 **Décision de JD (via Apot), à prendre en compte ici :** plateformes cibles = **Steam + mobile**. Le mobile de JD est un téléphone pliable de classe Android (« Fold »). On ne suppose pas iOS.
 
@@ -85,9 +85,9 @@ Le canapé **v7.5** et le snowboard **v2** restent les versions validées par JD
 
 ---
 
-## 4. Spécification d'export (Unreal et Unity)
+## 4. Spécification d'export (Unity 6 + URP)
 
-Les deux moteurs restent possibles jusqu'au test. Chaque asset livre **les deux** formats, avec les mêmes cartes PBR. Aucun FBX n'existe encore dans `work/assets/` (seulement des GLB + JSON de physique) : c'est le trou à boucher avant le test.
+**Moteur retenu : Unity 6 + URP** (JD, 29 nov. 2026). Les consignes Unreal ci-dessous (échelle 1 unité = 1 cm, préfixe de collision `UCX_`) sont conservées comme **historique** et comme convention d'export Blender : Unity importe le FBX à l'échelle 1 (1 unité = 1 m) et convertit les meshes `UCX_*` en `MeshCollider` convexes (voir [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md) §6). Chaque asset livre **FBX** (import moteur) et **glTF/GLB** (aperçu), avec les mêmes cartes PBR. Aucun FBX n'existe encore dans `work/assets/` (seulement des GLB + JSON de physique) : c'est le trou à boucher avant l'essai.
 
 ### Formats
 
@@ -181,63 +181,65 @@ Aucun essai payant n'est lancé ici.
 
 ---
 
-## 8. Protocole de test Unreal vs Unity (Deck + Fold)
+## 8. Protocole de validation de performance (Unity 6 + URP, Deck + Fold)
 
-Objectif d'Apot, précisé par le choix de JD : importer **le rig d'Apot + le salon** dans les deux moteurs, **sans dépense si possible**, et mesurer à **30 images/s** sur la machine cible la plus faible. La plus faible n'est plus seulement le Deck : c'est **le plus bas des deux**, Deck et Fold (y compris l'écran interne, plus dense).
+**Décision (JD, 29 nov. 2026, 01:52, Europe/Zurich)** : le moteur est **Unity 6 + URP**, **le même rendu** sur Steam Deck et Fold, **HDRP exclu**. Ce protocole **ne sert plus à choisir un moteur**. Il **valide la performance** à **30 images/s** sur les deux appareils (y compris l'écran interne du Fold, plus dense). Le détail opérationnel (scénarios, journal CSV, seuils) est dans [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md) §7. Ce qui suit conserve la **tranche** et les **métriques** de Bender.
 
-La scène de test est volontairement une **tranche** : salon + rig + quelques corps rigides. Ce n'est **pas une coupe du design**. Le jeu garde les trois pièces, l'ultra-réalisme et la physique ; cuisine, bain, hall, trappe et les passes de physique plus poussées se construisent ensuite, dans le moteur choisi, selon le §6.
+**Note historique.** Jusqu'au 29 nov., cette section comparait Unreal et Unity (quatre builds, décision après une phase D chez JD). Ce comparatif est **clos**. L'avis préalable de Bender et les raisons du désaccord sont conservés au §9, comme historique.
 
-La vidéo n'impose pas ce test. **[HORS VIDÉO]** C'est la façon honnête de choisir un moteur alors que l'auteur ne les compare pas.
+La scène de test est volontairement une **tranche** : salon + rig + quelques corps rigides. Ce n'est **pas une coupe du design**. Le jeu garde les trois pièces, l'ultra-réalisme et la physique ; cuisine, bain, hall, trappe et les passes de physique plus poussées se construisent ensuite, dans Unity, selon le §6.
 
-### Scène unique, deux projets
+### Scène unique, un projet Unity
 
-Même contenu, mêmes caméras, même parcours :
+Même contenu, mêmes caméras, même parcours, **deux paliers de qualité** (`Apot_High` sur Deck/PC, `Apot_Mobile` sur le Fold) dans le même projet :
 
 1. Tranche salon : props de la §5 (canapé v7.5, table, bibliothèque, télé/malle, lumières, rideaux, etc.).
 2. Rig d'Apot : une idle et une courte marche du hall visuel (entrée) jusqu'au coin douillet.
 3. Éclairage de veillée : lampes du salon, un cycle de clignotement (celui du clip de démo), pas de soleil de midi.
 4. Deux caméras fixes (plan large type ref salon, plan rapproché sur Apot) + un trajet à la manette / au tactile de 30 s.
-5. Physique dans la tranche de test, puisque la physique fait partie du design : plusieurs corps rigides aux **masses réelles** du JSON (par exemple mug, bol de popcorn, sac à dos, boîte de pizza, jeu de société) — gravité, collisions, sommeil des corps, une saisie ou un lancer court. On vérifie que les deux moteurs respectent l'échelle et les masses. Les passes plus poussées (canapé souple, ragdoll, etc.) restent au programme ; elles ne sont juste pas exigées de cette première tranche de mesure.
+5. Physique dans la tranche de test, puisque la physique fait partie du design : plusieurs corps rigides aux **masses réelles** du JSON (par exemple mug, bol de popcorn, sac à dos, boîte de pizza, jeu de société) — gravité, collisions, sommeil des corps, une saisie ou un lancer court. On vérifie que Unity respecte l'échelle (1 unité = 1 m) et les masses. Les passes plus poussées (canapé souple, ragdoll, etc.) restent au programme ; elles ne sont juste pas exigées de cette première tranche de mesure.
 
 ### Cibles de build et chemins de rendu
 
-| | Unreal | Unity |
-|---|---|---|
-| Steam / Deck | Linux (Vulkan), profil Steam Deck si disponible. Niveau de qualité **desktop** : variante optionnelle Lumen / Nanite pour documenter l'écart visuel et de perf sur Deck. La variante **à comparer pour la décision** est le niveau scalable du même projet (réglages basés sur ce que le chemin mobile peut tenir), pour juger un look cohérent entre plateformes. | **URP**, niveau de qualité « Deck / PC ». Pas de HDRP : HDRP n'est pas supporté sur Android ([comparatif des pipelines, Unity 6](https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/choose-a-render-pipeline/feature-comparison) ; [Android requirements](https://docs.unity.com/en-us/engine/7000.0/manual/platform-specific/android/introducing/requirements-and-compatibility)). |
-| Fold (Android) | Niveau de qualité **mobile** : renderer mobile (Forward ou Deferred mobile), Vulkan. Lumen et Nanite ne sont pas un chemin mobile livrable aujourd'hui — c'est une limite de plateforme, traitée comme un palier de qualité, pas comme une coupe du design. Lumen mobile est expérimental (UE 5.4+, Android Vulkan SM5, renderer desktop, coût élevé) ; Epic **ne recommande pas encore de l'expédier**. Pas de support iOS/tvOS pour ce chemin. ([Lumen on Mobile](https://dev.epicgames.com/documentation/unreal-engine/using-lumen-global-illumination-on-mobile-in-unreal-engine)) Nanite : plateformes officielles desktop/consoles DX12 SM6, pas Android officiel. ([Nanite](https://dev.epicgames.com/documentation/unreal-engine/nanite-virtualized-geometry-in-unreal-engine)) Textures ASTC. | **URP** Android, Vulkan de préférence, OpenGL ES 3.1+ en repli. Textures ASTC. Même projet que le Deck, **autre niveau de qualité**, mêmes assets. |
+| Cible | Chemin |
+|---|---|
+| Steam / Deck | **URP**, palier `Apot_High` : Linux, Vulkan. Pas de HDRP (pas d'Android, donc exclu tant que le mobile fait partie des cibles). |
+| Fold (Android) | **URP**, palier `Apot_Mobile` : Vulkan de préférence, OpenGL ES 3.1+ en repli seulement si un appareil l'exige. Textures ASTC. **Le même projet**, un autre niveau de qualité, les mêmes assets. |
 
-On ne prépare pas de cible iOS.
+On ne prépare pas de cible iOS au lancement.
 
-### Métriques (les deux moteurs, les deux appareils)
+### Métriques (les deux appareils)
 
 Cible : **30 im/s tenues** (moyenne et 1 % bas ≥ 30, soit frame time ≤ 33,3 ms), pendant le trajet de 30 s **et** en plan fixe rapproché.
 
 | Mesure | Comment |
 |---|---|
-| Images/s, frame time (moy., 1 % bas, max) | `stat fps` / `stat unit` (Unreal) ; Frame Timing / Profiler (Unity). Enregistrement d'une passe de 30 s. |
+| Images/s, frame time (moy., 1 % bas, max) | Frame Timing / Profiler (Unity), plus le journal CSV intégré prévu par l'architecture 03 §7. Enregistrement d'une passe de 30 s, et d'une passe de 10 min (stabilité). |
 | Mémoire | Deck : RSS. Android : PSS (adb `dumpsys meminfo`). Pics au chargement et en cours de jeu. |
 | Thermiques | Deck : température APU / limite de TDP si lisible (MangoHud ou Steam overlay). Fold : état thermique Android + éventuelle baisse d'horloge après 5 et 15 min. Les deux : le test continue assez longtemps pour voir le throttle. |
 | Temps de chargement | Du splash à la première image jouable, 3 lancements froids. |
 | Taille du build | Paquet Linux/Deck et APK/AAB Android, avec textures BC ou ASTC déjà cuites (pas le projet éditeur). |
-| Fidélité d'import | Échelle (mètre étalon), axes, squelette, animation, matériaux PBR complets, collisions. Journal d'erreurs d'import = pièce du dossier. |
+| Fidélité d'import | Échelle (mètre étalon : une table de 1,20 m mesure 1,20 unité), axes, squelette, animation, matériaux PBR complets (`Apot/LitORM`), collisions. Journal d'erreurs d'import = pièce du dossier. |
 
 Le Fold se mesure **deux fois** : écran de couverture et écran interne déplié. Un 30 im/s sur la couverture et 20 im/s à l'intérieur compte comme un échec de la cible « 30 partout », à noter clairement.
 
 ### Phases
 
-**A — Gratuit, sur mon ordinateur (pas de GPU).** Pack d'export §4, rapport de validation (tris, UVs, unités, masses, 0 erreur au validateur). Scène Blender de contrôle à l'échelle. Aucune image/s ici.
+**A — Gratuit, sur l'ordinateur de Bender (pas de GPU).** Pack d'export §4, rapport de validation (tris, UVs, unités, masses, 0 erreur au validateur). Scène Blender de contrôle à l'échelle. Aucune image/s ici.
 
-**B — Import éditeur.** Bloqué tant qu'il n'y a pas de poste GPU (PC de JD, ou Runpod après devis et go, ou tentative Unity sur le Deck). Critères : import sans erreur bloquante, échelle juste, rig animé, matériaux branchés, lumière de veillée posée, corps rigides aux bonnes masses. On chronomètre le temps de mise en place chez les deux moteurs.
+**B — Import éditeur.** Bloqué tant qu'il n'y a pas de poste GPU (PC de JD, ou RunPod après devis et go, ou tentative Unity `-batchmode` sur le Deck). Critères : import sans erreur bloquante, échelle juste, rig animé, matériaux branchés, lumière de veillée posée, corps rigides aux bonnes masses.
 
-**C — Cuisson des builds** (même contrainte de poste GPU). Quatre (ou cinq) paquets : Unreal Deck, Unreal Android, Unity Deck, Unity Android ; plus, si on a le temps, Unreal Deck au niveau Lumen+Nanite, comme palier desktop documenté, distinct du palier mobile.
+**C — Cuisson des builds** (même contrainte de poste GPU). **Deux** paquets : Unity Deck (`Apot_High`) et Unity Android (`Apot_Mobile`).
 
-**D — Gratuit, chez JD, sur le Deck et le Fold.** Il installe les quatre builds, lance le parcours, on relève les métriques. Rien n'est publié.
+**D — Gratuit, chez JD, sur le Deck et le Fold.** Il installe les deux builds, lance le parcours, on relève les métriques. Rien n'est publié. Un **échec persistant** des seuils déclenche un **devis RunPod pour profiler** (pas pour changer de moteur), à soumettre à JD.
 
-**Décision.** On garde le moteur qui (1) tient 30 im/s sur **les deux** appareils à un niveau de qualité où le salon reste lisible comme le grenier ultra-réaliste, (2) a demandé le moins de bricolage d'import, (3) laisse une marge thermique. Si l'un tient le Deck mais rate le Fold, on le note : il faudra un palier mobile plus agressif (LOD, textures, éclairage), pas retirer des pièces. Un moteur qui n'arrive pas à 30 im/s sur le Fold même à ce palier est un mauvais choix pour Steam+Android, tant que ces deux cibles tiennent.
+**Décision de l'essai.** On retient les **valeurs de palier** (échelle de rendu, ombres, LOD, brume) qui (1) tiennent 30 im/s sur **les deux** appareils à un niveau où le salon reste lisible comme le grenier ultra-réaliste, (2) laissent une marge thermique. Si le Deck tient et le Fold rate, on note : il faudra un palier mobile plus agressif (LOD, textures, éclairage), pas retirer des pièces.
 
 ---
 
-## 9. Avis Unreal vs Unity
+## 9. Avis Unreal vs Unity (historique, avant la décision du 29 nov.)
+
+*Cette section est conservée telle que Bender l'a écrite le 28 nov. 2026, comme **historique**. Elle ne décide plus du moteur. La décision de JD suit, à la fin.*
 
 ### Ce que dit la vidéo
 
@@ -248,22 +250,24 @@ Rien de comparatif. Les deux (et Godot) sont « complètement gratuits ». Fab e
 **Unreal Engine 5**
 
 - Pour : éclairage et géométrie denses (Lumen, Nanite) sur PC/Steam, si la machine suit. Éditeur Linux officiel, déploiement listé pour Linux et Steam Deck. Licence de jeu : **gratuit jusqu'à 1 M$ de revenu brut vie du produit**, puis **5 %** au-delà (3,5 % si « Launch Everywhere with Epic ») ; ventes Epic Games Store exemptées. Pas de siège à payer pour un jeu sous ce régime. ([Licence UE](https://www.unrealengine.com/license), [EULA / Royalty Addendum](https://www.unrealengine.com/eula/unreal), [FAQ](https://www.unrealengine.com/en-US/faq))
-- Contre : Lumen et Nanite **ne sont pas** le chemin mobile livrable (voir §8). Steam+Android implique donc **deux chemins de rendu** chez Unreal (desktop vs mobile renderer), donc deux paliers de qualité à tenir sur les mêmes assets. Éditeur lourd : hors de mon ordinateur, mal à l'aise sur un Deck. Courbe d'apprentissage plus raide. La redevance 5 % n'arrive qu'après 1 M$, mais elle existe.
+- Contre : Lumen et Nanite **ne sont pas** le chemin mobile livrable (voir l'ancienne version de cette section). Steam+Android implique donc **deux chemins de rendu** chez Unreal (desktop vs mobile renderer), donc deux paliers de qualité à tenir sur les mêmes assets. Éditeur lourd : hors de l'ordinateur de Bender, mal à l'aise sur un Deck. Courbe d'apprentissage plus raide. La redevance 5 % n'arrive qu'après 1 M$, mais elle existe.
 
 **Unity 6**
 
 - Pour : **un** pipeline, **URP**, officiellement supporté sur Windows, Linux, Android, pas HDRP sur Android. Qualités Deck et Fold dans le même projet. Éditeur Linux officiel (Ubuntu 22.04/24.04). Personal **gratuit** tant que revenus + financements sur 12 mois ≤ **200 000 $** ; au-delà, Pro à **2 310 $/an/siège** (hausse du 12 janv. 2026). **Runtime Fee annulée** (12 sept. 2024) : pas de redevance d'exécution sur Unity 6 ni les versions antérieures, sous réserve d'être dans le bon palier et de payer le siège le cas échéant. ([Pricing updates](https://unity.com/products/pricing-updates), [annulation Runtime Fee](https://unity.com/blog/unity-is-canceling-the-runtime-fee), [Editor Software Terms](https://unity.com/legal/editor-terms-of-service/software), [système requis Unity 6.3](https://docs.unity.com/en-us/engine/6000.3/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements)) Support Steam / Linux / Deck : longtemps laissé au développeur + Proton ; annonce GDC 2026 d'un support plus officiel et d'un runtime Linux natif (à traiter comme une direction, pas encore comme une garantie de perf).
 - Contre : URP n'égalera pas Lumen+Nanite sur un PC puissant. HDRP donnerait un meilleur palier Steam mais **n'est pas supporté sur Android**, donc on l'écarte tant que le mobile fait partie des cibles : on garde un pipeline unique, avec un niveau de qualité par plateforme. Historique de licence mouvementé (même si le Runtime Fee est bien annulé). Havok Physics n'est plus inclus dans Pro à partir de Unity 6.3 ; la physique intégrée suffit pour la tranche de test à corps rigides, les passes plus poussées restent au design.
 
-**Mobile, le point qui pèse le plus maintenant.** JD a choisi Steam **et** le téléphone. Dans les deux moteurs, l'ultra-réalisme sur un Fold ne se promet pas avec Lumen/Nanite : ces techniques ne sont pas un chemin mobile livrable aujourd'hui. Il faut un **niveau de qualité par plateforme**, pas une coupe du design : les mêmes pièces, les mêmes assets, le même objectif visuel, avec des LOD, une compression (ASTC / BC) et une méthode d'éclairage adaptés au Deck et au Fold, pour que le grenier reste lisible comme ultra-réaliste à 30 im/s sur les deux. La question réelle est : quel moteur rend ces paliers plus simples à tenir, avec un pipeline unique ou au contraire deux renderers, et quelle perf mesurée.
+**Mobile, le point qui pèse le plus maintenant.** JD a choisi Steam **et** le téléphone. Dans les deux moteurs, l'ultra-réalisme sur un Fold ne se promet pas avec Lumen/Nanite : ces techniques ne sont pas un chemin mobile livrable aujourd'hui. Il faut un **niveau de qualité par plateforme**, pas une coupe du design : les mêmes pièces, les mêmes assets, le même objectif visuel, avec des LOD, une compression (ASTC / BC) et une méthode d'éclairage adaptés au Deck et au Fold, pour que le grenier reste lisible comme ultra-réaliste à 30 im/s sur les deux.
 
-### Recommandation (prior, pas un verrouillage)
+### Recommandation préalable de Bender (28 nov., historique)
 
-Je recommande de **partir du test avec Unity 6 + URP comme favori à battre**, et de ne figer le choix qu'après la phase D.
+Bender recommandait de **partir du test avec Unity 6 + URP comme favori à battre**, et de ne figer le choix qu'après la phase D. Raisons : le jeu doit sortir sur Steam et sur un Android pliable ; URP est le seul des deux piles visées qui soit officiellement prévu pour ces deux cibles à la fois, dans **un** projet, avec un niveau de qualité par appareil ; Unreal impose un renderer mobile distinct de Lumen/Nanite précisément sur la cible où le budget de perf est le plus dur ; les deux licences sont gratuites à notre échelle actuelle, donc ce n'est pas ça qui tranche.
 
-Raisons, uniquement sur les plateformes, le pipeline, la perf et les licences : le jeu doit sortir sur Steam et sur un Android pliable ; URP est le seul des deux piles visées qui soit officiellement prévu pour ces deux cibles à la fois, dans **un** projet, avec un niveau de qualité par appareil ; Unreal impose un renderer mobile distinct de Lumen/Nanite précisément sur la cible où le budget de perf est le plus dur ; les deux licences sont gratuites à notre échelle actuelle, donc ce n'est pas ça qui tranche.
+Il aurait changé d'avis si le test montrait qu'URP rate le plancher visuel convenu sur le Deck, **ou** qu'Unreal en renderer mobile tient 30 im/s sur le Fold à un palier encore lisible comme le grenier, avec un temps d'import comparable.
 
-Je changerai d'avis si le test montre qu'URP rate le plancher visuel convenu sur le Deck, **ou** qu'Unreal en renderer mobile tient 30 im/s sur le Fold à un palier encore lisible comme le grenier, avec un temps d'import comparable. Chez Unreal, un palier Steam (Lumen/Nanite) et un palier mobile (renderer mobile) restent possibles : ce sont des niveaux de qualité, pas une réduction du jeu ; le coût, c'est d'entretenir deux chemins de rendu.
+### Décision de JD (29 nov. 2026, 01:52)
+
+**Unity 6 + URP**, le même rendu sur Steam Deck et Fold, **HDRP exclu**, après lecture de la planche D10 de Bender. Q39 est clos. L'essai du §8 est une **validation de performance**, plus un choix de moteur. Un GPU (celui de JD, ou une location RunPod sur devis et go) peut encore servir à cuire les lumières ou à profiler, pas à rouvrir Unreal, sauf échec durable et nouvelle décision de JD.
 
 ---
 
@@ -275,4 +279,4 @@ Je changerai d'avis si le test montre qu'URP rate le plancher visuel convenu sur
 - Draft : `docs/plan/pipeline-3d.md`.
 - Export à ajouter avant le test : FBX + PNG sources + UCX + LOD, en plus des GLB déjà là. La scène de test est une tranche salon + rig + corps rigides, pas une coupe : les trois pièces, l'ultra-réalisme et la physique restent au design.
 - Test 30 im/s : **Deck et Fold** (couverture + écran interne). Mon ordinateur ne mesure pas la perf. Cuisson des builds = poste GPU ou devis Runpod + go de JD.
-- Recommandation préalable : **Unity 6 + URP**, à confirmer ou infirmer par le test, parce que Steam + Android se tiennent mieux dans un pipeline unique, avec un niveau de qualité par plateforme ; Lumen/Nanite ne sont pas un chemin mobile livrable.
+- **Moteur (JD, 29 nov., 01:52)** : **Unity 6 + URP**, même rendu Deck et Fold, HDRP exclu. L'essai à 30 im/s sur Deck et Fold **valide la performance**, il ne choisit plus le moteur. L'avis préalable de Bender (Unity comme favori à battre) et le comparatif Unreal sont au §9, comme historique.
