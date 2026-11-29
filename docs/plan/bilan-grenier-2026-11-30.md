@@ -33,7 +33,7 @@ Aucun problème de contact visible sur les quatre vues. Rien bougé. Écarts scr
 
 ## Ce qui continue sans l'attendre
 
-Inventaires lecture seule faits (palier / hall / trappe, puis meubles bain). Aucun objet nouveau. Prochaine unité : énergies des cinq lumières bain, lecture seule, sans les bouger. Pas de link, pas de Cycles, pas de FBX.
+Inventaires lecture seule faits (palier / hall / trappe, meubles bain, lumières bain). Aucun objet nouveau. Plus d’unité Blender cette nuit : ce qui reste sur le grenier changerait l’image ou attend JD. Pas de link, pas de Cycles, pas de FBX.
 
 ## Palier, hall, trappe (lecture seule, 22:38, zoom Apot 22:42)
 
@@ -46,6 +46,11 @@ Inventaires lecture seule faits (palier / hall / trappe, puis meubles bain). Auc
 - `v38_fix` ne contient **aucun** meuble bain B5, confirmé 22:48 sur tout le fichier (`diag/v38_fix/bath_b5_readonly.json`) : y compris `hide_render` / `hide_viewport` et les instances non évaluées. 1526 objets, 87 empties d’instance, 0 bibliothèque `bath_*`. Les 17 empties validés sont absents : Vanity_HQ, MirrorCab_HQ, Sconce bain, Toilet_HQ, Shower_HQ, ShowerBottles, BathMat_HQ, BathTowel_HQ, BathCurtain_HQ, PaperHolder, CandleBath, PostcardBath_A/B, PlantVanity, SoapVanity, ToothMug, Toothpaste.
 - `v39` = `work/grenier_ben5_bath_v9.blend` (la ref) sur ces 17 : mêmes loc / rot / scale / collection / bibliothèque / bbox. `v9` garde en plus 11 anciennes versions `hide_render` True, absentes de `v39` et de `v38_fix`. Le test bay (`+0.2221`, scale miroir 0.93) n’est que dans `v39_bay`, non chargé, non repris.
 - Coque présente dans `v38_fix` : ardoise, sauge, trim, fenêtre, porte bain, `SM_CurtainRod_Bath`, `VOL_Haze_Bath`. Absente de `v38_fix`, présente dans `v9` et `v39` : pièces `SM_B5_*` (carreaux et caps, bord douche, mosaïque et siphon de douche, knee lining, appui de fenêtre). `BK39_Bath_W` est dans `v39` seulement, hors volume (x = −4). `v9` a aussi `SM_B5_CurtainRod_Bath` cachée.
-- Le bain de `v38_fix` **n’est pas sans lumière**. Cinq `LGT_Bath_*` et `VOL_Haze_Bath` sont présents, `hide_render` False. `LGT_Bath_Candle`, `_Fill` et `_Lamp` ne sont pas aux poses `v9`/`v39`. Énergie non encore mesurée : on ne dit pas que ces lumières expliquent, ou n’expliquent pas, le noir vu depuis la cuisine. Ce qui manque à l’image, ce sont les meubles.
+- Le bain de `v38_fix` **n’est pas sans lumière**. Inventaire 22:57 (`diag/v38_fix/bath_lights_readonly.json`). Cinq `LGT_Bath_*` et `VOL_Haze_Bath` présents, `hide_render` False, et **absents du `hide_csv` de cuisine vue1** (113 noms, objets salon). Les lumières étaient donc allumées sur ce rendu.
+- `data.energy`, ordre v38_fix / v9 / v39 : Candle 4 / 4 / 4 ; Fill 18 / 18 / 18 ; WindowBlueFill 55 / 55 / 55 ; WindowPortal 1 / 1 / 1 ; Lamp **60 / 150 / 60**. Lamp `shadow_soft_size` **0.25 / 0.04 / 0.25**.
+- Loc : Candle v38_fix (0.14, −1.75, 1.03) vs v9 et v39 (0.12, −2.25, 1.114). Fill z 2.2 vs 1.95. Lamp v38_fix (2.3, −1.95, 1.85) vs v9 et v39 (1.7, −2.36, 1.46). Fenêtres identiques. `use_nodes` True, arbre Emission + Light Output ; la Strength du nœud Emission n’a pas été lue. On ne dit pas que Cycles utilise exactement `data.energy`.
+- **`v39` n’est pas `v9` sur les lumières.** Loc Candle / Fill / Lamp = v9, mais Lamp energy et soft = v38_fix. On ne copie pas les lumières de v9 dans `v38_fix`. On ne les bouge pas. La règle lampe dans l’ampoule ne s’applique pas ici de toute façon : le sconce bain n’est pas dans `v38_fix`.
+- `VOL_Haze_Bath` : Principled Volume density 0.0007, identique. Bbox ymin −2.9 / −2.65 / −2.9. Mesh non comparé sommet par sommet.
+- Aucune explication du noir de cuisine vue1. Ce qui manque à l’image, ce sont les meubles. Les écarts de lumière sont notés, pas corrigés.
 - Fait, pas un défaut à corriger cette nuit : `SM_CurtainRod_Bath` est `hide_render` False dans `v38_fix`, True dans `v39`. On n’y touche pas.
 - **Pas de link cette nuit.** Ajouter les 17 meubles, ou la coque `SM_B5`, changerait l’image (cuisine vue1 et bain). Les carreaux `SM_B5` se superposent au volume déjà couvert par `SM_Tiles_Bath_Sage`. Si un jour on le fait : nouvelle copie, source `v9` seulement, pas le bay, pas les 11 anciennes, pas `BK39_Bath_W`, lumières non déplacées, `plant_v2` de la cuisine non rétablie, sconce cuisine non touchée. Rien n’est accepté.
