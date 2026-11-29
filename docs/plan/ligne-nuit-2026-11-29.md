@@ -16,14 +16,14 @@
 
 Le grenier 3D est le travail de Bender. Apot n'ouvre ni Blender ni aucun `.blend`.
 
-**Règles du correctif** : ne pas écraser `work/grenier_v38.blend` ni `v39` (chaque essai dans un nouveau fichier) ; ne pas remplacer les meubles B5 validés ; une seule pose mesurée par défaut, pas d'essai au hasard ; le plaid, le lierre et la bay window **ne sont pas acceptés** et ne sont pas retouchés au hasard. Rien n'est « accepté » tant que JD ne l'a pas vu.
+**Règles du correctif** : ne pas écraser `work/grenier_v38.blend` ni `v39` (chaque essai dans un nouveau fichier) ; ne pas remplacer les meubles B5 validés ; une seule pose mesurée par défaut, pas d'essai au hasard ; le plaid, le lierre et la bay window **ne sont pas acceptés** et ne sont pas retouchés au hasard. On ne présente rien comme final sans que JD l'ait vu. On n'arrête pas la ligne pour autant : on corrige le placement des objets existants, et on ne le sollicite que pour remplacer un élément déjà validé ou pour un vrai changement de l'image.
 
 **État au 29 nov., 22:01** (zooms d'Apot sur les quatre vues, **pas accepté**) :
 
 | # | Défaut relevé par JD | État à 22:01 | Fait quand | Statut |
 |---|---|---|---|---|
-| G1 | Plante | Plante réaliste PH02 gardée (pot en terre cuite, sur la table rabattable) ; `plant_v2` cachée | JD l'accepte | ⛔ en place, acceptation de JD |
-| G2 | Torchon | Gardé, pendu au montant de la porte, côté évier ; il n'est plus dans le couloir. La ref le montre sur le vantail : **on ne bouge pas la porte** | JD l'accepte tel quel (ou tranche le vantail) | ⛔ en place, acceptation de JD |
+| G1 | Plante | Plante réaliste PH02 gardée (pot en terre cuite, sur la table rabattable) ; `plant_v2` cachée | En place sur les zooms ; montrée au bilan de 9 h, pas une porte | 🔄 en place, on n'attend pas |
+| G2 | Torchon | Gardé, pendu au montant de la porte, côté évier ; il n'est plus dans le couloir. La ref le montre sur le vantail : **on ne bouge pas la porte** | En place sur les zooms (montant, pas le vantail) ; montrée au bilan de 9 h, pas une porte | 🔄 en place, on n'attend pas |
 | G3 | Coussin (pose `f10`) | **Pas accepté** : le pied de table ne le traverse plus, mais le coussin a glissé vers la caméra et pose en partie sur le parquet. Ref : **tout sur le kilim, devant la table** | **Une seule pose mesurée** : 0 paire d'intersection avec les 4 pieds de table ; surface maximale sur le kilim ; assis à plat ; table **non bougée** ; coussin **non mis à l'échelle** ; **pas de retour à `f4`** ; vérifié sur les zooms des quatre vues | 🔄 Bender |
 | G4 | Snowboard caché par le sac | Non bougé ; le sac cache encore le bas de la planche | Snowboard **non bougé** et **non mis à l'échelle** (1,55 m) ; **déplacement XY du sac seul**, mesuré, appliqué seulement s'il crée **0 nouvelle intersection** ; bas de planche visible sur les zooms | ⏳ Bender, après G3 |
 
