@@ -1,6 +1,6 @@
-# Plan de développement d'Apot vivante (v0.5, brouillon)
+# Plan de développement d'Apot vivante (v0.6, brouillon)
 
-*28 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender). **v0.5** : étape en cours, le salon d'abord, avant la vitrine (JD, 28 nov., 20:14).*
+*29 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender). **v0.5** : étape en cours, le salon d'abord, avant la vitrine (JD, 28 nov., 20:14). **v0.6** : moteur **Unity 6 + URP** (JD, 29 nov., 01:52, après la planche D10) ; météo réelle validée (JD, 28 nov., 22:49) ; décisions fermes du brainstorm (détail : [`decisions_brainstorm.md`](decisions_brainstorm.md)).*
 
 **Cadre (JD, 28 nov., 19:45)** : le but n'est **pas** de modifier le projet du tamagotchi mais d'**utiliser les conseils d'une vidéo pour son développement**. Le design (spec, 10 premières minutes, grenier en trois pièces de Bender, missions, IA hybride, économie, wallet, ultra réalisme) **reste entier**. Ce plan ne décide que **la méthode et l'ordre de construction**. « Couper » veut dire **reporter à une mise à jour ultérieure**, jamais retirer du design.
 
@@ -14,12 +14,20 @@ Conventions : **[HYPOTHÈSE]** = estimation à valider. **[HORS VIDÉO]** = ajou
 
 Le salon est encore loin d'être fini, alors **on le termine avant la vitrine (J0)**. La vitrine se tournera dans un salon fini. Rien n'est retiré du design.
 
-- **Ordre de travail de Bender** (go de JD, 20:17) : 1) lumière de nuit (flaques chaudes sous les lampes, coins sombres, rayon de lune, brume, vapeur du mug) ; 2) charpente taillée à la main, pièce resserrée ; 3) cadres et posters avec de vraies images, polaroïds ; 4) petits objets manquants ; 5) sac à dos affaissé, snowboard contre le mur ; 6) fenêtre ouverte, vue de montagne enneigée la nuit ; 7) usure du parquet et des murs ; 8) contacts corrigés, objets contrôlés un par un ; 9) export FBX et glTF pour les deux moteurs ; 10) v37 montrée à JD à côté de vue1 et vue2.
+- **Ordre de travail de Bender** (go de JD, 20:17) : 1) lumière de nuit (flaques chaudes sous les lampes, coins sombres, rayon de lune, brume, vapeur du mug) ; 2) charpente taillée à la main, pièce resserrée ; 3) cadres et posters avec de vraies images, polaroïds ; 4) petits objets manquants ; 5) sac à dos affaissé, snowboard contre le mur ; 6) fenêtre ouverte, vue de montagne enneigée la nuit ; 7) usure du parquet et des murs ; 8) contacts corrigés, objets contrôlés un par un ; 9) export FBX et glTF pour Unity ; 10) v37 montrée à JD à côté de vue1 et vue2.
 - **Canapé** : velours côtelé brun comme sur les refs (JD, 20:17).
 - **Textures** : validées dans l'ensemble (JD, 20:43). Banques gratuites (Poly Haven, ambientCG CC0, Megascans gratuits sur Fab à licence vérifiée par fiche).
 - **Objets** : c'est le vrai manque. Le salon doit être **chargé, vivant et détaillé comme sur les refs**. Bender fait l'inventaire complet de vue1 et vue2, plus les objets **qui collent à l'univers** (grenier d'ados dans un chalet de montagne, monde d'Apot et du film), sur une planche visuelle à faire choisir par JD. Les objets d'identité restent faits maison ; les objets neutres viennent des banques gratuites et sont retravaillés (usure, échelle, masse).
 - Ensuite : trappe et hall, cuisine, salle de bain, puis la vitrine.
-- **Machine avec carte graphique** (JD, 28 nov., 21:19) : l'ordi de Bender est sous Linux sans GPU. Si un projet Unreal, l'Epic Launcher ou le test moteur l'exigent vraiment, on loue une machine cloud avec GPU (connecteur RunPod de JD), payante à l'heure, **sur devis et go de JD**.
+- **Machine avec carte graphique** (JD, 28 nov., 21:19) : l'ordi de Bender est sous Linux sans GPU. Le moteur est **Unity 6 + URP** (JD, 29 nov., 01:52) : plus de projet Unreal ni d'Epic Launcher pour choisir le moteur. Si la cuisson des lumières, le profilage ou l'essai de performance sur Deck et Fold l'exigent vraiment, on loue une machine cloud avec GPU (connecteur RunPod de JD), payante à l'heure, **sur devis et go de JD**.
+
+## Décisions enregistrées (v0.6)
+
+- **Moteur (Q39 clos)** (JD, 29 nov. 2026, 01:52, Europe/Zurich), après lecture de la planche D10 de Bender (`planche_simulation_rendu_D10.jpg`) : **Unity 6 + URP**, **le même rendu** sur Steam Deck et Fold. **HDRP exclu.** L'essai Deck/Fold devient une **validation de performance**, plus un choix de moteur.
+- **Météo en temps réel** (JD, 28 nov., 22:49) : plan validé. **MET Norway Locationforecast** via **notre proxy** ; Lune et Soleil calculés localement avec **Astronomy Engine** (MIT) ; le joueur **choisit une ville** (pas de GPS) ; repli hors ligne avec une météo simulée. **L'hébergement du proxy reste à trancher.**
+- **Décisions fermes du brainstorm** : pas de motion matching ; brouillard à deux niveaux (dépôt MIT C17 au palier haut, fausses brumes sur mobile) ; porteurs diégétiques et couche explicite minimale (paiement, permissions mémoire, légal, réglages, sous-titres) ; **Android seulement au lancement** (pas d'iOS) ; LLM mixte ; 12 manques comblés en interne.
+- **Encore à JD** : `apot_v9` (371 900 triangles contre 25 000 prévus, os de capuche, de cordon et d'œil et formes de visage manquants, hauteur 0,6 m ou 0,89 m) ; l'objet porteur du wallet (la capsule reste dans la forêt selon le lore) ; l'hébergement du proxy ; le seuil Unity Personal face aux fonds liés à $APOT ; les politiques crypto des boutiques.
+
 
 ## 1. Les consignes de la vidéo
 
@@ -91,7 +99,7 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 | | **Apot** | **Bender** | **JD** |
 |---|---|---|---|
 | **J0** | Scénario du clip, textes, suivi des réactions, brouillons de publication | Rendu du clip depuis le rig et le grenier | Valide le clip, le critère de réussite et chaque publication |
-| **J1** | Gameplay et dialogues scriptés, sauvegarde, séances de test, critères | Grenier prêt pour le moteur, trappe et hall, clips MVP du rig, navmesh, lumières, budget de performance | **Choix du moteur** ; choix des testeurs ; arbitrages |
+| **J1** | Gameplay et dialogues scriptés, sauvegarde, séances de test, critères | Grenier prêt pour Unity, trappe et hall, clips MVP du rig, navmesh, lumières, budget de performance | Validation de performance Unity (Deck et Fold) ; choix des testeurs ; arbitrages |
 | **J2** | Backend, rattrapage hors ligne, couches d'IA hybride, coûts, tests | Cuisine, salle de bain, nouveaux clips et props | Valide les dépenses (serveur, IA, page Steam) |
 | **J3** | Missions, économie, sécurité, intégration PayBox | Tenues, décoration, props de missions | Go de chaque paiement et de chaque ouverture du wallet |
 | **J4** | Documentation, textes légaux, tests de sortie | Optimisation, exports, builds Steam Deck et mobile | Démarches (société, comptes Steam, Apple, Google), décision de sortie |
@@ -100,21 +108,20 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 
 ---
 
-## 5. Unreal ou Unity : ce que dit la vidéo
+## 5. Moteur : Unity 6 + URP (Q39 clos)
 
-- **Rien de comparatif.** Elle cite Unreal, Unity et Godot comme gratuits et recommande les marchés d'assets (Fab) pour ne pas tout faire soi-même (consigne 8). Aucune raison dans la vidéo de choisir l'un ou l'autre.
-- **Mise en garde** : l'auteur fait des tutoriels Unreal et vend un pack Unreal, donc ce n'est pas un avis neutre.
-- **Godot** est cité mais n'est pas dans nos options ; je le signale seulement.
-- **[HORS VIDÉO] Essai de performance dans les deux moteurs, sur les deux plateformes** : importer le rig d'Apot et le grenier de Bender dans Unreal **et** Unity, **sans dépense**, et mesurer sur **un Steam Deck** (build Linux/Proton) **et sur au moins un téléphone réel** (iOS ou Android, de préférence milieu de gamme) : import du rig et des tenues, rendu du grenier, images/s, mémoire, **chauffe** après 15 min, taille du paquet, temps de build, licences et frais à vérifier. Le résultat sert à choisir (Q39) et à fixer les budgets de Bender ; il ne change pas le design. Si un moteur ne tient pas une des deux plateformes, on le note tel quel et JD tranche.
-- **Avis de Bender (pas une décision)** : [`pipeline-3d.md`](pipeline-3d.md) §8 et §9 détaillent le protocole de test sur Steam Deck et Fold, et son avis préalable **Unity 6 + URP**, à confirmer ou infirmer par le test. Le choix reste à JD (Q39).
+- **Décision de JD** (29 nov. 2026, 01:52, Europe/Zurich), après lecture de la planche D10 de Bender : **Unity 6 + URP**, **le même rendu** sur le Steam Deck et le Fold. **HDRP exclu.** Q39 est **clos**.
+- La vidéo ne compare pas les moteurs (elle cite Unreal, Unity et Godot comme gratuits et recommande Fab). L'auteur fait des tutoriels Unreal et vend un pack Unreal : ce n'est pas un avis neutre. Godot n'est pas dans nos options.
+- L'avis de Bender a varié (d'abord Unity 6 + URP dans [`pipeline-3d.md`](pipeline-3d.md) §9, puis Unreal 5.8+ au brainstorm du 28 nov. au soir, pour le plafond de réalisme, avec un rendu Fold séparé). JD a tranché pour la **parité visuelle** Fold/Deck.
+- **[HORS VIDÉO] Essai Deck et Fold** : il reste, mais c'est une **validation de performance** sous Unity, plus un choix de moteur. Même tranche (salon, rig d'Apot, corps rigides) sur **Steam Deck** et **Fold** (écran de couverture et écran intérieur), cible 30 images/s **[HYPOTHÈSE à mesurer]** : images/s, mémoire, **chauffe**, taille du paquet, temps de build. Il ne change pas le design.
 
 ---
 
 ## 6. Plateformes : Steam et mobile (JD, 28 nov., 19:46)
 
-Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 14 de la vidéo parlent de Steam ; **tout ce qui concerne le mobile est [HORS VIDÉO]**.
+Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 14 de la vidéo parlent de Steam ; **tout ce qui concerne le mobile est [HORS VIDÉO]**. **Mobile au lancement : Android seulement** (brainstorm enregistré le 29 nov.) ; iOS plus tard, pas au lancement.
 
-| | **Steam (PC, Steam Deck)** | **Mobile (iOS, Android)** |
+| | **Steam (PC, Steam Deck)** | **Mobile (Android au lancement)** |
 |---|---|---|
 | **Entrée** | Manette, clavier et souris | Écran tactile, orientation téléphone (la spec prévoit l'inclinaison et le glisser de lampe) |
 | **Finition (J4)** | Prise en charge manette complète ; **Steam Deck** (lisibilité, 30 images/s, suspendre/reprendre) ; réglages graphiques ; sauvegarde (cloud Steam si retenu) | Contrôles tactiles confortables (zones de toucher, une main) ; **budget de performance et de chauffe** (images/s soutenues, batterie, mémoire, taille du paquet) ; reprise après appel ou mise en veille ; notifications facultatives redéfinies avec le moteur |
@@ -128,7 +135,7 @@ Un seul jeu, deux plateformes, **même design**. Les consignes 9, 11, 12, 13 et 
 - Chaque jalon est **testé sur un Steam Deck et sur un téléphone** (consigne 7), y compris les séances de test de J1.
 - Si une règle de store oblige à livrer une fonction différemment (par exemple le wallet ou les paiements), on **adapte la livraison sur cette plateforme** ou on **reporte à une mise à jour** (règle de coupe) ; le design reste entier et JD tranche.
 - **Repli PC (JD, 28 nov., 19:49)** : si Steam n'autorise pas le wallet, la version PC peut sortir sur l'**Epic Games Store**, qui selon JD le permet (règles exactes à vérifier [HORS VIDÉO]).
-- **[HORS VIDÉO]** Seuils de performance (30 images/s) : **[HYPOTHÈSE]**, à fixer avec Bender après l'essai du §5.
+- **[HORS VIDÉO]** Seuils de performance (30 images/s) : **[HYPOTHÈSE]**, à fixer avec Bender lors de la validation de performance Unity du §5.
 
 ## 7. Infos de développement de la vidéo : outils, moteurs, assets, méthode
 
@@ -137,7 +144,7 @@ Tout ce que la vidéo dit (transcription anglaise automatique, traduite par moi)
 | Heure | Info de développement | Ce qu'on en fait | Source |
 |---|---|---|---|
 | 00:01 à 00:22 | Dossier de projets jamais sortis ; plus de 19 000 jeux sortis sur Steam en 2025 (environ 50 par jour) ; près de la moitié finissent l'année avec 10 avis ou moins | Contexte : finir et se faire connaître comptent autant que construire | [VIDÉO] |
-| 00:53 à 01:00 | **Moteurs gratuits : Unreal, Unity, Godot.** La vidéo ne les compare pas. À l'image : fenêtres Unity et Unreal côte à côte (Bender, `tile_011`) | Godot hors de nos options ; choix Unreal/Unity par essai (§5) | [VIDÉO] |
+| 00:53 à 01:00 | **Moteurs gratuits : Unreal, Unity, Godot.** La vidéo ne les compare pas. À l'image : fenêtres Unity et Unreal côte à côte (Bender, `tile_011`) | Godot hors de nos options ; **moteur retenu : Unity 6 + URP** (JD, 29 nov., 01:52, §5) | [VIDÉO] |
 | 00:59 à 01:06 | **Marché d'assets Fab : modèles 3D, sons et animations « prêts à l'emploi »**. À l'image : catalogue Fab, *Environments*, *Game Templates* payants, *Free Content* (`tile_012`, `tile_013`) | Base de la consigne 8 ; banques au §8 | [VIDÉO] |
 | 01:09 à 01:15 | L'auteur vend un **pack horreur** pour Unreal sur Fab (`tile_015`) | Intérêt commercial : à garder en tête pour tout avis sur Unreal | [VIDÉO] |
 | 01:17 | **L'intelligence artificielle** simplifie encore la création (aucun outil nommé) | Notre usage de l'IA reste régi par la spec et les règles de JD | [VIDÉO] |
@@ -184,21 +191,25 @@ Texte complet de Bender dans [`pipeline-3d.md`](pipeline-3d.md), intégré tel q
 - **Méthode « hero »** (validée par JD sur le snowboard v2) : géométrie dense, textures de scans CC0, couches d'usure, **bake vers un maillage de jeu avec cartes 2K** (couleur, normale, ORM), masses réelles, validateur à 0 erreur.
 - **Export** : **FBX + glTF**, cartes PBR en PNG/TGA (couleur en sRGB, normale et ORM en linéaire), collisions `UCX_`, JSON de physique, **LOD0 à LOD2** ; **BC7/BC5 sur Steam Deck, ASTC sur le Fold** (6×6, 4×4 sur les props proches) ; compression faite par les moteurs, pas dans Blender. Échelle : 1 unité = 1 cm sous Unreal, 1 m sous Unity.
 - **Ordre de construction 3D** : démo précoce, tranche de test moteur, salon, cuisine, salle de bain, hall et trappe, rig et physique, tâches courtes par asset, passes de polish, export et maintenance.
-- **Essai Unreal contre Unity** : même tranche (salon, rig d'Apot, corps rigides à masses réelles) sur **Steam Deck et Fold** (écran de couverture et écran intérieur), cible 30 images/s [HYPOTHÈSE à mesurer]. Une **tranche de test n'est pas une coupe**. Blocage honnête : produire les builds demande un poste avec GPU ; l'ordinateur de Bender n'en a pas ; l'option Runpod demande un devis et le go de JD.
-- **Avis de Bender (préalable, pas une décision)** : **Unity 6 + URP** comme favori à battre, parce que Steam et Android se tiennent mieux dans un **pipeline unique** avec un niveau de qualité par plateforme ; Lumen et Nanite ne sont pas un chemin mobile livrable. Il changera d'avis si URP rate le plancher visuel sur le Deck ou si Unreal tient 30 images/s sur le Fold. **Le choix reste à JD (Q39).**
+- **Essai Deck et Fold** : même tranche (salon, rig d'Apot, corps rigides à masses réelles) sous **Unity 6 + URP**, sur **Steam Deck et Fold** (écran de couverture et écran intérieur), cible 30 images/s [HYPOTHÈSE à mesurer]. C'est une **validation de performance**, plus un choix de moteur (Q39 clos, JD, 29 nov., 01:52). Une **tranche de test n'est pas une coupe**. Blocage honnête : produire les builds ou cuire les lumières peut demander un poste avec GPU ; l'ordinateur de Bender n'en a pas ; l'option RunPod demande un devis et le go de JD.
+- **Avis de Bender (historique)** : d'abord **Unity 6 + URP** comme favori ([`pipeline-3d.md`](pipeline-3d.md) §9), puis Unreal 5.8+ au brainstorm du 28 nov. au soir. **JD a tranché pour Unity 6 + URP** et le même rendu sur le Deck et le Fold ; **HDRP exclu.**
 - **Note** : Bender écrit « on n'achète pas d'assets de marché pour remplacer nos props, sauf demande explicite de JD ». La demande de JD du 28 nov. (choisir les banques avec Bender) vaut pour la **matière première et les objets neutres** du §8, pas pour remplacer les objets d'identité.
 
 ---
 
 ## 10. Décisions demandées à JD
 
-1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. Sortie simultanée sur Steam et mobile (JD, 28 nov., 19:48).
-2. **Moteur** : Unreal ou Unity, après l'essai de §5 (Steam Deck et téléphone) avec Bender.
+1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. Sortie simultanée sur Steam et mobile (JD, 28 nov., 19:48). Mobile au lancement : **Android seulement**.
+2. ~~Moteur (Q39)~~ **Résolu (JD, 29 nov., 01:52)** : **Unity 6 + URP**, même rendu sur Steam Deck et Fold, HDRP exclu, après la planche D10. L'essai du §5 reste une validation de performance.
+2bis. ~~Météo~~ **Résolu (JD, 28 nov., 22:49)** : MET Norway via notre proxy, Lune et Soleil locaux (Astronomy Engine), choix d'une ville, repli simulé. **Hébergement du proxy encore à trancher.**
 3. **Démo vitrine (J0)** : critère de réussite et accord pour publier.
-4. **Dépenses futures**, annoncées au cas par cas : comptes Steam, Apple et Google, assets, serveur, IA, génération de clips.
+4. **Dépenses futures**, annoncées au cas par cas : comptes Steam et Google (Apple seulement si iOS plus tard), assets, **hébergement du proxy**, IA, génération de clips, RunPod si la validation de performance l'exige.
 4bis. **Banques d'assets** (§8) : lesquelles pour J0 et J1 (proposition : Poly Haven, ambientCG, Megascans gratuits, Sonniss et Freesound CC0), et règle « fait maison ou CC0 uniquement » pour les objets liés à une valeur (wallet, $APOT, cNFT).
 5. **Apot dans le clip de vitrine** : rendu du rig par Bender, ou génération (Q2).
+6. **`apot_v9`** : budget de triangles (371 900 contre 25 000 prévus) et LOD ; accepter le rig manquant (capuche, cordons, yeux, formes de visage) ; hauteur finale 0,6 m ou 0,89 m.
+7. **Objet porteur du wallet** : la capsule reste dans la forêt selon le lore ; il faut un autre objet.
+8. **Seuil Unity Personal** face aux fonds liés à $APOT, et **politiques crypto des boutiques** (Steam, Epic, Google Play).
 
 ---
 
-*Prochaine mise à jour : après les choix de banques par JD et Bender et l'essai de moteur.*
+*Prochaine mise à jour : après les choix de banques par JD et Bender, et les décisions encore ouvertes du §10 (apot_v9, porteur du wallet, hébergement du proxy).*
