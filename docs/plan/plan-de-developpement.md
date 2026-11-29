@@ -25,7 +25,7 @@ Le salon est encore loin d'être fini, alors **on le termine avant la vitrine (J
 
 - **Moteur (Q39 clos)** (JD, 29 nov. 2026, 01:52, Europe/Zurich), après lecture de la planche D10 de Bender (`planche_simulation_rendu_D10.jpg`) : **Unity 6 + URP**, **le même rendu** sur Steam Deck et Fold. **HDRP exclu.** L'essai Deck/Fold devient une **validation de performance**, plus un choix de moteur.
 - **Météo en temps réel** (JD, 28 nov., 22:49) : plan validé. **MET Norway Locationforecast** via **notre proxy** ; Lune et Soleil calculés localement avec **Astronomy Engine** (MIT) ; le joueur **choisit une ville** (pas de GPS) ; repli hors ligne avec une météo simulée. **L'hébergement du proxy reste à trancher.**
-- **Décisions fermes du brainstorm** : pas de motion matching ; brouillard à deux niveaux (dépôt MIT C17 au palier haut, fausses brumes sur mobile) ; porteurs diégétiques et couche explicite minimale (paiement, permissions mémoire, légal, réglages, sous-titres) ; **Android seulement au lancement** (pas d'iOS) ; LLM mixte ; 12 manques comblés en interne.
+- **Décisions fermes du brainstorm** : pas de motion matching ; brouillard : fausses brumes partout au lancement, dépôt MIT C17 en option au palier haut si la mesure le permet ; porteurs diégétiques et couche explicite minimale (paiement, permissions mémoire, légal, réglages, sous-titres) ; **Android seulement au lancement** (pas d'iOS) ; LLM mixte ; 12 manques comblés en interne.
 - **Apot (`apot_v9`)** : **la bonne version d'Apot** (JD, 29 nov.), dans le dépôt **privé** `eNudimmud/APOT-AVATAR` (`models/apot_v9.blend`, Git LFS, commit `1bb7fee`). Elle est **inachevée** : ses 371 900 triangles, l'absence d'os de capuche, de cordon et d'œil, l'absence de formes de visage et sa hauteur de 0,89 m sont du **travail en cours**, pas des décisions à prendre maintenant. Bender s'en sert comme référence et ne la modifie pas sans JD.
 - **Wallet** : le porteur reste **la capsule de voyage** ; le wallet n'est pas découvert au début. **Idée de JD (29 nov.)** : une mission d'infiltration pour récupérer le module dans la capsule, entreposée en observation par des enquêteurs qui cherchent Apot. Écrite comme **proposition** (non validée) : [`docs/design/proposition-mission-capsule-infiltration.md`](../design/proposition-mission-capsule-infiltration.md). Elle lève la contradiction avec le lore (la capsule reste dans la forêt).
 - **Encore à JD** : l'hébergement du proxy ; le seuil Unity Personal face aux fonds liés à $APOT ; les politiques crypto des boutiques ; les points ouverts de la proposition de mission (voir son §6).
@@ -214,21 +214,27 @@ Texte complet de Bender dans [`pipeline-3d.md`](pipeline-3d.md), intégré tel q
 
 ---
 
-## 11. Incohérences relevées (v0.6.1, 29 nov. 2026)
+## 11. Incohérences et questions pour JD (v0.6.1, mise à jour 29 nov. 2026)
 
-Relevées en rédigeant les [specs d'architecture](../architecture/README.md). **Aucune n'est tranchée ici** ; chacune est à confirmer par JD ou Bender.
+Relevées en rédigeant les [specs d'architecture](../architecture/README.md). Les points réglés le sont ici ; les questions restantes sont **fermées** (oui/non ou un choix), chacune avec une recommandation.
 
-1. **Hauteur d'Apot** : le §10 et le brainstorm la présentent comme une question ouverte (0,89 m contre 0,6 m), alors que `docs/design/apot-first-10-minutes.md` §1.2 (JD, 23 nov.), `docs/design/grenier/physics/apot_body_v1.json` (0,894 m) et le README du grenier donnent déjà **0,894 m**, et que la spec §10.1 garde « environ 0,6 m [HYPOTHÈSE] ».
-2. **Brouillard** : le résumé du brainstorm dit « dépôt MIT C17 au palier haut » ; sa recommandation détaillée dit « fausses brumes partout, C17 en option seulement si la mesure montre de la marge ». Les specs suivent la recommandation détaillée.
-3. **Persona** : `A-POT/docs/CORE.md` écrit Apot au masculin et la persona de `BOUNDARIES.md` est « rude, franche, politiquement incorrecte » ; le tamagotchi en fait **une enfant (« elle »)**, jeu **ouvert à tous les âges**, et le film dit « APOT is a child ». Le prompt du jeu doit être la version enfant.
-4. **« Apot ne quitte jamais le grenier »** (JD, 23 nov.) contre la spec §7.10 (« sortie nocturne : elle part en mission et revient avec un objet ») et contre la variante B de la mission de la capsule.
-5. **Charge visible** : la ligne ECG, porteur diégétique de la charge, n'existe dans `apot_v9` que sur la **capuche relevée** ; capuche baissée, plus de porteur.
-6. **Wallet et lore** : la spec §7.3 D (flux 3 et 4) parle encore d'un compartiment de la capsule qu'Apot « ne pouvait pas ouvrir » dans le grenier ; un module de capsule **nativement** wallet crypto contredirait le canon du film (« no money in the homeworld », `CONTINUITY_RULES.md` n° 4) et `CANON.md` C10 (PROPOSED).
-7. **« Pièces de la capsule »** (mission à repenser, Q37) et la mission de la capsule proposée par JD se recoupent.
-8. **Documents antérieurs au choix Unity** : `pipeline-3d.md` §8 et §9 (protocole Unreal contre Unity), le nommage `UCX_`/1 uu = 1 cm, la spec §9 et §10 et `apot-first-10-minutes.md` §1.8 parlent encore d'un moteur « Unreal ou Unity ». Remplacés en pratique par [03](../architecture/03-squelette-projet-unity.md) ; non réécrits ici (rien n'est supprimé).
-9. **Assets de banques et dépôt** : la licence Fab Standard interdit la redistribution de l'asset seul ; le dépôt `tamagotchi-app` est **privé** et doit le rester tant qu'il contient des assets tiers.
-10. **Version d'Unity** : la LTS 6.3 date du 4 déc. 2025 ; la documentation consultée mentionne 6000.7 ; la version à figer est **à vérifier** au démarrage du projet.
+### Réglés (29 nov., rien à trancher)
+
+- **Brouillard.** Le résumé du brainstorm est aligné sur la recommandation détaillée du §2 : fausses brumes partout au lancement, dépôt MIT C17 en option au palier Steam/Deck seulement si la mesure montre de la marge. Les specs suivent cette lecture.
+- **Persona du jeu.** La spec (v0.6.3) note que l'Apot du tamagotchi est **féminine (« elle »)**, cohérente avec la persona du jeu, et que c'est **la version enfant, pour tous les âges**. Le registre rude du compte X reste **hors du prompt du jeu**. `A-POT/docs/CORE.md` n'est **pas** modifié.
+- **Documents moteur.** `pipeline-3d.md` §8 et §9, la spec §9 et §10 et `apot-first-10-minutes.md` §1.8 sont réécrits pour **Unity 6 + URP**. Unreal n'y figure plus que comme note historique.
+- **Chemin du lore.** Le dépôt du film est `/home/box/apot/APOT---Wrong-Departure` (et non `/home/box/APOT---Wrong-Departure`).
+- **Société natale et wallet (nuance de récit, pas une contradiction).** `CONTINUITY_RULES.md` n° 4 (« No borders, money or capital in the homeworld society »), `STORY_WORLD.md` et les dialogues du film parlent de la **société de la planète natale**. `CANON.md` C10 n'est que **PROPOSED**. Cela n'interdit pas un wallet dans le jeu. Apot vient d'un monde où l'on ne compte pas et **découvre l'argent sur Terre** : c'est une force de récit (« I don't do prices. »). Voir la [proposition de mission](../design/proposition-mission-capsule-infiltration.md) §6.
+
+### Questions pour JD
+
+1. **Hauteur d'Apot : 0,894 m ou 0,6 m ?** Le doc des 10 minutes §1.2 (JD, 23 nov.), la fiche `apot_body_v1.json` et le README du grenier donnent déjà **0,894 m** ; la spec §10.1 garde « environ 0,6 m [HYPOTHÈSE] ». **Recommandation : 0,894 m**, déjà utilisée pour l'échelle du grenier (Apot grimpe sur les meubles comme un petit enfant).
+2. **Apot quitte-t-elle jamais le grenier ?** (a) Non : la « sortie nocturne » de la spec §7.10 se joue hors champ (trappe, clips), et la variante B de la mission de la capsule est écartée. (b) Oui, pour de rares scènes scriptées, ce qui lève la règle du 23 nov. **Recommandation : (a)**, conforme à la règle de JD et à la règle de production (pas de capsule ni d'agents en 3D).
+3. **Porteur de la charge quand la capuche est baissée ?** Dans `apot_v9`, l'ECG n'existe que sur la capuche relevée. (a) Un ECG de secours sur la nuque de la capuche baissée. (b) Capuche relevée par défaut dans toutes les scènes de jeu. (c) Un autre porteur (geste, lumière) quand elle est baissée. **Recommandation : (a)**, pour que `hiding_in_hood` continue d'afficher la charge.
+4. **Le dépôt `tamagotchi-app` reste-t-il privé tant qu'il contient des assets tiers ?** La licence Fab Standard interdit de redistribuer l'asset seul. **Recommandation : oui.** Il est déjà privé.
+5. **Quelle version d'Unity figer au démarrage du projet ?** (a) 6.3 LTS (6000.3, 4 déc. 2025, deux ans de support). (b) La dernière LTS de la ligne 6 disponible **le jour de la création** du projet, ensuite figée (la documentation consultée le 29 nov. mentionne aussi 6000.7). **Recommandation : (b)**, déjà posée dans l'architecture 03 §0.
+6. **« Pièces de la capsule » (Q37) : on la remplace par la mission d'infiltration, on la garde à part, ou on la coupe ?** **Recommandation : la remplacer** par la mission du module, pour ne pas avoir deux missions sur la même capsule.
 
 ---
 
-*Prochaine mise à jour : après les choix de banques par JD et Bender, et les décisions encore ouvertes du §10 (hébergement du proxy, points ouverts de la mission de la capsule, seuil Unity Personal, politiques crypto des boutiques).*
+*Prochaine mise à jour : après les choix de banques par JD et Bender, les questions du §11, et les décisions encore ouvertes du §10 (hébergement du proxy, points ouverts de la mission de la capsule, seuil Unity Personal, politiques crypto des boutiques).*

@@ -53,13 +53,14 @@ La décision « un mineur peut-il jouer la mission » est une **question ouverte
 - Porteur diégétique et couche explicite : [`docs/architecture/02-couche-diegetique-sans-hud.md`](../architecture/02-couche-diegetique-sans-hud.md) (système « Wallet »). Le **détail d'une transaction** et la **confirmation** restent dans la couche explicite PayBox, **jamais habillés en décor**.
 - Machine à états du module (`Absent → Rumeur → MissionOuverte → Récupéré → Scellé | Ouvert`) : [`docs/architecture/04-comportement-apot-llm-memoire.md`](../architecture/04-comportement-apot-llm-memoire.md).
 
-## 6. Incohérences et points à trancher par JD
+## 6. Nuance de récit, puis points à trancher par JD
 
-1. **Un module « wallet » dans une capsule venue d'un monde sans argent.** Le canon du film interdit l'argent chez Apot (`CONTINUITY_RULES.md` n° 4 : « No borders, money or capital in the homeworld society »), et `memory/CANON.md` C10 (PROPOSED) dit que son peuple « a stopped counting ». Un module de capsule qui serait **nativement** un wallet crypto contredirait cela. **Piste [PROPOSITION]** : le module est un **objet de la capsule mal compris par Apot** (« I don't do prices »), que **le joueur relie à son propre wallet PayBox** ; la crypto reste humaine, jamais d'origine alien. À valider.
-2. **Où est la capsule, qui la garde, et si elle contient aussi les messages de la mère** (le lore dit que les enquêteurs les ont récupérés) : **[À INVENTER]**, à fixer par JD avant toute production. Je n'invente pas ces faits.
-3. **« Les agents » vs « les enquêteurs »** : le lore dit « enquêteurs » sans agence réelle ; JD écrit « agents qui enquêtent ». Je garde **enquêteurs**, sans agence identifiable.
-4. **Un mineur peut-il jouer la mission ?** Proposition : oui, module scellé. Alternative : mission réservée au stade 6 **et** à la majorité prouvée.
-5. **Variante A ou B** (§3).
-6. **Mission réservée au stade 6 ou plus tôt ?** Le stade 6 arrive vers J21 (Apot+), J39 (gratuit actif), J70 (gratuit seul).
-7. **Lien avec la mission « Pièces de la capsule »** (spec §4.5.1, marquée **À REPENSER**, et Q37 « on garde, on transforme ou on coupe ? ») : elle supposait de réparer la capsule, ce qui contredit le lore (la capsule reste dans la forêt, la journaliste en emporte des pièces). **Cette proposition peut la remplacer** : « Pièces de la capsule » deviendrait « Le module de la capsule ». À valider avec JD ; je ne tranche pas.
-8. **La journaliste a emporté des pièces** (lore, `saison-1.md` §2) : savoir si le module est parmi elles ou resté dans la capsule gardée par les enquêteurs est **[À INVENTER]**.
+**Nuance de récit (pas une contradiction, rien à trancher).** Les sources parlent de la **société de la planète natale**, pas d'une interdiction de wallet dans le jeu : `CONTINUITY_RULES.md` n° 4 (« No borders, money or capital in the homeworld society »), `STORY_WORLD.md`, les dialogues du film ; `CANON.md` C10 (« stopped counting ») n'est que **PROPOSED**. Apot vient d'un monde où l'on ne compte pas, et elle **découvre l'argent sur Terre** : c'est une **force de récit** (sa réplique « I don't do prices. »), pas un blocage. Le module récupéré dans la capsule peut ouvrir le wallet du joueur (PayBox) sans rien retirer au lore.
+
+1. **Où est la capsule, qui la garde, et si elle contient aussi les messages de la mère** (le lore dit que les enquêteurs les ont récupérés) : **[À INVENTER]**, à fixer par JD avant toute production. Je n'invente pas ces faits.
+2. **« Les agents » vs « les enquêteurs »** : le lore dit « enquêteurs » sans agence réelle ; JD écrit « agents qui enquêtent ». Je garde **enquêteurs**, sans agence identifiable.
+3. **Un mineur peut-il jouer la mission ?** Proposition : oui, module scellé. Alternative : mission réservée au stade 6 **et** à la majorité prouvée.
+4. **Variante A ou B** (§3).
+5. **Mission réservée au stade 6 ou plus tôt ?** Le stade 6 arrive vers J21 (Apot+), J39 (gratuit actif), J70 (gratuit seul).
+6. **Lien avec la mission « Pièces de la capsule »** (spec §4.5.1, marquée **À REPENSER**, et Q37 « on garde, on transforme ou on coupe ? ») : elle supposait de réparer la capsule, ce qui contredit le lore (la capsule reste dans la forêt, la journaliste en emporte des pièces). **Cette proposition peut la remplacer** : « Pièces de la capsule » deviendrait « Le module de la capsule ». À valider avec JD ; je ne tranche pas.
+7. **La journaliste a emporté des pièces** (lore, `saison-1.md` §2) : savoir si le module est parmi elles ou resté dans la capsule gardée par les enquêteurs est **[À INVENTER]**.
