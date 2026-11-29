@@ -53,17 +53,12 @@ Une unité à la fois, vérifiée, commit local. Rien ici ne tranche le plan §1
 | A2 | Cette ligne de nuit | Commit local ; tenue à jour après chaque unité | ✅ commits `6c2fbb9`, puis `92691eb` (plante et torchon en place, on n'attend pas JD pour continuer l'étage) |
 | A3 | **Brief de session du prochain incrément** (greybox de la boucle des 10 premières minutes, critères de test), marqué brouillon : [`brief-session-greybox-10min.md`](brief-session-greybox-10min.md) | Chaque scène 7 à 16 du doc des 10 minutes a son bloc de greybox, son interaction et son critère ; portes STOP écrites ; aucun chiffre inventé ; pas de code Unity | ✅ (brouillon) |
 | A4 | **Organiser le backlog de J1** : chaque élément de J1 (plan §3) relié à sa section source (spec, 10 minutes, architecture), à ses dépendances (grenier, rig `apot_v9`, clips, serveur) et à son statut | Aucun élément ajouté ni retiré ; le « Backlog reporté » du plan §3 reste vide tant que rien n'est reporté | ✅ [`backlog-j1.md`](backlog-j1.md) : 11 éléments du plan §3, 7 scènes comprises dans « les 10 premières minutes », 5 critères de sortie ; les numéros de trous de spec renvoient à A5 |
-| A5 | **Trous de spec**, écrits comme questions, sans réponse (voir la liste ci-dessous) | Chaque trou a sa source (fichier et section) ; aucun n'est tranché | ⏳ (liste amorcée ci-dessous) |
+| A5 | **Trous de spec**, écrits comme questions, sans réponse | Chaque trou a sa source (fichier et section) ; aucun n'est tranché | ✅ [`trous-de-spec.md`](trous-de-spec.md), 8 questions |
 | A6 | **Menu debug de J1** (méthode M5) : liste des variables à exposer, tirée des docs (éclats, charge en uc, boîte, stade, saut de scène, état « IA coupée ») | Liste dans le brief A3, sans valeur inventée | ✅ dans A3 |
 | A7 | **Modèle de suivi de coût par outil** (méthode M7) : tableau vide (outil, but, estimation annoncée à JD, go, coût réel) | Fichier modèle, aucune ligne remplie | ⏳ |
 | A8 | **Journal de session** (méthode M8) | Quelques lignes datées par session ; tant qu'il n'y a pas de build, les commits et cette ligne de nuit en tiennent lieu | 🔄 |
 
-**Trous de spec relevés (A5), questions seulement :**
-
-1. **Mission « Cache-toi des enquêteurs » dans J1** : le plan §3 la met dans J1, mais la séquence des 10 minutes (`apot-first-10-minutes.md` §4) ne la place dans aucune des 16 scènes. Où se joue-t-elle dans la tranche ? (La recherche de la pelote, scène 9, a un « chut, ma mère », pas des enquêteurs.)
-2. **Délai de repli du grand modèle** : le doc des 10 minutes (§4, scène 14, et §6) dit « au-delà de 2 s » ; l'architecture 04 (§4.1 et §4.3) donne une latence visée de 6 s au plus pour la couche 5 et un délai dur de 6 s. Lequel vaut pour la scène 14 ?
-3. **Tirage de la boîte côté serveur dans J1** : J1 est « sans compte ni paiement », mais la scène 11 fait un tirage côté serveur avec table publiée. J1 a-t-il besoin d'un serveur minimal, ou d'un tirage local pour la tranche ?
-4. **Restes de l'ancien choix de moteur** : `apot-first-10-minutes.md` §6 (« Tech ») et §7 question 3 parlent encore de « Unreal ou Unity », alors que Q39 est clos (Unity 6 + URP). Alignement de texte à faire, sans autre changement.
+**Trous de spec (A5)** : huit questions, avec fichier et section sources, sans réponse, dans [`trous-de-spec.md`](trous-de-spec.md) : 1 place de la mission « Cache-toi des enquêteurs » ; 2 « toujours scripté » contre le grand modèle de la scène 14 ; 3 tirage de la boîte côté serveur ; 4 délai de repli, 2 s ou 6 s ; 5 sens de « premier mot appris » ; 6 sauvegarde avec ou sans compte ; 7 restes « Unreal ou Unity » dans le doc des 10 minutes ; 8 renvoi de la mesure d'abandon par scène.
 
 ---
 

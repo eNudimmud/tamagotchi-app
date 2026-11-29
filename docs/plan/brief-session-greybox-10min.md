@@ -10,7 +10,7 @@ Préparer le premier incrément de **J1** (plan §3) : la boucle des 10 premièr
 
 - ⛔ L'étape en cours est finie : l'étage du grenier par Bender, puis la vitrine J0 (plan, « Étape en cours », §3 « Règle d'ordre »).
 - ⛔ Le projet Unity existe (architecture [03](../architecture/03-squelette-projet-unity.md)) ; la version à figer est une question de JD (plan §11, question 5). L'éditeur n'est pas installé sur la machine.
-- ⛔ Les trous de spec de la ligne de nuit (A5) sont vus par JD, en particulier la place de la mission « Cache-toi des enquêteurs » et le délai de repli de la scène 14.
+- ⛔ Les [trous de spec](trous-de-spec.md) (A5) sont vus par JD, en particulier la place de la mission « Cache-toi des enquêteurs » et le délai de repli de la scène 14.
 
 ## 3. Ce qu'on produit, ce qu'on ne touche pas
 
@@ -36,7 +36,7 @@ Préparer le premier incrément de **J1** (plan §3) : la boucle des 10 premièr
 | 11 | La boîte | Bouton « Les chances » avec la table de la spec §4.7 ; tirage (local ou serveur : trou de spec n° 3) | Toucher | La table affichée est celle de la spec ; un tirage commun est rendu |
 | 12 | Coucou dans la photo | Cadre « téléphone » par-dessus la vue ; bouton « Coucou ? » | Toucher ou non | Les deux branches se jouent |
 | 13 | Ton nom | Champ de prénom filtré ; « Presque » / « C'est ça » | Saisie, choix | Le prénom est gardé dans la sauvegarde |
-| 14 | Le moment vivant | Faux serveur qui renvoie une réplique de la banque ; repli sans écran d'erreur | Choix multiple ou saisie | La branche « IA coupée » et la branche « faux serveur » se jouent ; délai de repli : trou de spec n° 2 |
+| 14 | Le moment vivant | Faux serveur qui renvoie une réplique de la banque ; repli sans écran d'erreur | Choix multiple ou saisie | La branche « IA coupée » et la branche « faux serveur » se jouent ; délai de repli : trou de spec n° 4 ; vrai modèle ou non : n° 2 |
 | 15 | Journal et sauvegarde | Page 2D, trois autocollants ; deux boutons de même taille | Choix | La sauvegarde reprend à l'endroit quitté |
 | 16 | Demain | Fin de séquence, image I1 provisoire ; notification facultative avec « Non merci » aussi visible | Choix | La boucle se termine sans compte à rebours ni culpabilisation |
 
