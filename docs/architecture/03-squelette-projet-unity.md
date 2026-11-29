@@ -71,7 +71,7 @@ Principe : **dépendances à sens unique**, aucune référence circulaire, **la 
 
 **Garde-fous** (test d'architecture, critère A-P1) : (a) `Apot.Presentation` ne référence pas `Apot.Explicit` ; (b) `Apot.Explicit` ne référence pas `Apot.World` ; (c) `Apot.Wallet` n'est référencé que par `Apot.Game` ; (d) la build **Steam** définit `APOT_NO_CRYPTO` et ne contient donc **aucun** code de `Apot.Wallet` ; (e) aucun `Apot.*` ne référence `Apot.Editor`.
 
-**Paquets Unity** **[PROPOSITION ; versions à figer à la création]** : Universal RP, Input System, UI Toolkit (inclus), Localization, Addressables (tenues et variantes chargées à la demande, spec §10.1), Animation Rigging (IK de pieds, regard), VFX Graph, Cinemachine (caméra trois-quarts, parcours d'essai), Test Framework, Memory Profiler. **Aucun** paquet payant.
+**Paquets Unity** **[PROPOSITION ; versions à figer à la création]** : Universal RP, Input System, UI Toolkit (inclus), Localization, Addressables (tenues et variantes chargées à la demande, spec §10.1), Animation Rigging (IK de pieds, regard), AI Navigation (NavMesh et liens d'escalade des meubles), VFX Graph, Cinemachine (caméra trois-quarts, parcours d'essai), Test Framework, Memory Profiler. **Aucun** paquet payant.
 
 ## 3. Conventions de nommage
 
