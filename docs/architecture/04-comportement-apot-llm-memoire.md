@@ -389,3 +389,16 @@ static class WalletGate
 - **Incohérence : « Apot ne quitte jamais le grenier »** (JD, 23 nov.) contre `spec §7.10` (« sortie nocturne : elle part en mission et revient avec un objet ») : à reformuler (elle « part » = hors champ, par le trou ou la trappe ?). **[À JD]**
 - **Incohérence : hauteur d'Apot** : voir [03](03-squelette-projet-unity.md), §9. Les longueurs de jambe de l'IK (§3.5) en dépendent.
 - **[À VÉRIFIER]** Animation Rigging sur le profil Android choisi (coût de l'IK) ; `NavMeshLink` avec clips d'escalade ; durée réelle d'une réponse cloud.
+
+### Option à évaluer, pas décidée : Grok pour les couches 4 et 5
+
+> **Statut : option notée, aucune décision.** Le modèle mixte du §4.1 ne change pas : couches 0 à 3 locales et sans modèle, couches 4 et 5 dans le cloud, pas de modèle local au lancement.
+
+- **D'où ça vient** : JD, 29 nov. 2026, vers 22:00 (Europe/Zurich) : « concernant le LLM de Apot, vu que c'est dans l'univers d'Elon Musk aussi, on pourra peut-être envisager l'usage de Grok ».
+- **Ce que c'est** : Grok est un **candidat possible** pour la couche 4 (petit modèle), la couche 5 (grand modèle), ou les deux. Rien n'est choisi : le fournisseur et le modèle restent **[À JD]** (spec Q10 et Q13, ce §10). La spec et le brainstorm §8 citent déjà des modèles et tarifs xAI comme **hypothèses de calcul**, pas comme un choix ; cette option ne les confirme pas et n'y ajoute aucun chiffre.
+- **À comparer plus tard, avec les autres candidats** :
+  1. **Voix et persona** : passer les mêmes sondes de persona que les autres modèles (`evals/probes.yaml`, brainstorm §8), en version enfant pour tous les âges (§0) ; garde-fous du §4.5 et sortie JSON validée par schéma (§4.2).
+  2. **Coût** : remesuré sur les répartitions du §4.1 et le coupe-circuit (spec §7.7), au moment de l'essai ; aucun prix n'est fixé ici.
+  3. **Conditions d'usage** : âges minimum et usage par des mineurs (spec §12, risque 6b), contenu, conservation des données, risque de retrait de modèle (brainstorm §8).
+  4. **Cohérence avec le lore et les règles** : un clin d'œil à « l'univers » ne doit rien affirmer. Le projet **n'est pas affilié à Neuralink** (lignes rouges de `CORE.md`, §0) et on **n'affirme aucune affiliation avec xAI**. Aucune réplique ni page ne présente Grok comme partenaire.
+- **Ce qui ne change pas** : le routeur de modèles isole le fournisseur (brainstorm §8), donc l'option peut s'évaluer sans toucher au client. **Rien n'est branché**, aucun compte n'est ouvert, aucun appel n'est fait ; l'étape 7 du §9 (serveur réel, go de JD) s'applique.

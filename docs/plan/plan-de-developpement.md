@@ -1,6 +1,6 @@
-# Plan de développement d'Apot vivante (v0.6.1, brouillon)
+# Plan de développement d'Apot vivante (v0.6.2, brouillon)
 
-*29 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender). **v0.5** : étape en cours, le salon d'abord, avant la vitrine (JD, 28 nov., 20:14). **v0.6** : moteur **Unity 6 + URP** (JD, 29 nov., 01:52, après la planche D10) ; météo réelle validée (JD, 28 nov., 22:49) ; décisions fermes du brainstorm (détail : [`decisions_brainstorm.md`](decisions_brainstorm.md)). **v0.6.1** (29 nov., nuit) : `apot_v9` confirmée comme la bonne version, inachevée, dans le dépôt privé APOT-AVATAR ; la capsule reste le porteur du wallet (idée de JD : mission d'infiltration, voir [la proposition](../design/proposition-mission-capsule-infiltration.md)) ; les [specs d'architecture Unity](../architecture/README.md) sont écrites.*
+*29 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender). **v0.5** : étape en cours, le salon d'abord, avant la vitrine (JD, 28 nov., 20:14). **v0.6** : moteur **Unity 6 + URP** (JD, 29 nov., 01:52, après la planche D10) ; météo réelle validée (JD, 28 nov., 22:49) ; décisions fermes du brainstorm (détail : [`decisions_brainstorm.md`](decisions_brainstorm.md)). **v0.6.1** (29 nov., nuit) : `apot_v9` confirmée comme la bonne version, inachevée, dans le dépôt privé APOT-AVATAR ; la capsule reste le porteur du wallet (idée de JD : mission d'infiltration, voir [la proposition](../design/proposition-mission-capsule-infiltration.md)) ; les [specs d'architecture Unity](../architecture/README.md) sont écrites. **v0.6.2** (29 nov. 2026, soir, Europe/Zurich) : ajoute le [§2 bis](#2-bis-méthode-de-session-deuxième-tuto-jd-29-nov-2026), la **méthode de session** tirée du deuxième tuto envoyé par JD (Aywen, méthode seulement, rien du design ni du pipeline) ; note **Grok comme option à évaluer** pour les couches cloud 4 et 5, sans décision ([architecture 04, §10](../architecture/04-comportement-apot-llm-memoire.md#option-à-évaluer-pas-décidée--grok-pour-les-couches-4-et-5)) ; ligne de travail de la nuit du 29 au 30 nov. : [`ligne-nuit-2026-11-29.md`](ligne-nuit-2026-11-29.md).*
 
 **Cadre (JD, 28 nov., 19:45)** : le but n'est **pas** de modifier le projet du tamagotchi mais d'**utiliser les conseils d'une vidéo pour son développement**. Le design (spec, 10 premières minutes, grenier en trois pièces de Bender, missions, IA hybride, économie, wallet, ultra réalisme) **reste entier**. Ce plan ne décide que **la méthode et l'ordre de construction**. « Couper » veut dire **reporter à une mise à jour ultérieure**, jamais retirer du design.
 
@@ -19,6 +19,7 @@ Le salon est encore loin d'être fini, alors **on le termine avant la vitrine (J
 - **Textures** : validées dans l'ensemble (JD, 20:43). Banques gratuites (Poly Haven, ambientCG CC0, Megascans gratuits sur Fab à licence vérifiée par fiche).
 - **Objets** : c'est le vrai manque. Le salon doit être **chargé, vivant et détaillé comme sur les refs**. Bender fait l'inventaire complet de vue1 et vue2, plus les objets **qui collent à l'univers** (grenier d'ados dans un chalet de montagne, monde d'Apot et du film), sur une planche visuelle à faire choisir par JD. Les objets d'identité restent faits maison ; les objets neutres viennent des banques gratuites et sont retravaillés (usure, échelle, masse).
 - Ensuite : trappe et hall, cuisine, salle de bain, puis la vitrine.
+- **Nuit du 29 au 30 nov. 2026** (JD, vers 22:00 : avancer sans lui jusqu'à environ 9 h, avec Bender) : ligne de travail ordonnée dans [`ligne-nuit-2026-11-29.md`](ligne-nuit-2026-11-29.md). Elle ne change pas cette étape : le correctif du grenier passe d'abord.
 - **Machine avec carte graphique** (JD, 28 nov., 21:19) : l'ordi de Bender est sous Linux sans GPU. Le moteur est **Unity 6 + URP** (JD, 29 nov., 01:52) : plus de projet Unreal ni d'Epic Launcher pour choisir le moteur. Si la cuisson des lumières, le profilage ou l'essai de performance sur Deck et Fold l'exigent vraiment, on loue une machine cloud avec GPU (connecteur RunPod de JD), payante à l'heure, **sur devis et go de JD**.
 
 ## Décisions enregistrées (v0.6)
@@ -73,6 +74,29 @@ Le salon est encore loin d'être fini, alors **on le termine avant la vitrine (J
 | 13 | Démarches et frais Steam **et stores mobiles** **annoncés et validés par JD avant tout paiement** ; page Steam visible ≥ 2 semaines avant ; marge pour les revues de chaque plateforme. |
 | 14 | **Temps réservé après la sortie** : correctifs, retours, contenu régulier (le design prévoit déjà les jours 2+ et les événements). |
 | 15 | On commence par le plus petit incrément livrable (J0 puis J1), on le termine, puis on étend. |
+
+---
+
+## 2 bis. Méthode de session (deuxième tuto, JD, 29 nov. 2026)
+
+**Source** : vidéo d'Aywen « J'ai donné 24h à une IA pour créer le prochain jeu viral de Steam » (25 nov. 2026, 28 min 51 s), <https://youtu.be/tsuOeATXm78>, envoyée par JD comme tuto. Notes de méthode : `/workspace/aywen-24h-game/method_notes.md` (hors dépôt). Ajouté le 29 nov. 2026 (Europe/Zurich), à la demande de JD (« suivez les conseils des tutos que je vous ai envoyés », vers 21:59).
+
+**Cadre** : comme pour la première vidéo, ce tuto règle **la façon de travailler**, jamais le jeu. Il ne retire rien du design, du lore, du grenier, du scope ni du moteur (Unity 6 + URP reste la décision). Le pipeline de la vidéo (Higgsfield, Meshy, sponsor inclus) **n'est pas repris** : le pipeline 3D reste celui de Bender (§9) et les banques du §8.
+
+Ces règles s'ajoutent au §2 ; elles ne le remplacent pas.
+
+| # | Règle de méthode | Ce qu'elle veut dire chez nous | Justification (notes de méthode) |
+|---|---|---|---|
+| M1 | **Brief de session écrit, avec portes STOP** | Avant toute session qui génère quelque chose (image, clip, modèle 3D, texte de masse), un brief court dit : le but, le jalon visé, ce qu'on produit, ce qu'on ne touche pas, le critère « fait », et des **portes STOP** où l'on montre un choix à JD avant d'aller plus loin. Pas de génération avant la porte. | Leçon 1 : le prompt de la vidéo force des arrêts avant de produire. |
+| M2 | **Greybox de la boucle du jalon avant d'habiller** | À l'intérieur d'un jalon, la boucle jouable se monte d'abord en formes simples (cubes, placeholders), puis on l'habille. Cela s'ajoute à l'ordre des jalons ; cela ne change ni le grenier ni l'étape en cours (Bender finit l'étage avant la vitrine). | Leçon 1 : on n'habille pas un jeu dont la boucle n'est pas jouable. |
+| M3 | **Une feature → vérification en Play Mode → commit** | Une seule chose à la fois ; on la vérifie dans l'éditeur (Play Mode, capture) ; puis un commit. Pas d'empilement de changements non vérifiés. Avant l'existence du projet Unity, même règle pour la doc et les scripts : une unité, vérifiée, un commit local. | Leçon 2 : « problème par problème ». |
+| M4 | **Pas de prompt « ajoute tout ce qui t'inspire » tant que le noyau n'est pas stable** | Toute demande à un outil génératif ou à un agent vise un trou précis de la tranche en cours. La créativité large vient après un noyau stable, jamais à la place. | Leçons 3 et 6 ; crédits brûlés dans des essais incohérents. |
+| M5 | **Menu debug dès qu'il y a progression ou économie** | Dès qu'un jalon contient des éclats, des boîtes, des stades ou la charge, un menu debug (hors build public) permet de sauter, donner ou réinitialiser pour tester. Il sert à tester, pas à masquer un équilibrage cassé. | Leçon 4. |
+| M6 | **Build installable, et le jeu se lance** | Chaque séance de test de jalon se fait sur un build installé sur la machine du testeur (Deck, téléphone, PC), pas seulement dans l'éditeur. Critère minimal : le jeu se lance et va jusqu'à la première scène jouable. S'ajoute aux critères du §3. | Leçon 8. |
+| M7 | **Suivi de coût par outil, annoncé à JD avant dépense** | Avant une session payante, on annonce à JD l'outil, ce qu'on produit et une estimation ; après, on note le coût réel par outil. Rien ne change à la règle actuelle : aucune dépense sans le go de JD. | Leçon 9. |
+| M8 | **Petit journal de ce qui a changé** | Chaque session laisse quelques lignes datées (ce qui a changé, ce qui est vérifié, ce qui reste), pour revoir l'écart à la spec et aux refs plutôt que d'empiler. Les messages de commit et les lignes de travail (par exemple [`ligne-nuit-2026-11-29.md`](ligne-nuit-2026-11-29.md)) en tiennent lieu tant qu'il n'y a pas de build. | Leçon 7 et notes « ce que la méthode pourrait ajouter ». |
+
+**Ce qu'on ne reprend pas** : le pipeline génératif de la vidéo, ses « crédits illimités », son genre de jeu (incrémental, tâche absurde) et toute idée de couper le lore, le grenier ou les missions.
 
 ---
 
