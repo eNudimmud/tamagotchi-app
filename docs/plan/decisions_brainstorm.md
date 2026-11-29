@@ -26,7 +26,7 @@
 | 6 | iOS au lancement | **Non. Android seulement au lancement.** Code prêt pour iOS, build Apple après Steam + Android | Ferme |
 | 7 | Météo | **Validé par JD (28 nov., 22:49).** Maison, calée en temps réel. `WeatherState` alimenté par **MET Norway Locationforecast 2.0** via **notre proxy** ; Lune et Soleil **calculés localement** (Astronomy Engine, MIT), sans API ; le joueur choisit une ville (pas de GPS) ; repli hors ligne saisonnier. Ultra Dynamic Sky n'est plus d'actualité (moteur Unity). | Validé ; à JD : hébergement du proxy |
 | 8 | LLM | **Mixte** : couches 0 à 3 sans modèle, couches 4 et 5 dans le cloud ; pas de modèle local au lancement | Ferme sur l'architecture ; comptes et coûts à JD |
-| 9 | Manques à combler maison | 12 chantiers en §9 ; Bender chiffre les siens à **≈ 45 à 60 jours de CPU [E]** ; le rig `apot_v9` demande trois décisions de JD (triangles, os et formes manquants, hauteur) | Ferme sur la liste, décisions de JD en attente |
+| 9 | Manques à combler maison | 12 chantiers en §9 ; Bender chiffre les siens à **≈ 45 à 60 jours de CPU [E]** ; `apot_v9` est la bonne version d'Apot mais **inachevée** (JD, 29 nov.) : ses écarts sont du travail en cours, pas des décisions | Ferme sur la liste |
 | 10 | **Nouvelle** : écart visuel Fold/Deck | Principal compromis entre moteurs : **le montrer explicitement à JD avant de verrouiller** (planche Bender, puis essai réel) | À faire |
 
 **Trois découvertes qui changent le plan (à lire avant le reste)** :
@@ -164,7 +164,7 @@ Le monde porte **la vie et le jeu** ; une **couche explicite minimale** porte **
 | **Charge / stade** | **La ligne ECG dorée sur l'avant de sa capuche** (canon) : luminosité et rythme = charge ; le spike l'illumine | Rien |
 | **Missions** | Objets du lieu : jumelles et carnet à la fenêtre, fiche de recette sur le frigo, faisceau qui balaie les vitres, lampe tenue par le joueur ; résultats (1 à 3 étoiles) en **polaroïds ou autocollants** collés au mur | Rien |
 | **Boîtes à signal** | Un objet qui apparaît dans la pièce, bip et lueur ; ouverture animée ; les chances sur une **étiquette collée à la boîte** (lisible en zoom) | **Panneau « Les chances » explicite** accessible aussi depuis les réglages : c'est un engagement du design (§4.7) |
-| **Wallet (« la poche »)** | Un petit objet fait maison (coffret, pochette) qu'Apot découvre ; révélation scriptée au stade 6. **Contradiction à trancher** : le lore laisse la capsule dans la forêt, donc « poche de la capsule » doit devenir un objet présent dans le grenier | **Tout le détail d'une transaction et la confirmation passent par PayBox (passkey)**, écran lisible et jamais habillé en décor ; fonction **absente** du build Steam (voir intro) |
+| **Wallet (« la poche »)** | Un petit objet fait maison (coffret, pochette) qu'Apot découvre ; révélation scriptée au stade 6. **Résolu (JD, 29 nov.)** : le porteur reste **la capsule de voyage** ; le wallet ne se découvre pas au début ; mission d'infiltration proposée pour récupérer le module ([proposition](../design/proposition-mission-capsule-infiltration.md)) | **Tout le détail d'une transaction et la confirmation passent par PayBox (passkey)**, écran lisible et jamais habillé en décor ; fonction **absente** du build Steam (voir intro) |
 | **Dialogues** | Voix d'Apot (sa langue, « noru ») ; apartés **écrits à la main** (polices Caveat/Patrick Hand, E24/E25) sur papiers, pages de carnet, autocollants, en espace monde (E13/E15) ; choix multiples (couche 2) comme **papiers ou autocollants posés devant elle** | **Sous-titres** classiques proposés au premier lancement (sa langue demande une traduction) |
 | **Notifications** | Dans le jeu : Apot vient à la vitre, tape sur l'écran, la lampe clignote | Les notifications **du système** (autorisation, texte neutre, jamais culpabilisant : « elle t'attendait ») ; rythme à régler **[HYPOTHÈSE]** |
 | **Permissions / synapses (mémoire, web, agenda, X, email)** | La demande se joue dans la fiction (Apot demande « can I look outside ? »), la page « Ses synapses » est habillée comme **son carnet** | **Écran de consentement réel**, texte exact, bouton couper ; « Ce qu'Apot a fait » consultable |
@@ -297,7 +297,9 @@ Estimation de Bender pour tout combler (CPU, sans GPU, **[E]**, ordres de grande
 
 ## Fusion avec le texte de Bender
 
-### Ce que Bender a trouvé sur `apot_v9.blend` [M] : trois décisions de JD
+### Ce que Bender a trouvé sur `apot_v9.blend` [M] : trois écarts, **travail en cours** (JD, 29 nov.)
+
+> **Mise à jour du 29 nov. 2026** : `apot_v9` est **la bonne version** d'Apot ; elle vit dans le dépôt privé `eNudimmud/APOT-AVATAR` (`models/apot_v9.blend`, Git LFS, commit `1bb7fee`) et **n'est pas terminée**. Les trois constats ci-dessous décrivent l'état du travail, **pas des décisions à prendre maintenant**. La colonne « Décision de JD » est conservée comme historique des questions posées.
 | Constat | Détail | Décision de JD |
 |---|---|---|
 | **371 900 triangles** contre ≤ 25 000 dans le design (lui-même « à revoir ») | 64 229 peau, 115 218 combinaison, 88 721 corps caché, 70 284 capuche relevée ; textures 4K ; au repos propre, mais 612 auto-intersections et 1 767 arêtes très étirées bras levés ; le poing ressemble à une moufle | Valider le **budget de LOD** proposé par Bender : LOD0 « Deck » ≈ 60 à 80 k, LOD1 mobile ≈ 25 k, LOD2 stand ≈ 8 k |
@@ -353,7 +355,7 @@ Méthode (toute sur CPU) : sources Mixamo (FBX sans skin) et Quaternius UAL Stan
 ## Seulement JD (coûts, tokenomics, légal, publication)
 
 1. ~~Moteur final (Q39)~~ **Résolu (29 nov., 01:52)** : Unity 6 + URP, même rendu Deck et Fold, HDRP exclu. Un **GPU** peut encore servir à cuire les lumières ou à valider la performance : celui de JD, ou une **location RunPod sur devis et go de JD en ses mots** — plus pour choisir le moteur.
-1b. **Décisions issues de `apot_v9`** : budget de triangles et de LOD (371 900 contre ≤ 25 000) ; accepter ≈ 20 jours de rig manquant (capuche, cordons, yeux, visage) ; **hauteur finale d'Apot, 0,6 m ou 0,89 m**.
+1b. ~~Décisions issues de `apot_v9`~~ **Reclassé (JD, 29 nov.)** : `apot_v9` est la bonne version, inachevée ; budget de triangles et de LOD, rig manquant (≈ 20 jours) et hauteur finale (0,6 m ou 0,89 m) sont du **travail en cours**, à trancher à la reprise du rig, pas maintenant.
 1c. **Connexion Adobe pour Mixamo** : JD se connecte lui-même. Rappel : les clips Mixamo n'entrent jamais dans un outil d'IA.
 1d. **Achats, un par un, aucun sans go** : Quaternius UAL Pro (≈ 6,99 $ minimum d'après la page itch.io ; la version Standard CC0 gratuite suffit pour commencer, accord demandé pour la télécharger), Ultra Dynamic Sky 24,99 $ (Unreal seulement, pas maintenant), Enviro 3 non recommandé.
 1e. **Météo en temps réel.** Aucun plan météo payant n'est requis si l'on retient MET Norway. À trancher : **hébergement du proxy** (coût et choix d'infrastructure) ; le texte d'opt-in et le choix d'une ville ; un **contact public** (e-mail ou site) à placer dans le User-Agent MET ; les mentions des crédits (« Data from MET Norway »). **E*NKI propose d'écrire la spec du proxy puis de le construire, si JD le lui demande.** Un abonnement Open-Meteo ou un plan payant WeatherAPI.com seulement en repli, et seulement avec un go de JD.
@@ -364,7 +366,7 @@ Méthode (toute sur CPU) : sources Mixamo (FBX sans skin) et Quaternius UAL Stan
 6. **Connexions et comptes** : JD se connecte lui-même (Epic/Fab, Adobe/Mixamo, Rokoko, Reallusion) et accepte les conditions en son nom.
 7. **Publication** : rien n'est publié ; la vitrine J0 et chaque mise à jour restent à son go.
 8. **iOS** : oui/non (§6) et « mobile » = Android seul au lancement ?
-9. **Design** : la « poche de la capsule » contredit le lore (capsule laissée dans la forêt) ; il faut un autre objet porteur.
+9. ~~Design : « poche de la capsule » contre le lore~~ **Résolu (JD, 29 nov.)** : le porteur reste la capsule ; mission d'infiltration proposée ([proposition](../design/proposition-mission-capsule-infiltration.md), six points ouverts à valider).
 
 ---
 
