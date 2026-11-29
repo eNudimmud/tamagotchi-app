@@ -32,7 +32,7 @@ Le grenier 3D est le travail de Bender. Apot n'ouvre ni Blender ni aucun `.blend
 1. 🔄 **G3, coussin** : une pose, mesurée (critère ci-dessus), dans un nouveau fichier.
 2. ⏳ **G4, sac** : mesure du déplacement XY du sac seul ; appliqué seulement si 0 nouvelle intersection.
 3. ⏳ **Rendu de contrôle** des quatre vues, **une vue à la fois** (la vue 1 du rendu d'essai a été tuée faute de mémoire), puis zooms sur les quatre défauts. *Fait quand* : les quatre vues sont rendues et zoomées.
-4. ⏳ **Bilan honnête** pour JD : avant et après des quatre défauts, chaque critère mesuré (intersections, surface sur le kilim, visibilité du bas de planche), ce qui reste. *Fait quand* : le bilan est prêt pour le retour de JD. ⛔ L'**acceptation** reste à JD.
+4. ⏳ **Bilan honnête** pour JD : avant et après des quatre défauts, chaque critère mesuré (intersections, surface sur le kilim, visibilité du bas de planche), ce qui reste. *Fait quand* : le bilan est prêt pour le retour de JD. JD le voit au bilan de 9 h ; on ne s'arrête pas pour l'attendre.
 
 **Suite de l'étage** (plan, « Étape en cours ») : **seulement quand les quatre défauts sont honnêtement clos**, c'est-à-dire quand les critères mesurés de G3 et G4 passent sur le rendu de contrôle, que G1 et G2 sont en place, et que le bilan est écrit. L'acceptation de JD reste à venir ; on ne réécrit rien de ce qu'il a déjà validé. Ordre du plan :
 
@@ -50,7 +50,7 @@ Une unité à la fois, vérifiée, commit local. Rien ici ne tranche le plan §1
 | # | Unité | Fait quand | Statut |
 |---|---|---|---|
 | A1 | Plan v0.6.2 : §2 bis (méthode de session du deuxième tuto) ; Grok noté comme **option à évaluer** pour les couches cloud 4 et 5 (architecture 04, §10) ; README mis à jour d'une ligne | Commit local, liens vérifiés, aucun élément de design retiré | ✅ commit `c265cba` |
-| A2 | Cette ligne de nuit | Commit local | ✅ |
+| A2 | Cette ligne de nuit | Commit local ; tenue à jour après chaque unité | ✅ commits `6c2fbb9`, puis `92691eb` (plante et torchon en place, on n'attend pas JD pour continuer l'étage) |
 | A3 | **Brief de session du prochain incrément** (greybox de la boucle des 10 premières minutes, critères de test), marqué brouillon : [`brief-session-greybox-10min.md`](brief-session-greybox-10min.md) | Chaque scène 7 à 16 du doc des 10 minutes a son bloc de greybox, son interaction et son critère ; portes STOP écrites ; aucun chiffre inventé ; pas de code Unity | ✅ (brouillon) |
 | A4 | **Organiser le backlog de J1** : chaque élément de J1 (plan §3) relié à sa section source (spec, 10 minutes, architecture), à ses dépendances (grenier, rig `apot_v9`, clips, serveur) et à son statut | Aucun élément ajouté ni retiré ; le « Backlog reporté » du plan §3 reste vide tant que rien n'est reporté | ⏳ |
 | A5 | **Trous de spec**, écrits comme questions, sans réponse (voir la liste ci-dessous) | Chaque trou a sa source (fichier et section) ; aucun n'est tranché | ⏳ (liste amorcée ci-dessous) |
@@ -71,7 +71,7 @@ Une unité à la fois, vérifiée, commit local. Rien ici ne tranche le plan §1
 
 - **Plan §11, les six questions fermées** : hauteur d'Apot (0,894 m ou 0,6 m), sortie du grenier, porteur de la charge capuche baissée (ECG), dépôt privé, version d'Unity à figer, mission « Pièces de la capsule ». Elles restent ouvertes.
 - **Plan §10** : hébergement du proxy météo et contact public MET ; seuil Unity Personal ; politiques crypto des boutiques ; points ouverts de la mission de la capsule ; critère et publication de la vitrine J0 ; Apot dans le clip de vitrine ; banques d'assets.
-- **Acceptation du correctif du grenier** (G1 à G4), plaid, lierre, bay window, choix d'objets sur planche, v37.
+- **Grenier** : remplacer un élément déjà validé ou faire un vrai changement de l'image (règle de JD) ; plaid, lierre, bay window ; choix d'objets sur planche ; v37. Le placement des objets existants, lui, se corrige sans l'attendre.
 - **Fournisseur et modèle du LLM** : Grok reste une option à évaluer, pas une décision ; rien n'est branché.
 - **Création du projet Unity**, installation de l'éditeur, builds, essai Deck et Fold.
 - **Toute dépense ou génération** (API payante, Meshy, Higgsfield, Comfy, RunPod), tout push, merge, déploiement ou publication.
