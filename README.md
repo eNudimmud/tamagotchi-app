@@ -6,12 +6,15 @@ Ce dépôt est l'ancien tamagotchi **E\*NKI**, repris pour Apot (décision JD, 2
 
 ## Où on en est
 
-- **Méthode** : conseils d'une vidéo de développement de jeux, appliqués à la façon de construire, jamais au design ([plan v0.6](docs/plan/plan-de-developpement.md)).
+- **Méthode** : conseils d'une vidéo de développement de jeux, appliqués à la façon de construire, jamais au design ([plan v0.6.1](docs/plan/plan-de-developpement.md)).
 - **Moteur** : **Unity 6 + URP** (JD, 29 nov. 2026, 01:52, après la planche D10 de Bender). Même rendu sur Steam Deck et Fold. HDRP exclu. Q39 est clos. L'essai Deck/Fold devient une validation de performance, plus un choix de moteur.
 - **Plateformes** : Steam et mobile (Android seulement au lancement, pas d'iOS), sortie simultanée ; Epic Games Store en repli PC si Steam refuse le wallet.
 - **Météo** : validée (JD, 28 nov., 22:49). MET Norway Locationforecast via notre proxy ; Lune et Soleil calculés localement (Astronomy Engine, MIT) ; le joueur choisit une ville (pas de GPS) ; repli hors ligne simulé. L'hébergement du proxy reste à trancher.
 - **Décisions fermes du brainstorm** ([détail](docs/plan/decisions_brainstorm.md)) : pas de motion matching ; brouillard à deux niveaux (dépôt MIT C17 au palier haut, fausses brumes sur mobile) ; porteurs diégétiques et couche explicite minimale (paiement, permissions mémoire, légal, réglages, sous-titres) ; LLM mixte ; 12 manques comblés en interne.
-- **Encore à JD** : `apot_v9` (371 900 triangles contre 25 000, os de capuche, de cordon et d'œil et formes de visage, hauteur 0,6 m ou 0,89 m) ; l'objet porteur du wallet (la capsule reste dans la forêt) ; l'hébergement du proxy ; le seuil Unity Personal face aux fonds liés à $APOT ; les politiques crypto des boutiques.
+- **Apot (`apot_v9`)** (JD, 29 nov.) : c'est **la bonne version** d'Apot, dans le dépôt **privé** `eNudimmud/APOT-AVATAR` (`models/`, Git LFS, commit `1bb7fee`). Elle est **inachevée** : ses 371 900 triangles, l'absence d'os de capuche, de cordon et d'œil, l'absence de formes de visage et sa hauteur de 0,89 m sont du **travail en cours**, pas des décisions à prendre maintenant.
+- **Wallet** (JD, 29 nov.) : le porteur reste **la capsule de voyage** ; le wallet n'est pas découvert au début. Idée de JD : une **mission d'infiltration** pour récupérer le module dans la capsule gardée par des enquêteurs. Écrite comme [proposition non validée](docs/design/proposition-mission-capsule-infiltration.md).
+- **Specs d'architecture Unity 6 + URP** (29 nov., brouillons, rien de construit) : [météo, Lune et Soleil](docs/architecture/01-meteo-lune-soleil.md) ; [couche diégétique sans HUD](docs/architecture/02-couche-diegetique-sans-hud.md) ; [squelette du projet, import Blender et essai Deck/Fold](docs/architecture/03-squelette-projet-unity.md) ; [comportement d'Apot, dialogue 0 à 5, mémoire et permissions](docs/architecture/04-comportement-apot-llm-memoire.md). Chacune a ses critères d'acceptation.
+- **Encore à JD** : l'hébergement du proxy météo et un contact public pour le `User-Agent` MET ; le seuil Unity Personal face aux fonds liés à $APOT ; les politiques crypto des boutiques ; les points ouverts de la mission de la capsule ; le modèle exact du Deck et du Fold pour l'essai de performance. **Dix incohérences** relevées sont listées dans le [plan §11](docs/plan/plan-de-developpement.md).
 - **Étape en cours** : finir le salon du grenier avec Bender (lumière de nuit, charpente, objets pour un salon chargé et vivant), avant la vitrine J0.
 
 ## Structure
@@ -19,7 +22,8 @@ Ce dépôt est l'ancien tamagotchi **E\*NKI**, repris pour Apot (décision JD, 2
 | Chemin | Contenu |
 |---|---|
 | `docs/design/` | Design Apot : [spec produit et jeu](docs/design/apot-tamagotchi-design.md), [10 premières minutes](docs/design/apot-first-10-minutes.md), [héritage ENKI](docs/design/heritage-enki.md), image de référence (`refs/`) |
-| `docs/plan/` | [Plan de développement](docs/plan/plan-de-developpement.md) (v0.6) : méthode et feuille de route (jalons J0 à J5, étape en cours : le salon d'abord), [décisions du brainstorm](docs/plan/decisions_brainstorm.md), [pipeline 3D de Bender](docs/plan/pipeline-3d.md), [banques d'assets](docs/plan/banques-d-assets.md), transcription de la vidéo |
+| `docs/architecture/` | [Specs d'implémentation Unity 6 + URP](docs/architecture/README.md) : météo, couche diégétique, squelette du projet, comportement d'Apot |
+| `docs/plan/` | [Plan de développement](docs/plan/plan-de-developpement.md) (v0.6.1) : méthode et feuille de route (jalons J0 à J5, étape en cours : le salon d'abord), [décisions du brainstorm](docs/plan/decisions_brainstorm.md), [pipeline 3D de Bender](docs/plan/pipeline-3d.md), [banques d'assets](docs/plan/banques-d-assets.md), transcription de la vidéo |
 | `docs/design/grenier/` | Le grenier de Lou par Bender : plan à 3 pièces, échelle humaine, physique, canapé, ouvrants, rendus ([index](docs/design/grenier/README.md)) |
 | `grenier/blender/` | Scripts Blender du grenier ([README](grenier/blender/README.md)). Pas de `.blend` dans git |
 | `backend/` | Backend ENKI (Python sans dépendance), gardé comme référence de comportement et possible runtime/API du jeu |
@@ -39,5 +43,5 @@ Aucune dépendance à installer (Python 3.8+).
 ## Questions ouvertes
 
 - ~~**Moteur** (Q39)~~ **Résolu** : Unity 6 + URP, même rendu Deck et Fold, HDRP exclu.
-- Encore à JD : `apot_v9`, objet porteur du wallet, hébergement du proxy météo, seuil Unity Personal et politiques crypto des boutiques (voir le [plan §10](docs/plan/plan-de-developpement.md) et les [décisions du brainstorm](docs/plan/decisions_brainstorm.md)).
+- Encore à JD : hébergement du proxy météo, contact public MET, points ouverts de la mission de la capsule, seuil Unity Personal et politiques crypto des boutiques (`apot_v9` et le porteur du wallet sont clarifiés le 29 nov. ; voir le [plan §10](docs/plan/plan-de-developpement.md) et les [décisions du brainstorm](docs/plan/decisions_brainstorm.md)).
 - Autres questions ouvertes : spec §13 et [`heritage-enki.md`](docs/design/heritage-enki.md) §5.
