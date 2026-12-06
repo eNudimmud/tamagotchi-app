@@ -1,6 +1,8 @@
-# Architecture 01 : WeatherState, Lune et Soleil (Unity 6 + URP)
+# Architecture 01 : WeatherState, Lune et Soleil (Unity 6 + HDRP 17.3)
 
-> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Rien n'est construit, déployé, acheté ni publié. Elle met en forme la décision de JD du 28 nov. 2026, 22:49 (météo réelle via MET Norway, Lune et Soleil calculés localement, ville au choix, repli simulé) et la section 7 de [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md). Moteur : **Unity 6 + URP** (JD, 29 nov., 01:52).
+> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**, et non plus URP. La décision du 29 nov. (« URP, HDRP exclu ») est remplacée. Les détails techniques ci-dessous (assets URP, `UniversalRendererData`, Shader Graph URP, etc.) sont le brouillon d'origine : ils restent à transposer vers HDRP 17.3, sans valeur d'implémentation tant que cette révision n'est pas faite.
+
+> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Rien n'est construit, déployé, acheté ni publié. Elle met en forme la décision de JD du 28 nov. 2026, 22:49 (météo réelle via MET Norway, Lune et Soleil calculés localement, ville au choix, repli simulé) et la section 7 de [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md). Moteur : **Unity 6 + HDRP 17.3** (JD, 29 nov., 01:52).
 >
 > **Étiquettes** : **[SOURCE]** lu sur une page officielle le 29 nov. 2026 ; **[PROPOSITION]** choix de ma part, à valider ; **[À VÉRIFIER]** non confirmé ; **[À JD]** décision ou information que seul JD peut donner. Aucun chiffre de performance n'est mesuré.
 

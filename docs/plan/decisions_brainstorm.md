@@ -1,5 +1,8 @@
 # Apot vivante : décisions du brainstorm Apot + Bender sur les 9 questions ouvertes
 
+> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**. La décision du 29 nov. (« Unity 6 + URP, HDRP exclu ») est remplacée. Les mentions URP ci-dessous qui constatent encore cette décision du 29 nov. sont de l'historique ; le choix actuel est HDRP 17.3.
+
+
 *28–29 nov. 2026 (Europe/Zurich). Brouillon de travail, rien n'est publié, poussé, acheté ni dépensé. Demande de JD (28 nov.) : « Répondez vous-mêmes aux questions avec Bender en brainstorm, en faisant une lecture complète des possibilités en choisissant les meilleures réponses. »*
 
 **Décisions de JD enregistrées**

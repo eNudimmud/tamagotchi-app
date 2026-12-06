@@ -1,9 +1,12 @@
 # Apot vivante : design produit et jeu (v0.6.3)
 
+> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**. La décision du 29 nov. (« Unity 6 + URP, HDRP exclu ») est remplacée. Les mentions URP ci-dessous qui constatent encore cette décision du 29 nov. sont de l'historique ; le choix actuel est HDRP 17.3.
+
+
 > **Provenance (28 nov. 2026)** : ce document a été rédigé dans le dépôt de l'agent `eNudimmud/A-POT` (branche `design/apot-tamagotchi`, tête `83023fd`) et déplacé ici sur décision de JD : les éléments du tamagotchi vont dans `tamagotchi-app`. Les chemins `docs/CORE.md`, `docs/BOUNDARIES.md`, `docs/MASCOT.md`, `memory/CANON.md` et `SOUL.md` désignent des fichiers du dépôt **A-POT**, pas de celui-ci. Voir `docs/design/heritage-enki.md` pour l'héritage de l'ancien projet ENKI.
 
 > Statut : **BROUILLON à valider par JD**. Aucun code écrit, aucune dépense engagée, rien de public.
-> **Moteur (JD, 29 nov. 2026, 01:52)** : **Unity 6 + URP**, même rendu sur Steam Deck et Fold, HDRP exclu. Flutter et le web sont abandonnés depuis le 28 nov. (19:37) ; Q39 (Unreal ou Unity) est **clos**. Tout ce qui concerne PWA, three.js, React Three Fiber et budgets de performance web est **obsolète**. Les budgets et l'export suivent Unity, avec Bender (voir [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md)).
+> **Moteur (révisé JD, t623u, 6 déc. 2026)** : **Unity 6 + HDRP 17.3**. Remplace la décision du 29 nov. (« Unity 6 + URP, HDRP exclu »). Flutter et le web restent abandonnés depuis le 28 nov.
 > **Plateformes (JD, 28 nov. 2026, 19:46)** : **Steam et mobile** (les deux). Les mentions « téléphone » et « PWA » ci-dessous se lisent avec cette cible ; voir [`docs/plan/plan-de-developpement.md`](../plan/plan-de-developpement.md) §6.
 > Date : 17 nov. 2026 (Europe/Zurich). Branche d'origine : `design/apot-tamagotchi` du dépôt A-POT (voir provenance ci-dessus).
 > Sources internes : `docs/CORE.md`, `docs/BOUNDARIES.md`, `memory/CANON.md`, `SOUL.md`, `docs/MASCOT.md`, et les anciens docs E*NKI (`TAMAGOTCHI_IA_PRODUCTDOC.md`, `TAMAGOTCHI_IA_TECHSCHEMA.md`, `Brief_Tamagotchi.md`, août 2026).
@@ -988,7 +991,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 36. **Loyer des comptes de jetons** : PayBox le prend-il en charge à la création du wallet, ou est-ce à nous (≈ 0,00157 SOL par compte) ?
 37. **Missions à repenser** (v0.5.6) : Caméra cachée (fond en image générée + Apot en 3D, à tester), Minuit à vélo (clip récompense ou rythme devant une fenêtre ?), Pièces de la capsule (contredit le lore) : on garde, on transforme ou on coupe ?
 38. **Déménagement** (JD, 22 nov., 18:11 : question ouverte) : à quel moment Apot quitte-t-elle le grenier de Lou pour un lieu à elle (cabane ou chalet) ? Par un stade, un événement de l'histoire (les enquêteurs trop proches ?), ou au choix du joueur ?
-39. ~~Moteur : Unreal vs Unity~~ **Résolu (JD, 29 nov. 2026, 01:52)** : **Unity 6 + URP**, même rendu Deck et Fold, HDRP exclu. L'essai Deck/Fold devient une validation de performance.
+39. ~~Moteur : Unreal vs Unity~~ **Résolu (JD, 29 nov. 2026, 01:52 ; révisé t623u, 6 déc.)** : **Unity 6 + HDRP 17.3**. L'essai Deck/Fold devient une validation de performance.
 
 ## 14. Journal des versions
 

@@ -21,7 +21,7 @@
   "grenier_door_clear_width_m": 0.73,
   "sofa_seat_height_m": 0.56,
   "sofa_seat_depth_m": 0.69,
-  "verdict": "consistent: ~0.9 m tall = toddler/child-size; doors and headroom are human-size so he fits everywhere; the 0.56 m seat is above his hip joint (0.21 m) -> he must climb onto it like a 2-3 year old, legs stick out when sitting"
+  "verdict": "consistent: ~0.9 m tall = toddler/child-size; doors and headroom are human-size so she fits everywhere; the 0.56 m seat is above her hip joint (0.21 m) -> she must climb onto it like a 2-3 year old, legs stick out when sitting"
  },
  "method": {
   "volume": "1 cm voxelization. Head: closed APOT_Body skin only (hood air excluded). Rest: dressed envelope (skin U outfit; body skin is culled under the onesie) -> 3-voxel closing -> fill; shell voxels weighted 0.5. Head collider = hull incl. hood",
@@ -44,7 +44,7 @@
  "reference_comparison": {
   "WHO_median_weight_for_length_89cm_kg": 12.4,
   "ratio": 3.85,
-  "note": "Apot is ~3.8x heavier than a human toddler of the same height: his design volume is 2.8 heads tall with a ~16 L cranium (adult human ~4 L) and very stocky limbs/hands; with real flesh density that is the honest mass. If a lighter, more toddler-like feel is wanted, the only physical lever is lower density (e.g. 400 kg/m3 hollow-boned alien) - not applied, JD to decide"
+  "note": "Apot is ~3.8x heavier than a human toddler of the same height: her design volume is 2.8 heads tall with a ~16 L cranium (adult human ~4 L) and very stocky limbs/hands; with real flesh density that is the honest mass. If a lighter, more toddler-like feel is wanted, the only physical lever is lower density (e.g. 400 kg/m3 hollow-boned alien) - not applied, JD to decide"
  },
  "segments": {
   "head": {

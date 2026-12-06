@@ -1,6 +1,8 @@
 # Architecture 02 : couche diégétique (sans HUD) et couche explicite minimale
 
-> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Rien n'est construit. Elle développe la section 5 de [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md) (« Porteurs diégétiques et couche explicite minimale », décision ferme sur le principe, détails à valider) pour **Unity 6 + URP**, Steam Deck et Fold. Cadre de JD : ultra-réalisme, ultra-immersion, **aucune UI visible** dans le jeu courant.
+> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**, et non plus URP. La décision du 29 nov. (« URP, HDRP exclu ») est remplacée. Les détails techniques ci-dessous (assets URP, `UniversalRendererData`, Shader Graph URP, etc.) sont le brouillon d'origine : ils restent à transposer vers HDRP 17.3, sans valeur d'implémentation tant que cette révision n'est pas faite.
+
+> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Rien n'est construit. Elle développe la section 5 de [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md) (« Porteurs diégétiques et couche explicite minimale », décision ferme sur le principe, détails à valider) pour **Unity 6 + HDRP 17.3**, Steam Deck et Fold. Cadre de JD : ultra-réalisme, ultra-immersion, **aucune UI visible** dans le jeu courant.
 >
 > **Étiquettes** : **[SOURCE]** lu sur une page officielle ; **[PROPOSITION]** choix de ma part ; **[HYPOTHÈSE]** estimation non mesurée ; **[À JD]** décision de JD ; **[À VÉRIFIER]** non confirmé. Les objets porteurs précis de chaque pièce restent à fixer **avec Bender** (point resté ouvert dans le brainstorm).
 

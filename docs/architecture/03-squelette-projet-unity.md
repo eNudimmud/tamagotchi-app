@@ -1,6 +1,8 @@
-# Architecture 03 : squelette du projet Unity 6 + URP, import Blender, protocole d'essai Deck et Fold
+# Architecture 03 : squelette du projet Unity 6 + HDRP 17.3, import Blender, protocole d'essai Deck et Fold
 
-> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Aucun projet Unity n'existe encore ; rien n'est installé, acheté ni publié. S'appuie sur [`pipeline-3d.md`](../plan/pipeline-3d.md) (Bender), [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md) et [`banques-d-assets.md`](../plan/banques-d-assets.md). Moteur : **Unity 6 + URP**, **même rendu sur Steam Deck et Fold** (JD, 29 nov., 01:52) ; HDRP exclu.
+> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**, et non plus URP. La décision du 29 nov. (« URP, HDRP exclu ») est remplacée. Les détails techniques ci-dessous (assets URP, `UniversalRendererData`, Shader Graph URP, etc.) sont le brouillon d'origine : ils restent à transposer vers HDRP 17.3, sans valeur d'implémentation tant que cette révision n'est pas faite.
+
+> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Aucun projet Unity n'existe encore ; rien n'est installé, acheté ni publié. S'appuie sur [`pipeline-3d.md`](../plan/pipeline-3d.md) (Bender), [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md) et [`banques-d-assets.md`](../plan/banques-d-assets.md). Moteur : **Unity 6 + HDRP 17.3**, **même rendu sur Steam Deck et Fold** (JD, 29 nov., 01:52) ; HDRP exclu.
 >
 > **Étiquettes** : **[SOURCE]** lu sur une page officielle ; **[PROPOSITION]** choix de ma part ; **[HYPOTHÈSE]** estimation non mesurée ; **[À JD]** décision ou matériel de JD ; **[À VÉRIFIER]** à confirmer par un essai. **Aucun chiffre de performance n'est mesuré** (Bender n'a pas de GPU : 8 cœurs, 15 Go de RAM).
 

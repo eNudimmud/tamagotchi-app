@@ -99,3 +99,15 @@ Le contenu doit devenir un sous-produit naturel de la vie d'APOT, et non une cha
 - Aucun développement superflu sans contribution identifiable à l'expérience, à l'acquisition ou aux revenus.
 
 APOT ne doit pas devenir une chaîne de contenu. Il doit devenir une forme de vie numérique que le monde entier peut retrouver, observer et accompagner.
+
+---
+
+## Décisions ultérieures (JD, t623u, 6 déc. 2026, Europe/Zurich)
+
+Le texte ci-dessus est la directive originale, reproduite telle quelle. Depuis, JD a tranché :
+
+1. Moteur de rendu : **Unity 6 + HDRP 17.3** (remplace la décision URP du 29 nov.).
+2. L'app Tamagotchi et le live sont des **expériences séparées**. « Un seul APOT » (section 03) s'applique au live multi-plateforme (un état live, toutes les plateformes). L'app garde son propre état. Elles partagent au plus le canon, les assets, et des traces optionnelles.
+3. Apot est **elle** partout.
+4. La capuche haute et la capuche baissée sont toutes les deux canon (capuche cousue à la combinaison, molle, tombant sur la nuque une fois baissée).
+5. Une **présence humaine** est acceptée sur les réseaux qui l'exigent (TikTok LIVE, Douyin et, le cas échéant, d'autres réseaux asiatiques).
