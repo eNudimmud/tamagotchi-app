@@ -18,12 +18,16 @@ Ce dépôt est l'ancien tamagotchi **E\*NKI**, repris pour Apot (décision JD, 2
 - **Nuit du 29 au 30 nov. 2026** : ligne de travail jusqu'à environ 9 h, avec Bender, sans attendre JD ([`ligne-nuit-2026-11-29.md`](docs/plan/ligne-nuit-2026-11-29.md)) ; Grok noté comme option à évaluer pour les couches cloud 4 et 5, pas décidé ([architecture 04, §10](docs/architecture/04-comportement-apot-llm-memoire.md)).
 - **Étape en cours** : finir le salon du grenier avec Bender (lumière de nuit, charpente, objets pour un salon chargé et vivant), avant la vitrine J0.
 
+## Directive GLOBAL LIVE (déc. 2026)
+
+[`docs/production/GLOBAL_LIVE_DIRECTIVE.md`](docs/production/GLOBAL_LIVE_DIRECTIVE.md) : un seul Apot persistant sur toutes les plateformes. Ici : [moteur cœur](docs/architecture/core-engine.md) et [audit de l'existant](docs/implementation/live-audit-2026-12.md). Connecteurs, plateformes, diffusion, clips et roadmap live : dépôt privé `eNudimmud/Apot-Stream` (`docs/production/platform-map-2026-12.md`, `docs/architecture/global-live-architecture.md`, `docs/production/live-roadmap.md`).
+
 ## Structure
 
 | Chemin | Contenu |
 |---|---|
 | `docs/design/` | Design Apot : [spec produit et jeu](docs/design/apot-tamagotchi-design.md), [10 premières minutes](docs/design/apot-first-10-minutes.md), [héritage ENKI](docs/design/heritage-enki.md), image de référence (`refs/`) |
-| `docs/architecture/` | [Specs d'implémentation Unity 6 + URP](docs/architecture/README.md) : météo, couche diégétique, squelette du projet, comportement d'Apot |
+| `docs/architecture/` | [Specs d'implémentation Unity 6 + URP](docs/architecture/README.md) : météo, couche diégétique, squelette du projet, comportement d'Apot, moteur cœur live |
 | `docs/plan/` | [Plan de développement](docs/plan/plan-de-developpement.md) (v0.6.2) : méthode et feuille de route (jalons J0 à J5, étape en cours : le salon d'abord), [décisions du brainstorm](docs/plan/decisions_brainstorm.md), [pipeline 3D de Bender](docs/plan/pipeline-3d.md), [banques d'assets](docs/plan/banques-d-assets.md), transcription de la vidéo |
 | `docs/design/grenier/` | Le grenier de Lou par Bender : plan à 3 pièces, échelle humaine, physique, canapé, ouvrants, rendus ([index](docs/design/grenier/README.md)) |
 | `grenier/blender/` | Scripts Blender du grenier ([README](grenier/blender/README.md)). Pas de `.blend` dans git |
