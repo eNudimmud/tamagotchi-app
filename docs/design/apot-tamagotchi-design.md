@@ -1,12 +1,12 @@
 # Apot vivante : design produit et jeu (v0.6.3)
 
-> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**. La décision du 29 nov. (« Unity 6 + URP, HDRP exclu ») est remplacée. Les mentions URP ci-dessous qui constatent encore cette décision du 29 nov. sont de l'historique ; le choix actuel est HDRP 17.3.
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
 
 
 > **Provenance (28 nov. 2026)** : ce document a été rédigé dans le dépôt de l'agent `eNudimmud/A-POT` (branche `design/apot-tamagotchi`, tête `83023fd`) et déplacé ici sur décision de JD : les éléments du tamagotchi vont dans `tamagotchi-app`. Les chemins `docs/CORE.md`, `docs/BOUNDARIES.md`, `docs/MASCOT.md`, `memory/CANON.md` et `SOUL.md` désignent des fichiers du dépôt **A-POT**, pas de celui-ci. Voir `docs/design/heritage-enki.md` pour l'héritage de l'ancien projet ENKI.
 
 > Statut : **BROUILLON à valider par JD**. Aucun code écrit, aucune dépense engagée, rien de public.
-> **Moteur (révisé JD, t623u, 6 déc. 2026)** : **Unity 6 + HDRP 17.3**. Remplace la décision du 29 nov. (« Unity 6 + URP, HDRP exclu »). Flutter et le web restent abandonnés depuis le 28 nov.
+> **Moteur (révisé JD, t652u, 7 déc. 2026)** : **Unity 6 + URP**, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. Remplace HDRP 17.3 (t623u, 6 déc.). Motif : HDRP ne prend en charge ni Android ni WebGL. Flutter et le PWA / three.js restent abandonnés depuis le 28 nov.
 > **Plateformes (JD, 28 nov. 2026, 19:46)** : **Steam et mobile** (les deux). Les mentions « téléphone » et « PWA » ci-dessous se lisent avec cette cible ; voir [`docs/plan/plan-de-developpement.md`](../plan/plan-de-developpement.md) §6.
 > Date : 17 nov. 2026 (Europe/Zurich). Branche d'origine : `design/apot-tamagotchi` du dépôt A-POT (voir provenance ci-dessus).
 > Sources internes : `docs/CORE.md`, `docs/BOUNDARIES.md`, `memory/CANON.md`, `SOUL.md`, `docs/MASCOT.md`, et les anciens docs E*NKI (`TAMAGOTCHI_IA_PRODUCTDOC.md`, `TAMAGOTCHI_IA_TECHSCHEMA.md`, `Brief_Tamagotchi.md`, août 2026).
@@ -675,7 +675,7 @@ Le détail d'implémentation (assemblies, contrats, critères d'acceptation) est
 
 *Note historique (28 nov.)* : le client était encore « Unreal ou Unity » (Q39 ouvert). **Clos le 29 nov.** : Unity 6 + URP. Le schéma PWA / three.js était déjà obsolète.
 
-- **Client** : natif, **Unity 6 + URP** (JD, 29 nov. 2026, 01:52), même rendu sur Steam Deck et Fold, HDRP exclu. Deux paliers de qualité (`Apot_High`, `Apot_Mobile`) dans un seul projet. **Obsolète** : PWA, React Three Fiber / drei, et les cibles web (30 fps sur téléphone milieu de gamme, premier affichage < 3 s en 4G, GLB < 8 Mo). Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
+- **Client** : natif, **Unity 6 + URP** (JD, t652u, 7 déc. 2026 ; URP déjà choisi le 29 nov. ; HDRP t623u remplacé). Deux paliers de qualité (`Apot_High`, `Apot_Mobile`) dans un seul projet (PC haut / Android Fold), éventuellement un build Unity WebGL plus tard. **Obsolète** : PWA, React Three Fiber / drei, et les anciens budgets web three.js (30 fps sur téléphone milieu de gamme, premier affichage < 3 s en 4G, GLB < 8 Mo). Lipsync : visèmes si le TTS les fournit, sinon amplitude audio → ouverture de bouche (suffisant au MVP).
 - **Notifications** : natives. Sur **Android 13 et plus**, permission `POST_NOTIFICATIONS` demandée dans la couche explicite, après un premier moment de jeu, jamais au démarrage ; refus = aucune relance. **Steam** : aucune notification système. Texte neutre, jamais culpabilisant, au plus une par jour, jamais entre 21:00 et 09:00, aucune pour une série (détail : [`02-couche-diegetique-sans-hud.md`](../architecture/02-couche-diegetique-sans-hud.md) §3.7).
 - **Serveur** : une API TypeScript. Le LLM renvoie `{dire, expression, animation, plan_outil?}` en JSON validé par schéma. Le moteur de règles calcule le plafond (§6.1), demande confirmation si N2/N3, refuse N4 sans exception.
 - **Persona** : le prompt du jeu est **la version enfant, féminine (« elle »), pour tous les âges**. Il s'appuie sur `SOUL.md`/`CORE.md` du dépôt A-POT **adaptés à cette version**. Le **registre rude du compte X** (persona au masculin de `CORE.md` / `BOUNDARIES.md`) **reste hors du prompt du jeu**. `CORE.md` n'est pas modifié. Sondes anti-dérive de `evals/probes.yaml` lancées en CI à chaque changement de prompt.
@@ -991,7 +991,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 36. **Loyer des comptes de jetons** : PayBox le prend-il en charge à la création du wallet, ou est-ce à nous (≈ 0,00157 SOL par compte) ?
 37. **Missions à repenser** (v0.5.6) : Caméra cachée (fond en image générée + Apot en 3D, à tester), Minuit à vélo (clip récompense ou rythme devant une fenêtre ?), Pièces de la capsule (contredit le lore) : on garde, on transforme ou on coupe ?
 38. **Déménagement** (JD, 22 nov., 18:11 : question ouverte) : à quel moment Apot quitte-t-elle le grenier de Lou pour un lieu à elle (cabane ou chalet) ? Par un stade, un événement de l'histoire (les enquêteurs trop proches ?), ou au choix du joueur ?
-39. ~~Moteur : Unreal vs Unity~~ **Résolu (JD, 29 nov. 2026, 01:52 ; révisé t623u, 6 déc.)** : **Unity 6 + HDRP 17.3**. L'essai Deck/Fold devient une validation de performance.
+39. ~~Moteur : Unreal vs Unity~~ **Résolu (JD, 29 nov. 2026, 01:52 ; révisé t652u, 7 déc.)** : **Unity 6 + URP**, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. Remplace HDRP 17.3 (t623u). Motif : HDRP ne prend en charge ni Android ni WebGL. L'essai Deck/Fold reste une validation de performance.
 
 ## 14. Journal des versions
 
@@ -1016,6 +1016,7 @@ Hors MVP volontairement : stade 6, transactions préparées, plugins tiers, AR, 
 | v0.6.1 | 23 nov. 2026 | Décision JD (21:22) : la trappe débouche dans le petit hall entre la cuisine et la salle de bain (zone, arrivée du clip C8, voie de fuite des routines). Doc des 10 minutes en v0.9 |
 | v0.6.2 | 28 nov. 2026 | Décisions JD : Flutter abandonné ; moteur natif sous Unreal Engine ou Unity (Q39 = Unreal vs Unity) ; les plans PWA / three.js et leurs budgets web sont marqués obsolètes. Document déplacé dans `tamagotchi-app` (`docs/design/`). |
 | v0.6.3 | 29 nov. 2026 | Q39 clos : Unity 6 + URP (§9, §10). Note de persona : l'Apot du jeu est féminine (« elle »), version enfant pour tous les âges ; le registre rude du compte X reste hors du prompt ; `CORE.md` n'est pas modifié. Chemin du lore : `/home/box/apot/APOT---Wrong-Departure`. |
+| v0.6.4 | 7 déc. 2026 | Q39 révisé (t652u) : **Unity 6 + URP** confirmé, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. Remplace HDRP 17.3 (t623u, 6 déc.). Motif : HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. App et live restent des expériences séparées ; Apot est elle ; capuche haute et baissée toutes deux canon. |
 
 ---
 

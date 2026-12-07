@@ -11,7 +11,7 @@ Directive : [`docs/production/GLOBAL_LIVE_DIRECTIVE.md`](../production/GLOBAL_LI
 | `eNudimmud/tamagotchi-app` | `/home/box/apot/tamagotchi-app` | `main` à jour avec `origin`, **25 commits locaux non poussés** (HEAD `a778d6e`), conservés : la branche de cet audit part de ce HEAD. |
 | `eNudimmud/APOT-AVATAR` | `/home/box/apot/APOT-AVATAR` | `main` = `origin/main` (`1bb7fee`, Apot v9). `git-lfs` absent de la box : les deux fichiers LFS apparaissent « modifiés » (pointeurs), non touchés. |
 | `eNudimmud/Apot-Stream` (privé) | `/home/box/apot/Apot-Stream` (cloné pour cet audit) | 1 commit `bdd68fb` : `README.md` + `docs/DESIGN.md` (conception v2, Twitch seul). Pas de code. |
-| Projet Unity `ApotGrenier` | Volume RunPod `m90ijbjozo` (EU-RO-1), miroir box `/workspace/apot-cloud/unity-src/ApotGrenier` | Git local sans remote, HEAD `9e208b2`, EditMode 28/28 (session 2, 2 déc.). Unity 6000.3.29f1, **HDRP 17.3.0**, glTFast 6.14.1. Pod non démarré pour cet audit. |
+| Projet Unity `ApotGrenier` | Volume RunPod `m90ijbjozo` (EU-RO-1), miroir box `/workspace/apot-cloud/unity-src/ApotGrenier` | Git local sans remote, HEAD `9e208b2`, EditMode 28/28 (session 2, 2 déc.). Unity 6000.3.29f1, **HDRP 17.3.0**, glTFast 6.14.1. Pod non démarré pour cet audit. *(Constat d'audit du 6 déc. ; cible depuis t652u, 7 déc. : Unity 6 + URP. Aucun asset du projet Unity n'a été migré ici.)* |
 | `eNudimmud/StreamProof` (privé) | cloné pour vérification | Protocole de preuves de royalties (ZK, Solana/EVM). **Sans rapport avec le live** : hors périmètre. |
 
 ## 2. Composants de la directive §03 : existe / partiel / manquant
@@ -31,7 +31,7 @@ Directive : [`docs/production/GLOBAL_LIVE_DIRECTIVE.md`](../production/GLOBAL_LI
 
 ## 3. Autres actifs réutilisables
 
-- **Avatar** : `APOT-AVATAR/models/apot_v9.blend|.glb` (canonique mais inachevé, 4 doigts). Reconstruction **v11 en cours par Bender** (APO-14, `/workspace/bender/apot_v10/…`, non touché par cet audit) : jalons mains/pieds → tête/yeux → tenue (capuche cousue à la combinaison) → rig v4 → PBR bakés HDRP. **Bloquant pour toute antenne publique** (principe « qualité AAA »).
+- **Avatar** : `APOT-AVATAR/models/apot_v9.blend|.glb` (canonique mais inachevé, 4 doigts). Reconstruction **v11 en cours par Bender** (APO-14, `/workspace/bender/apot_v10/…`, non touché par cet audit) : jalons mains/pieds → tête/yeux → tenue (capuche cousue à la combinaison) → rig v4 → PBR bakés (prévu HDRP au moment de l'audit ; cible depuis t652u : URP). **Bloquant pour toute antenne publique** (principe « qualité AAA »).
 - **Grenier** : scènes Blender (`grenier_v38*`, `v39*`, protégées), proxys Unity, renders de preuve GPU.
 - **Mascotte 2D web** : poses sprite (peek, sit, peer, walk, sleep, point) dans le site `eNudimmud/APOT` (`mascot.js`) et `/workspace/apot-live/` (essais « continuous »). Option bas coût pour un pré-live, à valider par JD (qualité AAA).
 - **Routines/agents** : `A-POT/routines/routines.yaml` (scan IA quotidien, bilan hebdo, brouillons X), runtimes `grokbot`, `hermes`, `openclaw`. Réutilisables pour la localisation et les brouillons de clips (toujours brouillon → validation JD).
@@ -44,6 +44,10 @@ Directive : [`docs/production/GLOBAL_LIVE_DIRECTIVE.md`](../production/GLOBAL_LI
 3. **CORE ligne rouge 6** (« rien de public sans validation humaine ») vs un live autonome 24 h/24 : toujours ouvert. La seule voie conforme déjà écrite est la **liste close validée une fois par JD** + coupe-circuit (DESIGN §5, point 8 « proposé, en attente de JD »). Sans cette validation, pas d'antenne autonome.
 4. **Genre et visage.** Tranché : Apot est **elle** partout. La capuche haute et la capuche baissée sont toutes les deux canon (capuche cousue à la combinaison, molle, tombant sur la nuque une fois baissée ; le visage entier est visible capuche baissée). CORE, CANON et les docs d'identité ont été mis à jour sur la branche `docs/canon-elle-hdrp` de A-POT (non poussée).
 5. **Présence humaine** : **acceptée** quand une plateforme l'exige (TikTok LIVE, Douyin et, le cas échéant, d'autres réseaux asiatiques). Ces plateformes restent au plan, avec des plages où JD ou un modérateur est présent ; elles ne sont pas abandonnées. Détail : Apot-Stream `platform-map-2026-12.md` et `live-roadmap.md`.
+
+## 4 bis. Amendement du 7 déc. 2026 (t652u)
+
+1. **Moteur : Unity 6 + URP**, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. Remplace le point 1 ci-dessus (HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les points 2 à 5 de t623u (app et live séparés, elle, capuche, présence humaine) restent. Le projet `ApotGrenier` constaté à l'audit (HDRP 17.3.0) n'a pas été migré : suivi à part, aucun réglage Unity modifié dans ce dépôt.
 
 ## 5. Conclusion de l'audit
 

@@ -1,6 +1,6 @@
-# Architecture : specs d'implémentation (Unity 6 + HDRP 17.3)
+# Architecture : specs d'implémentation (Unity 6 + URP)
 
-> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**, et non plus URP. La décision du 29 nov. (« URP, HDRP exclu ») est remplacée. Les détails techniques ci-dessous (assets URP, `UniversalRendererData`, Shader Graph URP, etc.) sont le brouillon d'origine : ils restent à transposer vers HDRP 17.3, sans valeur d'implémentation tant que cette révision n'est pas faite.
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
 
 *29 nov. 2026 (Europe/Zurich). Brouillons rédigés par Apot de nuit, **rien n'est construit, acheté, déployé ni publié**. Ces documents ne demandent rien à JD pour être écrits ; chacun liste en fin de texte ce qui reste **[À JD]**, **[À Bender]** ou **[À VÉRIFIER]**. Ils ne contredisent pas le design (`docs/design/`) ni le plan (`docs/plan/`) ; quand ils trouvent une incohérence, ils la **signalent** sans la trancher.*
 

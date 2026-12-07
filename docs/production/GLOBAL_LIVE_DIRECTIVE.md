@@ -106,8 +106,14 @@ APOT ne doit pas devenir une chaîne de contenu. Il doit devenir une forme de vi
 
 Le texte ci-dessus est la directive originale, reproduite telle quelle. Depuis, JD a tranché :
 
-1. Moteur de rendu : **Unity 6 + HDRP 17.3** (remplace la décision URP du 29 nov.).
+1. Moteur de rendu : **Unity 6 + HDRP 17.3** (remplace alors la décision URP du 29 nov.). **Remplacé le 7 déc. (t652u) par Unity 6 + URP** (voir ci-dessous).
 2. L'app Tamagotchi et le live sont des **expériences séparées**. « Un seul APOT » (section 03) s'applique au live multi-plateforme (un état live, toutes les plateformes). L'app garde son propre état. Elles partagent au plus le canon, les assets, et des traces optionnelles.
 3. Apot est **elle** partout.
 4. La capuche haute et la capuche baissée sont toutes les deux canon (capuche cousue à la combinaison, molle, tombant sur la nuque une fois baissée).
 5. Une **présence humaine** est acceptée sur les réseaux qui l'exigent (TikTok LIVE, Douyin et, le cas échéant, d'autres réseaux asiatiques).
+
+---
+
+## Décisions ultérieures (JD, t652u, 7 déc. 2026, Europe/Zurich)
+
+1. Moteur de rendu : **Unity 6 + URP**, un seul projet, deux paliers de qualité (PC haut : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+ ; mobile : Android Fold), éventuellement le web plus tard. Remplace HDRP 17.3 (t623u). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les points 2 à 5 de t623u (app et live séparés, elle, capuche, présence humaine) restent inchangés.

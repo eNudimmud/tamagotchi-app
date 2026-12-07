@@ -1,6 +1,6 @@
 # Pipeline 3D et moteur : texte de Bender (v finale du 28 nov. 2026, mise à jour 29 nov.)
 
-> **Révision moteur (JD, t623u, 6 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + HDRP 17.3**. La décision du 29 nov. (« Unity 6 + URP, HDRP exclu ») est remplacée. Les mentions URP ci-dessous qui constatent encore cette décision du 29 nov. sont de l'historique ; le choix actuel est HDRP 17.3.
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
 
 
 *28 nov. 2026 (Europe/Zurich). **Auteur : Bender** (3D). Texte intégré tel que livré, avec seulement cet en-tête réécrit. Complément au [plan de développement](plan-de-developpement.md). Rien n'est poussé, rien n'est dépensé. **Moteur décidé (JD, 29 nov. 2026, 01:52) : Unity 6 + URP**, même rendu sur Steam Deck et Fold, HDRP exclu. Le §8 est désormais un **protocole de validation de performance**, plus un comparatif de moteurs. Le §9 conserve l'avis préalable de Bender comme **historique**. Le sourcing des banques d'assets est dans [banques-d-assets.md](banques-d-assets.md).*
@@ -88,9 +88,9 @@ Le canapé **v7.5** et le snowboard **v2** restent les versions validées par JD
 
 ---
 
-## 4. Spécification d'export (Unity 6 + HDRP 17.3)
+## 4. Spécification d'export (Unity 6 + URP)
 
-**Moteur retenu : Unity 6 + HDRP 17.3** (JD, t623u, 6 déc. 2026 ; remplace URP du 29 nov.). Les consignes Unreal ci-dessous (échelle 1 unité = 1 cm, préfixe de collision `UCX_`) sont conservées comme **historique** et comme convention d'export Blender : Unity importe le FBX à l'échelle 1 (1 unité = 1 m) et convertit les meshes `UCX_*` en `MeshCollider` convexes (voir [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md) §6). Chaque asset livre **FBX** (import moteur) et **glTF/GLB** (aperçu), avec les mêmes cartes PBR. Aucun FBX n'existe encore dans `work/assets/` (seulement des GLB + JSON de physique) : c'est le trou à boucher avant l'essai.
+**Moteur retenu : Unity 6 + URP** (JD, t652u, 7 déc. 2026 ; remplace HDRP 17.3 de t623u, 6 déc.). Les consignes Unreal ci-dessous (échelle 1 unité = 1 cm, préfixe de collision `UCX_`) sont conservées comme **historique** et comme convention d'export Blender : Unity importe le FBX à l'échelle 1 (1 unité = 1 m) et convertit les meshes `UCX_*` en `MeshCollider` convexes (voir [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md) §6). Chaque asset livre **FBX** (import moteur) et **glTF/GLB** (aperçu), avec les mêmes cartes PBR. Aucun FBX n'existe encore dans `work/assets/` (seulement des GLB + JSON de physique) : c'est le trou à boucher avant l'essai.
 
 ### Formats
 
@@ -184,7 +184,7 @@ Aucun essai payant n'est lancé ici.
 
 ---
 
-## 8. Protocole de validation de performance (Unity 6 + HDRP 17.3, Deck + Fold)
+## 8. Protocole de validation de performance (Unity 6 + URP, Deck + Fold)
 
 **Décision (JD, 29 nov. 2026, 01:52, Europe/Zurich)** : le moteur est **Unity 6 + URP**, **le même rendu** sur Steam Deck et Fold, **HDRP exclu**. Ce protocole **ne sert plus à choisir un moteur**. Il **valide la performance** à **30 images/s** sur les deux appareils (y compris l'écran interne du Fold, plus dense). Le détail opérationnel (scénarios, journal CSV, seuils) est dans [`docs/architecture/03-squelette-projet-unity.md`](../architecture/03-squelette-projet-unity.md) §7. Ce qui suit conserve la **tranche** et les **métriques** de Bender.
 
