@@ -138,8 +138,8 @@ prop = dict(height_body_m=round(float(H_body), 3), height_dressed_incl_hood_m=ro
             shoulder_height_m=round(float(B["upper_arm.L"][0][2]), 3), arm_span_m=round(float(VB[:, 0].max() - VB[:, 0].min()), 3),
             depth_m=round(float(VB[:, 1].max() - VB[:, 1].min()), 3), head_height_m=round(float(head_h), 3))
 check = dict(grenier_door_clear_height_m=1.90, grenier_door_clear_width_m=0.73, sofa_seat_height_m=0.56, sofa_seat_depth_m=0.69,
-             verdict=("consistent: ~0.9 m tall = toddler/child-size; doors and headroom are human-size so he fits everywhere; the 0.56 m seat is "
-                      f"above his hip joint ({prop['hip_joint_height_m']} m) -> he must climb onto it like a 2-3 year old, legs stick out when sitting"))
+             verdict=("consistent: ~0.9 m tall = toddler/child-size; doors and headroom are human-size so she fits everywhere; the 0.56 m seat is "
+                      f"above her hip joint ({prop['hip_joint_height_m']} m) -> she must climb onto it like a 2-3 year old, legs stick out when sitting"))
 OUTJ = dict(source=GLB, pose="rest (A-pose), unscaled", stray_meshes_ignored=stray, units="SI, z=0 at soles", proportions=prop, scale_check=check,
             method=dict(volume="1 cm voxelization. Head: closed APOT_Body skin only (hood air excluded). Rest: dressed envelope (skin U outfit; body skin is culled under the onesie) -> 3-voxel closing -> fill; shell voxels weighted 0.5. Head collider = hull incl. hood",
                         exact_skin_volume_m3=round(vol_exact, 5), voxel_volume_m3=round(float(vox_w.sum()*h**3), 5), skin_nonmanifold_edges=nonman,
@@ -148,7 +148,7 @@ OUTJ = dict(source=GLB, pose="rest (A-pose), unscaled", stray_meshes_ignored=str
                         "head 1.06 (brain 1.04, skull/bone ~1.9 in a thin shell, scalp), torso 1.00 (air-filled lungs pull the chest down), "
                         "pelvis 1.03, limbs 1.06 (muscle 1.06, fat 0.92, bone)"), clothing="onesie/outfit mass ignored (~0.3 kg) or add as a fixed 0.3 kg on torso"),
             onesie_ease_removed_cm=EASE_VOX, dressed_envelope_volume_m3=round(float(vox_w.sum()*h**3), 4),
-            reference_comparison=dict(WHO_median_weight_for_length_89cm_kg=12.4, ratio=round(Mtot/12.4, 2), note=('Apot is ~3.8x heavier than a human toddler of the same height: his '
+            reference_comparison=dict(WHO_median_weight_for_length_89cm_kg=12.4, ratio=round(Mtot/12.4, 2), note=('Apot is ~3.8x heavier than a human toddler of the same height: her '
               'design volume is 2.8 heads tall with a ~16 L cranium (adult human ~4 L) and very stocky limbs/hands; with real flesh density that is the honest mass. '
               'If a lighter, more toddler-like feel is wanted, the only physical lever is lower density (e.g. 400 kg/m3 hollow-boned alien) - not applied, JD to decide')),
             segments=SEG, total_mass_kg=round(Mtot, 3), com=[round(x, 4) for x in COM], com_height_ratio=round(float(COM[2]/H_body), 3), joint_limits=J)

@@ -1,6 +1,8 @@
 # Architecture 03 : squelette du projet Unity 6 + URP, import Blender, protocole d'essai Deck et Fold
 
-> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Aucun projet Unity n'existe encore ; rien n'est installé, acheté ni publié. S'appuie sur [`pipeline-3d.md`](../plan/pipeline-3d.md) (Bender), [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md) et [`banques-d-assets.md`](../plan/banques-d-assets.md). Moteur : **Unity 6 + URP**, **même rendu sur Steam Deck et Fold** (JD, 29 nov., 01:52) ; HDRP exclu.
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
+
+> **Statut : spec d'implémentation, brouillon du 29 nov. 2026 (Europe/Zurich).** Aucun projet Unity n'existe encore ; rien n'est installé, acheté ni publié. S'appuie sur [`pipeline-3d.md`](../plan/pipeline-3d.md) (Bender), [`decisions_brainstorm.md`](../plan/decisions_brainstorm.md) et [`banques-d-assets.md`](../plan/banques-d-assets.md). Moteur : **Unity 6 + URP**, un projet, deux paliers (PC haut / Android Fold) (JD, t652u, 7 déc. 2026 ; URP déjà choisi le 29 nov., 01:52 ; HDRP t623u du 6 déc. remplacé).
 >
 > **Étiquettes** : **[SOURCE]** lu sur une page officielle ; **[PROPOSITION]** choix de ma part ; **[HYPOTHÈSE]** estimation non mesurée ; **[À JD]** décision ou matériel de JD ; **[À VÉRIFIER]** à confirmer par un essai. **Aucun chiffre de performance n'est mesuré** (Bender n'a pas de GPU : 8 cœurs, 15 Go de RAM).
 
@@ -106,9 +108,9 @@ Deux profils (`QualitySettings`), chacun avec **son propre asset URP** et **son 
 | GPU Resident Drawer | activé si le gain est mesuré (exige Forward+ et des Mesh Renderers) | désactivé tant que non mesuré |
 | HDR | oui | **non** (recommandation mobile **[À VÉRIFIER]**) |
 | Anticrénelage | MSAA 4x | MSAA 2x ou 4x selon mesure ; sinon SMAA |
-| Ombres (lumière principale) | 2048, 4 cascades max, douces | 1024, 1 à 2 cascades, dures ou douces selon coût |
+| Ombres (lumière principale) | 2048, 4 cascades max, **douces haute résolution** | 1024, 1 à 2 cascades, dures ou douces selon coût |
 | Lumières additionnelles | jusqu'à 8 par objet, ombres sur 2 lampes | jusqu'à 4 par objet, **ombres sur 1 lampe** |
-| Éclairage | **cuit** (lightmaps + sondes + réflexion), temps réel seulement pour le ciel et Apot | **idem** (même cuisson, lightmaps compressées plus fort) |
+| Éclairage | **cuit** (lightmaps + sondes + réflexion) et **Adaptive Probe Volumes** (lumière indirecte), temps réel seulement pour le ciel et Apot | **cuit** (même cuisson, lightmaps compressées plus fort) ; pas d'APV si le coût le refuse |
 | SSAO | oui (léger) | non |
 | Post-traitement | bloom léger, étalonnage, vignette | étalonnage et vignette ; bloom désactivable |
 | Échelle de rendu | 1,0 | 0,8 à 1,0 selon essai **[À MESURER]** |
@@ -118,7 +120,7 @@ Deux profils (`QualitySettings`), chacun avec **son propre asset URP** et **son 
 | Fréquence cible | **30 images/s tenues** (seuil minimal retenu par Bender), 40 ou 60 selon marge | **30 images/s tenues** |
 | Physique | pas fixe 1/60 s | pas fixe 1/45 ou 1/60 s selon marge **[À MESURER]** |
 
-**Sélection du palier** (`Apot.Platform.QualityTierSelector`) : au démarrage, **Android → `Apot_Mobile`** ; Linux ou Windows → `Apot_High` ; **réglage manuel** dans la couche explicite (« Qualité : Auto / Élevée / Économique »). **Détection du Deck** : la variable d'environnement **`SteamDeck=1`** est positionnée par Steam sur le Deck **[À VÉRIFIER sur l'appareil]** ; sinon, un réglage manuel. Les deux paliers **partagent les mêmes scènes** ; seuls les assets URP et quelques `Volume` changent.
+**Sélection du palier** (`Apot.Platform.QualityTierSelector`) : au démarrage, **Android → `Apot_Mobile`** ; Linux ou Windows → `Apot_High` ; **WebGL** (si un build web est retenu plus tard, t652u) → `Apot_Mobile` ; **réglage manuel** dans la couche explicite (« Qualité : Auto / Élevée / Économique »). **Détection du Deck** : la variable d'environnement **`SteamDeck=1`** est positionnée par Steam sur le Deck **[À VÉRIFIER sur l'appareil]** ; sinon, un réglage manuel. Les deux paliers **partagent les mêmes scènes** ; seuls les assets URP et quelques `Volume` changent. Cadre t652u (7 déc. 2026) : palier PC poussé (APV, ombres douces haute résolution, SSAO, post-traitement, Forward+).
 
 **Variantes de LOD** (pipeline-3d §4) : LOD0 plan rapproché, LOD1 (≈ 40 à 50 % des triangles) Deck à distance et Fold en écran interne, LOD2 (≈ 15 à 25 %, textures 1K) Fold et fond de pièce. **Budgets d'Apot** : Bender propose LOD0 ≈ 60 à 80 k, LOD1 ≈ 25 k, LOD2 ≈ 8 k triangles ; **ces valeurs ne sont pas validées**, `apot_v9` étant inachevée (voir §6).
 

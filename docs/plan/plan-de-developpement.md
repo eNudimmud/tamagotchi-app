@@ -1,5 +1,8 @@
 # Plan de développement d'Apot vivante (v0.6.2, brouillon)
 
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
+
+
 *29 nov. 2026 (Europe/Zurich). Rédigé par Apot, à compléter avec Bender. Rien n'est construit, publié ni dépensé. **v0.4** : ajoute §7 (infos de développement de la vidéo, avec heures), §8 (banques d'assets) et §9 (pipeline 3D et moteur de Bender). **v0.5** : étape en cours, le salon d'abord, avant la vitrine (JD, 28 nov., 20:14). **v0.6** : moteur **Unity 6 + URP** (JD, 29 nov., 01:52, après la planche D10) ; météo réelle validée (JD, 28 nov., 22:49) ; décisions fermes du brainstorm (détail : [`decisions_brainstorm.md`](decisions_brainstorm.md)). **v0.6.1** (29 nov., nuit) : `apot_v9` confirmée comme la bonne version, inachevée, dans le dépôt privé APOT-AVATAR ; la capsule reste le porteur du wallet (idée de JD : mission d'infiltration, voir [la proposition](../design/proposition-mission-capsule-infiltration.md)) ; les [specs d'architecture Unity](../architecture/README.md) sont écrites. **v0.6.2** (29 nov. 2026, soir, Europe/Zurich) : ajoute le [§2 bis](#2-bis-méthode-de-session-deuxième-tuto-jd-29-nov-2026), la **méthode de session** tirée du deuxième tuto envoyé par JD (Aywen, méthode seulement, rien du design ni du pipeline) ; note **Grok comme option à évaluer** pour les couches cloud 4 et 5, sans décision ([architecture 04, §10](../architecture/04-comportement-apot-llm-memoire.md#option-à-évaluer-pas-décidée--grok-pour-les-couches-4-et-5)) ; ligne de travail de la nuit du 29 au 30 nov. : [`ligne-nuit-2026-11-29.md`](ligne-nuit-2026-11-29.md).*
 
 **Cadre (JD, 28 nov., 19:45)** : le but n'est **pas** de modifier le projet du tamagotchi mais d'**utiliser les conseils d'une vidéo pour son développement**. Le design (spec, 10 premières minutes, grenier en trois pièces de Bender, missions, IA hybride, économie, wallet, ultra réalisme) **reste entier**. Ce plan ne décide que **la méthode et l'ordre de construction**. « Couper » veut dire **reporter à une mise à jour ultérieure**, jamais retirer du design.
@@ -134,9 +137,10 @@ Chaque jalon **ajoute** une partie du design existant. Le contenu vient de la sp
 
 ---
 
-## 5. Moteur : Unity 6 + URP (Q39 clos)
+## 5. Moteur : Unity 6 + URP (Q39 clos, révisé t652u)
 
 - **Décision de JD** (29 nov. 2026, 01:52, Europe/Zurich), après lecture de la planche D10 de Bender : **Unity 6 + URP**, **le même rendu** sur le Steam Deck et le Fold. **HDRP exclu.** Q39 est **clos**.
+- **Révision t623u** (6 déc. 2026) : passage à HDRP 17.3, ensuite **remplacé le 7 déc. (t652u)** : retour à **Unity 6 + URP**, un projet, deux paliers (PC haut : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+ ; mobile : Android Fold), éventuellement le web plus tard. Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu.
 - La vidéo ne compare pas les moteurs (elle cite Unreal, Unity et Godot comme gratuits et recommande Fab). L'auteur fait des tutoriels Unreal et vend un pack Unreal : ce n'est pas un avis neutre. Godot n'est pas dans nos options.
 - L'avis de Bender a varié (d'abord Unity 6 + URP dans [`pipeline-3d.md`](pipeline-3d.md) §9, puis Unreal 5.8+ au brainstorm du 28 nov. au soir, pour le plafond de réalisme, avec un rendu Fold séparé). JD a tranché pour la **parité visuelle** Fold/Deck.
 - **[HORS VIDÉO] Essai Deck et Fold** : il reste, mais c'est une **validation de performance** sous Unity, plus un choix de moteur. Même tranche (salon, rig d'Apot, corps rigides) sur **Steam Deck** et **Fold** (écran de couverture et écran intérieur), cible 30 images/s **[HYPOTHÈSE à mesurer]** : images/s, mémoire, **chauffe**, taille du paquet, temps de build. Il ne change pas le design.
@@ -226,7 +230,7 @@ Texte complet de Bender dans [`pipeline-3d.md`](pipeline-3d.md), intégré tel q
 ## 10. Décisions demandées à JD
 
 1. ~~Plateformes visées~~ **Résolu (JD, 28 nov., 19:46)** : Steam et mobile. Sortie simultanée sur Steam et mobile (JD, 28 nov., 19:48). Mobile au lancement : **Android seulement**.
-2. ~~Moteur (Q39)~~ **Résolu (JD, 29 nov., 01:52)** : **Unity 6 + URP**, même rendu sur Steam Deck et Fold, HDRP exclu, après la planche D10. L'essai du §5 reste une validation de performance.
+2. ~~Moteur (Q39)~~ **Résolu (JD, 29 nov., 01:52 ; révisé t652u, 7 déc.)** : **Unity 6 + URP**, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. HDRP t623u remplacé (HDRP ne prend en charge ni Android ni WebGL). L'essai du §5 reste une validation de performance.
 2bis. ~~Météo~~ **Résolu (JD, 28 nov., 22:49)** : MET Norway via notre proxy, Lune et Soleil locaux (Astronomy Engine), choix d'une ville, repli simulé. **Hébergement du proxy encore à trancher.**
 3. **Démo vitrine (J0)** : critère de réussite et accord pour publier.
 4. **Dépenses futures**, annoncées au cas par cas : comptes Steam et Google (Apple seulement si iOS plus tard), assets, **hébergement du proxy**, IA, génération de clips, RunPod si la validation de performance l'exige.

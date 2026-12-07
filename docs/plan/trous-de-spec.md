@@ -1,5 +1,8 @@
 # Trous de spec relevés pendant la ligne de nuit (questions, sans réponse)
 
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
+
+
 *29 nov. 2026 (Europe/Zurich), écrit par Apot (ligne de nuit, unité A5). Chaque trou est posé comme une **question**, avec ses sources (fichier et section). **Aucun n'est tranché ici.** Les questions déjà posées au [plan §11](plan-de-developpement.md) (hauteur, sortie du grenier, ECG capuche baissée, dépôt privé, version d'Unity, « Pièces de la capsule ») ne sont **pas** reprises : elles y restent ouvertes.*
 
 **Abréviations** : **plan** = [`plan-de-developpement.md`](plan-de-developpement.md) ; **spec** = [`apot-tamagotchi-design.md`](../design/apot-tamagotchi-design.md) ; **10 min** = [`apot-first-10-minutes.md`](../design/apot-first-10-minutes.md) ; **A04** = [`04-comportement-apot-llm-memoire.md`](../architecture/04-comportement-apot-llm-memoire.md). Les numéros servent de renvoi dans [`backlog-j1.md`](backlog-j1.md) et le [brief de session](brief-session-greybox-10min.md).
@@ -46,7 +49,7 @@
 
 **7. Restes de l'ancien choix de moteur dans le doc des 10 minutes.**
 - 10 min §6 (« Tech ») : « moteur : Unreal ou Unity, §1.8 » ; 10 min §7 question 3 : « Moteur : Unreal vs Unity […] À trancher avec Bender ».
-- plan §5 et décisions enregistrées : Q39 clos, **Unity 6 + URP** (JD, 29 nov., 01:52) ; 10 min §1.8 est déjà réécrit pour Unity.
+- plan §5 et décisions enregistrées : Q39 clos puis révisé, **Unity 6 + URP**, deux paliers (t652u, 7 déc. ; URP le 29 nov. ; HDRP t623u du 6 déc. remplacé) ; 10 min §1.8 est déjà réécrit pour Unity.
 - *Question* : peut-on aligner ces deux passages sur la décision (texte seulement, sans autre changement), ou JD préfère-t-il les garder comme trace ?
 
 **8. Où est écrite la mesure d'abandon par scène ?**

@@ -1,9 +1,13 @@
 # Apot vivante : décisions du brainstorm Apot + Bender sur les 9 questions ouvertes
 
+> **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
+
+
 *28–29 nov. 2026 (Europe/Zurich). Brouillon de travail, rien n'est publié, poussé, acheté ni dépensé. Demande de JD (28 nov.) : « Répondez vous-mêmes aux questions avec Bender en brainstorm, en faisant une lecture complète des possibilités en choisissant les meilleures réponses. »*
 
 **Décisions de JD enregistrées**
 - **Moteur, Q39 clos** (29 nov. 2026, 01:52, Europe/Zurich), après lecture de la planche D10 de Bender (`planche_simulation_rendu_D10.jpg`) : **Unity 6 + URP**, **le même rendu** sur Steam Deck et Fold. **HDRP exclu.** L'essai Deck/Fold devient une **validation de performance**, plus un choix de moteur.
+- **Moteur, révisé t652u** (7 déc. 2026, Europe/Zurich) : **Unity 6 + URP** confirmé, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. Remplace t623u (HDRP 17.3, 6 déc.). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu.
 - **Météo** (28 nov., 22:49) : plan validé. MET Norway Locationforecast via notre proxy ; Lune et Soleil calculés localement (Astronomy Engine, MIT) ; le joueur choisit une ville (pas de GPS) ; repli hors ligne simulé. **Hébergement du proxy encore à trancher.**
 
 **Statut de Bender** : son texte `brainstorm_bender.md` (28 nov., 22:50) est **fusionné** ci-dessous : accords, désaccords et arbitrage dans la section « Fusion avec le texte de Bender ». Ses étiquettes sont reprises : **[M]** = mesuré par lui sur un fichier du box, **[E]** = son estimation. Bender n'a pas de GPU (8 cœurs, 15 Go de RAM) : aucun chiffre de performance n'est mesuré.
@@ -18,7 +22,7 @@
 
 | # | Question | Décision (défaut recommandé) | Statut |
 |---|---|---|---|
-| 1 | Moteur | **Décidé par JD (29 nov., 01:52), après la planche D10 : Unity 6 + URP**, même rendu sur Steam Deck et Fold. **HDRP exclu.** Q39 clos. L'essai Deck/Fold devient une validation de performance, plus un choix de moteur. (Le désaccord Apot/Bender et l'arbitrage sont conservés plus bas comme historique.) | Ferme |
+| 1 | Moteur | **Décidé par JD (t652u, 7 déc. 2026) : Unity 6 + URP**, un projet, deux paliers (PC haut / Android Fold), éventuellement le web plus tard. Remplace t623u (HDRP 17.3). Motif : HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Historique : URP le 29 nov. (planche D10), HDRP le 6 déc., retour à URP le 7 déc. Q39 clos. L'essai Deck/Fold reste une validation de performance. (Le désaccord Apot/Bender du 28–29 nov. est conservé plus bas comme historique.) | Ferme |
 | 2 | Brouillard volumétrique | **Kit de fausses brumes partout au lancement** (brouillard exponentiel URP, cartes de lumière, particules). Dépôt MIT C17 **en option au palier Steam/Deck seulement si la mesure montre de la marge** (recommandation détaillée du §2, suivie par les specs). Budgets de Bender [E] : ≤ 2 ms Deck, ≤ 1 ms Fold sinon désactivé. **Pas HDRP.** | Ferme sur le principe ; C17 optionnel, budgets à mesurer |
 | 3 | Motion matching | **Non, accord avec Bender.** Machine à états + blend spaces + IK de pieds et stride warping ; option plus tard, Unreal seulement | Ferme |
 | 4 | Licences derrière un compte | **Registre de preuves** tenu par Bender, audité par Apot ; JD se connecte, accepte en son nom, donne un go par lot. **Clause Mixamo vérifiée : ses clips ne doivent jamais servir d'entrée à une IA** | Ferme |
