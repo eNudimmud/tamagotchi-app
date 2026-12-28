@@ -1,5 +1,7 @@
 # Plan de développement d'Apot vivante (v0.6.2, brouillon)
 
+> **Statut au 28 déc. 2026 (Europe/Zurich).** La vue à jour jusqu'à la v1 aboutie est **[`ROADMAP_V1.md`](ROADMAP_V1.md)**. Ce plan garde la méthode et l'historique des jalons J0 à J5. Plusieurs passages ci-dessous décrivent l'état de fin novembre et début décembre 2026 et sont dépassés : « Étape en cours : le salon d'abord », `apot_v9` comme version courante d'Apot, et le Steam Deck comme machine de test de performance. État réel : grenier `v39` validé ; avatar `v1` / `v1.2` (dépôt `eNudimmud/APOT-AVATAR`) ; projet Unity 6.3 LTS URP `ApotGrenier_URP` avec Look-Dev v5 et vie autonome v1 en cours. JD travaille depuis son smartphone Fold, Unity tourne sur le GPU cloud RunPod.
+
 > **Révision moteur (JD, t652u, 7 déc. 2026, Europe/Zurich).** Le moteur est **Unity 6 + URP**, un seul projet, deux paliers de qualité : **PC haut** (URP poussé : Adaptive Probe Volumes / lumière indirecte, ombres douces haute résolution, SSAO, post-traitement, Forward+) et **mobile** pour Android (Fold), éventuellement le web plus tard. Cette décision remplace celle du 6 déc. (t623u, Unity 6 + HDRP 17.3). Motif : d'après la doc Unity, HDRP ne prend en charge ni Android ni WebGL. Unreal n'est pas retenu. Les détails techniques URP du 29 nov. (assets URP, `UniversalRendererData`, Shader Graph URP, paliers `Apot_High` / `Apot_Mobile`) sont de nouveau le cadre d'implémentation. Le PWA / three.js reste abandonné ; un build Unity WebGL reste une cible possible plus tard.
 
 
